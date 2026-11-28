@@ -107,7 +107,7 @@ $('project-app').innerHTML=`<header class="pw-top"><a class="pw-brand" href="${r
 
 /* Shared project-entry edit permissions: admit graph edits only when a current AAD manifest exists.
  * Review requests are not JSON Patch or approved geometry changes.
- * Works for Narayani/Ashok model editions and Harisharan/Ramachandra source-only rooms.
+ * Works for Narayani/Ashok model editions and Harisharan/Basanti source-only rooms.
  */
 let projectReviewRequests=[];
 const requestKey=()=>["cad:aad:project-change-requests",slug,edition.id].join(":");

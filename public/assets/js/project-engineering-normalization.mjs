@@ -355,8 +355,8 @@ export const NORMALIZED_PROJECT_METADATA=Object.freeze({
     "sourceBasis": "Preserved v1 architecture, v2 coordination and current source manifest.",
     "rawGeometryAdmitted": true
   },
-  "ramachandra-devkota": {
-    "title": "Ramachandra Devkota",
+  "basanti-poudel-baral": {
+    "title": "Basanti Poudel Baral",
     "synthetic": false,
     "overallApproval": "NO PUBLIC ENGINEERING ADMISSION",
     "notice": "REV02 source family exists, but there is no admitted public source-specific geometry, steel BBS or programme.",
@@ -461,7 +461,7 @@ export const NORMALIZED_EVIDENCE=Object.freeze({
       "projects/ashok-adhikari/?panel=views&phase=ff"
     ]
   },
-  "ramachandra-devkota": {},
+  "basanti-poudel-baral": {},
   "example-empty": {}
 });
 export const NORMALIZED_PROJECTS=Object.freeze({
@@ -1560,8 +1560,8 @@ export const NORMALIZED_PROJECTS=Object.freeze({
       }
     ]
   },
-  "ramachandra-devkota": {
-    "title": "Ramachandra Devkota",
+  "basanti-poudel-baral": {
+    "title": "Basanti Poudel Baral",
     "synthetic": false,
     "overallApproval": "NO PUBLIC ENGINEERING ADMISSION",
     "notice": "REV02 source family exists, but there is no admitted public source-specific geometry, steel BBS or programme.",
