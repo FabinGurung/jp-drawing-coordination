@@ -11,7 +11,7 @@ const register=JSON.parse(read('public/data/engineering/engineering-package-read
 const quantity=JSON.parse(read('public/data/engineering/quantity-posters.v1.json'));
 const demo=JSON.parse(read('public/templates/project-workspace/project-template.v1.json'));
 const real=Object.keys(PROJECTS).sort(),all=Object.keys(ALL_WORKSPACE_PROJECTS).sort();
-assert.deepEqual(real,['14-amrit-hardware-1','ashok-adhikari','harisharan-adhikari','js-buddha-jewelers','narayani-parajuli','basanti-poudel-baral']);
+assert.deepEqual(real,['14-amrit-hardware-1','ashok-adhikari','basanti-poudel-baral','harisharan-adhikari','js-buddha-jewelers','narayani-parajuli']);
 assert.deepEqual(all,[...real,'example-empty'].sort());
 assert.equal(EMPTY_DUMMY_PROJECT.synthetic,true);
 assert.equal(EMPTY_DUMMY_PROJECT.editions[0].manifest,undefined);
