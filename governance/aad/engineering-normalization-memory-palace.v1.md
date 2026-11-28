@@ -34,7 +34,7 @@
 | Narayani Parajuli | 7 | 7 | Source-linked frozen workbenches; M80 engineering HOLD, independent source gates remain |
 | Harisharan Adhikari | 6 | 5 | The six cards reuse one study for several categories; values remain provisional |
 | Ashok Adhikari | 1 | 1 | Architectural/MEP coordination only, not accepted structural detailing |
-| Ramachandra Devkota | 0 | 0 | Public source admission absent; private project originals remain authoritative |
+| Basanti Poudel Baral | 0 | 0 | Public source admission absent; private project originals remain authoritative |
 
 These are **not** numbers of approved site/fabrication packages. The site audit needs source-specific signed member details, tests and approvals.
 

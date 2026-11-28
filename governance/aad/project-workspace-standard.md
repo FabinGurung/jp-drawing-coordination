@@ -1,6 +1,6 @@
 # Project workspace standard 1.0
 
-The project front doors for Narayani Parajuli, Ramachandra Devkota, Ashok
+The project front doors for Narayani Parajuli, Basanti Poudel Baral, Ashok
 Adhikari and Harisharan Adhikari use one CAD-owned navigation shell. This is
 an interface standard, not a new project design issue or engineering approval.
 
@@ -44,7 +44,7 @@ from a labeled menu. Phase, chapter and layout survive share links and reloads.
   summaries. Each floor phase includes its vertical work and overhead slab;
   incomplete BBS/void deductions remain visible. The detailed plinth module stays
   at its existing URL.
-- Ramachandra: REV02 remains the current CAD source family. Public geometry and
+- Basanti: REV02 remains the current CAD source family. Public geometry and
   schedule admission are pending, with the same navigation and honest empty states.
 
 Earlier project interfaces are retained as `record.html` in the same directory;
@@ -96,7 +96,7 @@ specific unknown-aware unadmitted state.
 - **Ashok:** existing architecture/MEP floor coordination is linked with
   COORDINATION ONLY qualification; no structural material stage is asserted.
   v1/v2 data and provenance remain separate.
-- **Ramachandra:** all stage-workbench details are unadmitted pending source
+- **Basanti:** all stage-workbench details are unadmitted pending source
   verification; unknowns are never replaced with fabricated geometry or zero.
 
 This navigation change introduces no design edition, source revision,
@@ -135,7 +135,7 @@ Only the original through-plinth calculation study is claimed: its related
 stage cards may reference that same source, but no complete additional BBS is
 invented. Narayani V02/V03/M40–M80 remain frozen and source-backed; M80 remains
 HOLD. Ashok's available link is architecture/MEP coordination, not a verified
-structural work package. Ramachandra's missing public packages remain unknown.
+structural work package. Basanti's missing public packages remain unknown.
 
 The reusable template files for future projects are
 `governance/aad/site-package-workspace-template.v1.json`,
@@ -166,14 +166,14 @@ Read `governance/aad/engineering-normalization-memory-palace.v1.md` for the
 source authority, 16-package catalog, calculation guardrails, zero-data dummy,
 peer ownership and source-preserving QA. This UI release does not copy Narayani
 modules, alter Ashok v1 geometry, accept Harisharan's provisional BBS as a shop
-schedule or create Ramachandra engineering details. No user-specific rod sizes
+schedule or create Basanti engineering details. No user-specific rod sizes
 were imported without a recovered authoritative schedule.
 
 
 ## Standard 1.3 — drawing control tower and nonduplicating south review route (2026-11-08)
 
 **Scope:** all public project workspaces (Narayani, Harisharan, Ashok,
-Ramachandra) and the empty-template example. This replaces only the
+Basanti) and the empty-template example. This replaces only the
 **south package shortcut dock**, not the original package records or workbenches.
 Project versions, drawings, Drive originals, frozen engineering workbenches,
 structural HOLDs and approvals remain unchanged.

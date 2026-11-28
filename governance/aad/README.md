@@ -16,7 +16,7 @@ Use the Doc for drawing intent, approvals and unresolved questions. Enter propos
 
 An authorized editor or AI reads the pair, reconciles the proposal with the original evidence and prepares a reviewed CAD pull request. Existing Actions validate the derived assets, and Pages publishes the approved main-branch build. Keep the Drive links in the access-controlled 01_JP directory. The current transfer is a review step. Automation that reads private Drive files needs separately configured repository access.
 
-The project registry distinguishes live model editions from source-only entries. Keep Ramachandra and JS Buddhal at their recorded admission stages until verified project geometry is available.
+The project registry distinguishes live model editions from source-only entries. Keep Basanti and JS Buddhal at their recorded admission stages until verified project geometry is available.
 
 ## Shared edition and template inheritance — 2026-11-13
 

@@ -3,7 +3,7 @@
 
 ## One engine, project-specific sources
 
-The six current project reader front doors (Ashok, Narayani, Harisharan, Ramachandra, JS Buddhal Jewelers and synthetic Empty) load the exact same source module `public/assets/js/project-workspace.mjs` and stylesheet `public/assets/css/project-workspace.css`. The CSS selector `data-studio-template="standard-client-v1"` selects one common interface, not one copy per project.
+The six current project reader front doors (Ashok, Narayani, Harisharan, Basanti, JS Buddhal Jewelers and synthetic Empty) load the exact same source module `public/assets/js/project-workspace.mjs` and stylesheet `public/assets/css/project-workspace.css`. The CSS selector `data-studio-template="standard-client-v1"` selects one common interface, not one copy per project.
 
 `public/assets/js/project-workspace-config.mjs` supplies only allowed project-specific edition, floor, model/source, status, package and reference data. Source documents are kept as separate edition-versioned files in `public/data/projects/<slug>/`; Drive originals remain authoritative.
 
