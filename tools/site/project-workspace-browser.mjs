@@ -2,12 +2,12 @@ import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 const base=process.env.PROJECT_SITE_URL||'http://127.0.0.1:5191/JP_Computer-Aided-Drawings/';
 const widths=(process.env.PROJECT_WIDTHS||'390,1440').split(',').map(Number);
-const sourceOnly=slug=>['ramachandra-devkota','js-buddha-jewelers'].includes(slug);
+const sourceOnly=slug=>['basanti-poudel-baral','js-buddha-jewelers'].includes(slug);
 const browser=await chromium.launch({headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader']});
 async function ready(p,slug){if(sourceOnly(slug))return;await p.waitForFunction(()=>window.ProjectWorkspace?.getDrawing()?.getState().ready,null,{timeout:60000});await p.waitForFunction(()=>document.querySelector('iframe')?.contentDocument?.body?.dataset.projectEngine);}
 async function chapter(p,id){await p.locator('#pw-tab-'+id).click();await p.waitForFunction(id=>window.ProjectWorkspace.getState().panel===id,id);}
 try{
- for(const width of widths)for(const slug of ['harisharan-adhikari','ashok-adhikari','narayani-parajuli','ramachandra-devkota','js-buddha-jewelers']){
+ for(const width of widths)for(const slug of ['harisharan-adhikari','ashok-adhikari','narayani-parajuli','basanti-poudel-baral','js-buddha-jewelers']){
   const p=await browser.newPage({viewport:{width,height:1000},acceptDownloads:true}),errors=[];p.on('pageerror',e=>errors.push(e.message));
   const response=await p.goto(base+'projects/'+slug+'/',{waitUntil:'networkidle'});assert.equal(response.status(),200);await ready(p,slug);
   assert.equal(await p.locator('.pw-chapter-bar [role=tab]').count(),5);assert.equal(await p.locator('#pw-layout').inputValue(),'split');

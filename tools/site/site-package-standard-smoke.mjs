@@ -58,7 +58,7 @@ for(const slug of Object.keys(PROJECTS)){
   assert.match(records[1].status,/PROVISIONAL/);
  }
  if(slug==='ashok-adhikari'){assert.equal(records.length,1);assert.match(records[0].status,/COORDINATION/);}
- if(slug==='ramachandra-devkota'){assert.equal(records.length,0);assert.doesNotMatch(html,/pw-package-badge frozen/);}
+ if(slug==='basanti-poudel-baral'){assert.equal(records.length,0);assert.doesNotMatch(html,/pw-package-badge frozen/);}
 }
 assert.match(packageShareUrl({slug:'narayani-parajuli',root:new URL('https://example.org/JP_Computer-Aided-Drawings/'),editionId:'source-current',id:'tank'}).href,/panel=packages/);
 for(const code of ['v02','v03','m40','m50','m60','m70','m80']){

@@ -12,7 +12,7 @@ required=[
 "research/open-architecture-engine-v0.2/plan.svg","research/open-architecture-engine-v0.2/plan.dxf",
 "research/open-architecture-engine-v0.2/model.gltf","research/open-architecture-engine-v0.2/rooms.json",
 "research/open-architecture-engine-v0.2/dimensions.json","research/open-architecture-engine-v0.1/index.html",
-"projects/index.html","projects/narayani-parajuli/index.html","projects/ramachandra-devkota/index.html","projects/ashok-adhikari/index.html",
+"projects/index.html","projects/narayani-parajuli/index.html","projects/basanti-poudel-baral/index.html","projects/ashok-adhikari/index.html",
 "releases/index.html","guide/index.html","source/index.html",
 "memory-wall/index.html","knowledge-centre/index.html","assets/css/cad-knowledge-centre.css","codes/pokhara/index.html","data/codes/nepal-pokhara.json","data/document-control.json",
 "data/projects.json","data/navigation.json","stages/m80/index.html",
@@ -23,7 +23,7 @@ required=[
 "memory-wall/pages/index.html","projects/example-empty/index.html",
 "projects/example-empty/memory-wall/index.html",
 "projects/ashok-adhikari/memory-wall/index.html","projects/narayani-parajuli/memory-wall/index.html",
-"projects/harisharan-adhikari/memory-wall/index.html","projects/harisharan-adhikari/rear-nine/index.html","projects/harisharan-adhikari/rear-nine/main.mjs","assets/js/harisharan-rear-nine.mjs","assets/js/harisharan-seven-stages.mjs","assets/js/harisharan-stage-app.mjs","assets/css/harisharan-stage-app.css","projects/harisharan-adhikari/stages/v02/index.html","projects/harisharan-adhikari/review/index.html","projects/harisharan-adhikari/upper-floors/index.html","projects/harisharan-adhikari/owner-review/index.html","data/projects/harisharan-adhikari/owner-research-r000001.json","assets/js/harisharan-r5-owner-review.mjs","data/projects/harisharan-adhikari/upper-floor-source-r000001.json","assets/js/harisharan-upper-floor-source.mjs","assets/js/harisharan-review-data.mjs","assets/js/harisharan-review-dashboard.mjs","assets/css/harisharan-review-dashboard.css","projects/harisharan-adhikari/stages/v03/index.html","projects/harisharan-adhikari/stages/m40/index.html","projects/harisharan-adhikari/stages/m50/index.html","projects/harisharan-adhikari/stages/m60/index.html","projects/harisharan-adhikari/stages/m70/index.html","projects/harisharan-adhikari/stages/m80/index.html","assets/css/harisharan-rear-nine.css","projects/ramachandra-devkota/memory-wall/index.html",".nojekyll"]
+"projects/harisharan-adhikari/memory-wall/index.html","projects/harisharan-adhikari/rear-nine/index.html","projects/harisharan-adhikari/rear-nine/main.mjs","assets/js/harisharan-rear-nine.mjs","assets/js/harisharan-seven-stages.mjs","assets/js/harisharan-stage-app.mjs","assets/css/harisharan-stage-app.css","projects/harisharan-adhikari/stages/v02/index.html","projects/harisharan-adhikari/review/index.html","projects/harisharan-adhikari/upper-floors/index.html","projects/harisharan-adhikari/owner-review/index.html","data/projects/harisharan-adhikari/owner-research-r000001.json","assets/js/harisharan-r5-owner-review.mjs","data/projects/harisharan-adhikari/upper-floor-source-r000001.json","assets/js/harisharan-upper-floor-source.mjs","assets/js/harisharan-review-data.mjs","assets/js/harisharan-review-dashboard.mjs","assets/css/harisharan-review-dashboard.css","projects/harisharan-adhikari/stages/v03/index.html","projects/harisharan-adhikari/stages/m40/index.html","projects/harisharan-adhikari/stages/m50/index.html","projects/harisharan-adhikari/stages/m60/index.html","projects/harisharan-adhikari/stages/m70/index.html","projects/harisharan-adhikari/stages/m80/index.html","assets/css/harisharan-rear-nine.css","projects/basanti-poudel-baral/memory-wall/index.html",".nojekyll"]
 missing=[x for x in required if not (root/x).is_file()]
 guide=(root/"guide/index.html").read_text() if (root/"guide/index.html").exists() else ""
 assert all(x in guide for x in ("How to use the drawings","2D plan","3D model","Measurements","Documents","not construction approval")), "Client viewing guide missing essential controls or safety boundary"
@@ -66,7 +66,7 @@ for stage in ["v02","v03","m40","m50","m60","m70","m80"]:
 current_pages=[
     "index.html","cad/index.html","cad/aad/index.html","cad/brief/index.html",
     "guide/index.html","projects/index.html","research/index.html","releases/index.html","source/index.html",
-    "projects/narayani-parajuli/index.html","projects/ramachandra-devkota/index.html",
+    "projects/narayani-parajuli/index.html","projects/basanti-poudel-baral/index.html",
     "research/open-architecture-engine/index.html","research/open-architecture-engine/v0.2/index.html",
 ]
 assert (root/"assets/css/cad-unified-theme.css").is_file(), "CAD shared theme missing"
@@ -90,7 +90,7 @@ assert "/blob/" not in home and "/tree/" not in home,"GitHub source control link
 
 # The fictional starter MUST remain outside the four-production-project registry.
 assert sum(p["slug"]=="example-empty" for p in project["projects"])==0, "template leaked into real client project registry"
-assert len([p for p in project["projects"] if p["slug"] in ("narayani-parajuli","harisharan-adhikari","ashok-adhikari","ramachandra-devkota")])==4
+assert len([p for p in project["projects"] if p["slug"] in ("narayani-parajuli","harisharan-adhikari","ashok-adhikari","basanti-poudel-baral")])==4
 assert "packages" in (root/"assets/js/project-workspace-config.mjs").read_text()
 assert "NOT A SITE" in (root/"assets/js/project-engineering-normalization.mjs").read_text()
 assert "Three-level table of contents" in (root/"memory-wall/pages/index.html").read_text()

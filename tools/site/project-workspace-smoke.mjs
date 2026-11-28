@@ -16,14 +16,14 @@ for(const [f,sha] of Object.entries(p.filesSha256))assert.equal(crypto.createHas
 const v1=JSON.parse(fs.readFileSync(dir+'aad-building-qa02.json')),v2=JSON.parse(fs.readFileSync('public/data/projects/ashok-adhikari/aad-building-qa02.json'));
 assert.equal(v1.services,undefined);assert.ok(v2.services);assert.equal(v1.revision,'AAD-ASHOK-MODEL-001-R000003');assert.equal(p.geometryEdited,false);
 assert.ok(fs.existsSync('projects/harisharan-adhikari/plinth/index.html'));assert.ok(fs.existsSync('projects/harisharan-adhikari/workspace/index.html'));
-assert.equal(PROJECTS['ramachandra-devkota'].editions[0].manifest,undefined);
+assert.equal(PROJECTS['basanti-poudel-baral'].editions[0].manifest,undefined);
 
 // The construction navigation is a publication view of source-backed work
 // packages; old stage bytes stay frozen and missing details remain unknown.
 assert.equal(CONSTRUCTION_STAGES.length,8);
 assert.deepEqual(Object.keys(PROJECT_STAGE_EVIDENCE).sort(),Object.keys(PROJECTS).sort());
 assert.equal(availableConstructionStages('narayani-parajuli').length,7);
-assert.equal(availableConstructionStages('ramachandra-devkota').length,0);
+assert.equal(availableConstructionStages('basanti-poudel-baral').length,0);
 assert.equal(preferredConstructionStage('narayani-parajuli'),'groundworks');
 for(const [slug,rows] of Object.entries(PROJECT_STAGE_EVIDENCE)){
  for(const [stage,item] of Object.entries(rows)){
@@ -37,7 +37,7 @@ for(const [slug,rows] of Object.entries(PROJECT_STAGE_EVIDENCE)){
  const html=renderConstructionStages({slug,root:new URL('https://example.com/'),editionId:PROJECTS[slug].editions[0].id,stageId:preferredConstructionStage(slug),escape:s=>s.replaceAll('&','&amp;')});
  assert.match(html,/Construction stages & member details/);
  assert.equal((html.match(/data-stage-select=/g)||[]).length,8);
- if(slug==='ramachandra-devkota')assert.doesNotMatch(html,/<iframe/);
+ if(slug==='basanti-poudel-baral')assert.doesNotMatch(html,/<iframe/);
  if(slug==='narayani-parajuli')assert.match(html,/stages\/v02\//);
 }
 for(const code of ['v02','v03','m40','m50','m60','m70','m80']){

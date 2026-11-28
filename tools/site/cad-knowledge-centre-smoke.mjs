@@ -23,7 +23,7 @@ for(const m of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)){
 for(const p of [
  "../memory-wall/","../memory-wall/pages/","../templates/project-workspace/control-tower/",
  "../projects/narayani-parajuli/memory-wall/","../projects/ashok-adhikari/memory-wall/",
- "../projects/harisharan-adhikari/memory-wall/","../projects/ramachandra-devkota/memory-wall/"
+ "../projects/harisharan-adhikari/memory-wall/","../projects/basanti-poudel-baral/memory-wall/"
 ])assert(dest.includes(p),"missing authority / project reference "+p);
 assert(!html.includes("PRJ-000007__")&&!html.includes("1mosr2gahKr4j7xj6BmrIjz4vdCxBYetF"),"do not publish Drive folder IDs");
 const shell=readFileSync(resolve(root,"assets/js/cad-site-shell.js"),"utf8");
