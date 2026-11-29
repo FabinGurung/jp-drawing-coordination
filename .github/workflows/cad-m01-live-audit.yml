@@ -218,9 +218,8 @@ jobs:
         env:
           ASHOK_URL: https://fabingurung.github.io/jp-drawing-coordination/projects/ashok-adhikari/
         run: |
-          node tools/site/ashok-rev04-browser.mjs
-          node tools/site/ashok-usability-browser.mjs
-          node tools/site/ashok-navigation-browser.mjs
+          PROJECT_SITE_URL=https://fabingurung.github.io/jp-drawing-coordination/ node tools/site/ashok-live-edition-binding.mjs
+          PROJECT_SITE_URL=https://fabingurung.github.io/jp-drawing-coordination/ node tools/site/ashok-v37-underporch-option-browser.mjs
           PROJECT_SITE_URL=https://fabingurung.github.io/jp-drawing-coordination/ node tools/site/ashok-grid-browser.mjs
           PROJECT_SITE_URL=https://fabingurung.github.io/jp-drawing-coordination/ node tools/site/ashok-window-colours-browser.mjs
           PROJECT_SITE_URL=https://fabingurung.github.io/jp-drawing-coordination/ node tools/site/project-design-edition-contract-browser.mjs
@@ -386,10 +385,12 @@ jobs:
       - run: npm ci
       - run: npm install --no-save --no-package-lock playwright@1.55.0 pngjs@7.0.0
       - run: npx playwright install --with-deps chromium
-      - name: Recheck retained Ashok engineering interface without requiring internal status visibility
+      - name: Verify retired front door and both exact Ashok model editions
         env:
           ASHOK_URL: https://fabingurung.github.io/jp-drawing-coordination/projects/ashok-adhikari/
-        run: node tools/site/ashok-rev04-browser.mjs
+        run: |
+          PROJECT_SITE_URL=https://fabingurung.github.io/jp-drawing-coordination/ node tools/site/ashok-live-edition-binding.mjs
+          PROJECT_SITE_URL=https://fabingurung.github.io/jp-drawing-coordination/ node tools/site/ashok-v37-underporch-option-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
