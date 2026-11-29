@@ -299,3 +299,48 @@ jobs:
             /tmp/cad-code-library-*.png
             /tmp/cad-memory-wall-*.png
           if-no-files-found: ignore
+
+  prior-release-artifact-readback:
+    # Read-only recovery of the exact last successful deployment; no publishing.
+    # This job is scoped to the PR based on the AAD12 production commit.
+    if: github.event_name == 'pull_request' && github.event.pull_request.base.sha == 'bf523da8a5f0dddf4c0fe32c820a2b756f44dc7c'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Independently compare deployed bytes against archived PR 156 Pages artifact
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, time
+          from urllib.request import Request, urlopen
+          base = 'https://fabingurung.github.io/jp-drawing-coordination/'
+          stamp = '46156920824'
+          def read(path):
+              req = Request(base + path + '?jp_release=' + stamp, headers={'Cache-Control':'no-cache', 'User-Agent':'JP-CAD-Readback'})
+              with urlopen(req, timeout=25) as response:
+                  return response.read()
+          def sha(data):
+              return hashlib.sha256(data).hexdigest()
+          expected = {
+              'cad/provenance.json': '635828921a24f2ea572c8d3e5a5dc0e1aba9118a79ef0676fad11ca5cc8e22c7',
+              '': '3503944c799c24f28ae96e959dfc264bdc12d060461694a37b8125826259212d',
+              'guide/': '35d4b8075dd66ec32b151e483fdf6212ceb6ccba2b35e5a6a396a1107f0b4ed5',
+              'projects/': '250b6032d4358c6a70c2b010d6d46c8303e1539b40cb9551fd40f8c1d9b108fd',
+              'assets/js/cad-site-shell.js': 'c093db3971ebebcb35e74cc42dca9e7cb6ebe0539c7b6e252839cbae4c5f6783'
+          }
+          # All expectations were obtained from GitHub Pages artifact 15268491587,
+          # not the mutable website. Fail closed on every mismatch.
+          manifest = read('cad/provenance.json')
+          assert sha(manifest) == expected['cad/provenance.json'], 'Wrong live provenance bytes'
+          m = json.loads(manifest)
+          assert m['sourceCommitSha'] == 'bf523da8a5f0dddf4c0fe32c820a2b756f44dc7c'
+          assert m['pagesWorkflowRunId'] == stamp and m['constructionApproval'] is False
+          assert len(m['assets']) == 11
+          expected.update(m['assets'])
+          for path, digest in expected.items():
+              data = read(path)
+              actual = sha(data)
+              assert actual == digest, f'LIVE_MISMATCH {path or "homepage"} expected={digest} actual={actual}'
+              print('LIVE_ASSET_MATCH', path or 'homepage', actual, flush=True)
+          assert b'<h1>Building drawings</h1>' in read('')
+          assert b'<h1>How to draw.<br>Then see it in 3D.</h1>' in read('guide/')
+          print('CAD_PRIOR_RELEASE_EXACT_ARTIFACT_READBACK_PASS', stamp, len(expected))
+          PY
