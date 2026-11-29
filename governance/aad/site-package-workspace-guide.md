@@ -12,7 +12,7 @@ The single supported public project template has **five independent chapters**:
 ## Package format and preservation
 Every linked package card shows: title, original module/version label, status, source-backed scope, short description, source location and engineering qualification. It links to the **original** viewer: no copying or overwriting any frozen stage files. Harisharan's foundation-to-plinth materials module now uses the **same card format** as Narayani's original V02–M80 package records.
 
-A project may have **zero** admitted site packages. Absent work remains explicitly pending. A **FROZEN** publication is not an engineering approval. The Narayani M80 tank remains on HOLD. Harisharan estimates remain provisional; Ashok is architectural/MEP coordination only; Ramachandra has no admitted public package.
+A project may have **zero** admitted site packages. Absent work remains explicitly pending. A **FROZEN** publication is not an engineering approval. The Narayani M80 tank remains on HOLD. Harisharan estimates remain provisional; Ashok is architectural/MEP coordination only; Basanti has no admitted public package.
 
 ### Reuse by new projects
 - Create a new project source registry and resolve the canonical Drive originals and current approved revision.

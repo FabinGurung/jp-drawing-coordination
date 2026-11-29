@@ -6,7 +6,7 @@ const routes=[
  ["","CAD home"],["cad/aad/","AI Design Studio"],["cad/brief/","Language preview"],
  ["cad/","CAD Studio"],["guide/","How It Works"],["projects/","Projects"],
  ["projects/narayani-parajuli/","Narayani public hub"],
- ["projects/ramachandra-devkota/","Ramachandra public hub"],
+ ["projects/basanti-poudel-baral/","Basanti public hub"],
  ["research/","Research"],["research/open-architecture-engine/","Research archive"],
  ["research/open-architecture-engine/v0.2/","Research v0.2"],
  ["releases/","Releases"],["source/","Sources"]];

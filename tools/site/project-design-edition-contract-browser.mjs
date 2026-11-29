@@ -75,7 +75,7 @@ try{
     assert.ok((await p.locator('#pw-edition-provenance').textContent()).includes('Architectural version milestone'));
     assert.ok((await p.locator('#pw-edition-provenance a').last().getAttribute('href')).includes('ashok-v3.3.0-window-visibility-review.1'));
    }
-   if(slug==='ramachandra-devkota'){
+   if(slug==='basanti-poudel-baral'){
     assert.equal(await p.locator('#pw-edit-direct').isHidden(),true);
     assert.ok((await p.locator('#pw-edition-provenance').textContent()).includes('Public model not admitted'));
    }

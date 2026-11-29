@@ -80,6 +80,7 @@ jobs:
           node tools/site/ashok-v37-architectural-sheet-smoke.mjs
           node tools/site/cad-client-workspace-smoke.mjs
           node tools/site/cad-standard-studio-smoke.mjs
+          node tools/site/generate-standard-studio-entries.mjs --check
           node tools/site/ashok-window-colours-smoke.mjs
           node tools/site/project-design-edition-contract-smoke.mjs
           node tools/site/amrit-plot-150-v2-smoke.mjs
@@ -159,6 +160,7 @@ jobs:
           node tools/site/aad-edit-handover-browser-smoke.mjs
           node tools/site/aad-cross-project-edit-browser.mjs
           node tools/site/project-workspace-browser.mjs
+          node tools/site/cad-six-project-template-browser.mjs
           node tools/site/cad-control-tower-browser.mjs
           node tools/site/cad-source-axis-contract-browser.mjs
           node tools/site/ashok-grid-browser.mjs
@@ -231,6 +233,11 @@ jobs:
         run: python3 tools/site/retire-client-archive-routes.py dist
       - name: Install the registered Google Drive source gallery
         run: python3 .github/source-gallery/install.py dist jp-drawing-coordination
+      - name: Verify final client artifact before publication
+        run: |
+          (npm run preview -- --host 127.0.0.1 --port 5192 --base=/jp-drawing-coordination/ >/tmp/final-preview.log 2>&1 &)
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:5192/jp-drawing-coordination/ >/dev/null && break; sleep 2; done
+          PROJECT_SITE_URL=http://127.0.0.1:5192/jp-drawing-coordination/ node tools/site/cad-final-client-browser.mjs
       - name: Stamp deployed asset checksums, source commit and upstream QA run into Pages
         env:
           EXPECTED_SOURCE_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}

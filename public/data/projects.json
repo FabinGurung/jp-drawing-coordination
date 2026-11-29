@@ -22,14 +22,14 @@
     {
       "project_id": "PRJ-000029",
       "project_code": "REB-002",
-      "slug": "ramachandra-devkota",
-      "name": "14 One Storey House — Ramachandra Devkota",
+      "slug": "basanti-poudel-baral",
+      "name": "14 Basanti Poudel Baral",
       "organization": "Rohini Engineering and Builders",
       "location": "Ward 14, Pokhara",
       "project_status": "Drawings pending",
       "portal_status": "STANDARD CLIENT STUDIO 1.5",
-      "summary": "Building project registered. Public drawings and measurements remain pending source verification.",
-      "href": "projects/ramachandra-devkota/",
+      "summary": "Project registered. Drawings and measurements await source verification.",
+      "href": "projects/basanti-poudel-baral/",
       "modules": [
         "2D and 3D drawings",
         "Floor views",

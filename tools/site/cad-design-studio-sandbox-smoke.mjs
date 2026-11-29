@@ -33,5 +33,5 @@ const app=fs.readFileSync("cad/aad/multistorey/main.js","utf8");
 assert(app.includes('params.get("sandbox")==="1"')&&app.includes("setDrawMode(true)")&&app.includes('pointerdown'),'sandbox must enable pointer creation');
 assert(app.includes('new DOMPoint(event.clientX,event.clientY)'),'drawing must map actual pointer coordinates');
 const projects=fs.readFileSync("public/projects/index.html","utf8");
-assert(!projects.includes("PRJ-000029"),"unverified/wrong Ramachandra project ID must not be shown");
+assert(!projects.includes("PRJ-000029"),"unverified/wrong Basanti project ID must not be shown");
 console.log("AAD_DRAWING_SANDBOX_STATIC_PASS",JSON.stringify({levels:2,area:initial.area.model,originalWalls:before,createdWallCount:result.result.ids.length,noRealSourceData:true}));

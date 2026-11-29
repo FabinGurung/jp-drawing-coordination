@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {PROJECTS,ALL_WORKSPACE_PROJECTS} from "../../public/assets/js/project-workspace-config.mjs";
-const modelProjects=["narayani-parajuli","ashok-adhikari"],sourceOnly=["harisharan-adhikari","ramachandra-devkota","js-buddha-jewelers","example-empty"];
+const modelProjects=["narayani-parajuli","ashok-adhikari"],sourceOnly=["harisharan-adhikari","basanti-poudel-baral","js-buddha-jewelers","example-empty"];
 for(const slug of modelProjects){
  const p=ALL_WORKSPACE_PROJECTS[slug];assert(p&&p.editions?.length>0);
  assert(p.editions.some(e=>e.manifest?.startsWith("data/projects/"+slug+"/")),slug+" expected exact model-owned source");
@@ -29,5 +29,5 @@ assert(page.includes("if(edition.manifest){"),"Only existing manifest editions c
 assert(page.includes("link.hidden=true;link.removeAttribute('href')"),"Source-only rooms must not offer fake editor");
 const doc=readFileSync("governance/aad/browser-edit-handover.v1.md","utf8");
 assert(doc.includes("Harisharan"),"Cross-project gate rationale missing from governance");
-assert(doc.includes("Ramachandra"),"Missing model source HOLD details");
+assert(doc.includes("Basanti"),"Missing model source HOLD details");
 console.log("AAD_CROSS_PROJECT_EDITOR_GATE_PASS",JSON.stringify({modelReady:modelProjects,sourceOnly,editionCount:modelProjects.reduce((n,s)=>n+PROJECTS[s].editions.length,0)}));

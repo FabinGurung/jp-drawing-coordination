@@ -33,7 +33,7 @@ The current research repository uses \`controls/researcher-folder-contract.json\
 - [Narayani Parajuli](../../public/projects/narayani-parajuli/index.html) — engineering M34 source interpretation and M35 upper-floor source proof are *project* milestones, not shared engine releases.
 - [Ashok Adhikari](../../public/projects/ashok-adhikari/index.html) — architectural layout decisions belong to the Ashok team.
 - [Harisharan Adhikari](../../public/projects/harisharan-adhikari/index.html) — independent work packages and source-review history.
-- [Ramachandra Devkota](../../public/projects/ramachandra-devkota/index.html) — existing project landing.
+- [Basanti Poudel Baral](../../public/projects/basanti-poudel-baral/index.html) — existing project landing.
 - \`public/projects/example-empty/\` — fictional validation fixture only.
 
 ## Current audit boundaries — 2026-11-09

@@ -27,11 +27,11 @@ jobs:
           # The client homepage now opens building projects, not archived editors.
           # Poll this exact presentation before checking routes to avoid stale CDN content.
           for attempt in $(seq 1 20); do
-            if curl --max-time 15 -fsSL "${BASE}" -o /tmp/cad-root.html &&
-               grep -q 'Your building projects' /tmp/cad-root.html; then break; fi
+            if curl --max-time 15 -fsSL "${BASE}?jp_release=${{ github.event.workflow_run.id }}" -o /tmp/cad-root.html &&
+               grep -q 'Building drawings' /tmp/cad-root.html; then break; fi
             echo "Client homepage propagation wait: $attempt"; sleep 10
           done
-          grep -q 'Your building projects' /tmp/cad-root.html
+          grep -q 'Building drawings' /tmp/cad-root.html
           grep -q 'href="./projects/"' /tmp/cad-root.html
           grep -q 'href="./guide/"' /tmp/cad-root.html
           ! grep -q 'href="./cad/brief/"' /tmp/cad-root.html
@@ -47,8 +47,8 @@ jobs:
           grep -q 'data-project="14-amrit-hardware-1"' /tmp/cad-plot150-client.html
           echo "CAD_CLIENT_FIRST_LIVE_NAV_AND_PROJECT_ROUTES_PASS"
           curl -fsSL "${BASE}guide/" -o /tmp/cad-guide.html
-          grep -q 'AI-Aided Drawing' /tmp/cad-guide.html
-          grep -q '07 · TRACE' /tmp/cad-guide.html
+          grep -q 'How to use the drawings' /tmp/cad-guide.html
+          grep -q 'not construction approval' /tmp/cad-guide.html
           curl -fsSL "${BASE}cad/brief/" -o /tmp/cad-brief.html
           grep -q 'AI-AIDED DRAWING' /tmp/cad-brief.html
           grep -q 'How It Works' /tmp/cad-brief.html
@@ -276,11 +276,14 @@ jobs:
           assert m['basis']['structuralReport']['sha256']=='8aa9e0a67817c3d00382f910d3b293cdf172dbda7bda3ea4144308fee4942b35'
           print('HARISHARAN_UPPER_FLOOR_R3_LIVE_REGISTER_PASS')
           PY
-      - name: Verify live Code Library and CAD Memory Wall
+      - name: Verify live Code Library and client Memory Wall
         if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
         env:
           CAD_REFERENCE_BASE: https://fabingurung.github.io/jp-drawing-coordination/
-        run: node tools/site/aad-code-library-browser.mjs
+        run: |
+          CAD_CLIENT_MEMORY_WALL=1 node tools/site/aad-code-library-browser.mjs
+          CAD_FINAL_LIVE=1 PROJECT_SITE_URL=https://fabingurung.github.io/jp-drawing-coordination/ node tools/site/cad-final-client-browser.mjs
+          PROJECT_SITE_URL=https://fabingurung.github.io/jp-drawing-coordination/ node tools/site/cad-six-project-template-browser.mjs
       - name: Archive live Ashok working studio QA
         if: always() && github.event_name == 'workflow_run'
         uses: actions/upload-artifact@v4
@@ -296,3 +299,48 @@ jobs:
             /tmp/cad-code-library-*.png
             /tmp/cad-memory-wall-*.png
           if-no-files-found: ignore
+
+  prior-release-artifact-readback:
+    # Read-only recovery of the exact last successful deployment; no publishing.
+    # This job is scoped to the PR based on the AAD12 production commit.
+    if: github.event_name == 'pull_request' && github.event.pull_request.base.sha == 'bf523da8a5f0dddf4c0fe32c820a2b756f44dc7c'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Independently compare deployed bytes against archived PR 156 Pages artifact
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, time
+          from urllib.request import Request, urlopen
+          base = 'https://fabingurung.github.io/jp-drawing-coordination/'
+          stamp = '46156920824'
+          def read(path):
+              req = Request(base + path + '?jp_release=' + stamp, headers={'Cache-Control':'no-cache', 'User-Agent':'JP-CAD-Readback'})
+              with urlopen(req, timeout=25) as response:
+                  return response.read()
+          def sha(data):
+              return hashlib.sha256(data).hexdigest()
+          expected = {
+              'cad/provenance.json': '635828921a24f2ea572c8d3e5a5dc0e1aba9118a79ef0676fad11ca5cc8e22c7',
+              '': '3503944c799c24f28ae96e959dfc264bdc12d060461694a37b8125826259212d',
+              'guide/': '35d4b8075dd66ec32b151e483fdf6212ceb6ccba2b35e5a6a396a1107f0b4ed5',
+              'projects/': '250b6032d4358c6a70c2b010d6d46c8303e1539b40cb9551fd40f8c1d9b108fd',
+              'assets/js/cad-site-shell.js': 'c093db3971ebebcb35e74cc42dca9e7cb6ebe0539c7b6e252839cbae4c5f6783'
+          }
+          # All expectations were obtained from GitHub Pages artifact 15268491587,
+          # not the mutable website. Fail closed on every mismatch.
+          manifest = read('cad/provenance.json')
+          assert sha(manifest) == expected['cad/provenance.json'], 'Wrong live provenance bytes'
+          m = json.loads(manifest)
+          assert m['sourceCommitSha'] == 'bf523da8a5f0dddf4c0fe32c820a2b756f44dc7c'
+          assert m['pagesWorkflowRunId'] == stamp and m['constructionApproval'] is False
+          assert len(m['assets']) == 11
+          expected.update(m['assets'])
+          for path, digest in expected.items():
+              data = read(path)
+              actual = sha(data)
+              assert actual == digest, f'LIVE_MISMATCH {path or "homepage"} expected={digest} actual={actual}'
+              print('LIVE_ASSET_MATCH', path or 'homepage', actual, flush=True)
+          assert b'<h1>Building drawings</h1>' in read('')
+          assert b'<h1>How to draw.<br>Then see it in 3D.</h1>' in read('guide/')
+          print('CAD_PRIOR_RELEASE_EXACT_ARTIFACT_READBACK_PASS', stamp, len(expected))
+          PY

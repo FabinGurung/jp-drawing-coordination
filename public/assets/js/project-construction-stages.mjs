@@ -36,7 +36,7 @@ export const PROJECT_STAGE_EVIDENCE=Object.freeze({
  'narayani-parajuli':NARAYANI,
  'harisharan-adhikari':HARISHARAN,
  'ashok-adhikari':ASHOK,
- 'ramachandra-devkota':{},
+ 'basanti-poudel-baral':{},
  'js-buddha-jewelers':{},
  '14-amrit-hardware-1':{}
 });
@@ -45,7 +45,7 @@ const INTRO={
  'narayani-parajuli':'The seven frozen V02–M80 work packages are preserved as original detailed viewers. They remain work-package records, not alternative design editions.',
  'harisharan-adhikari':'Seven separate source-qualified V02–M80 stage pages link through the original 18-column takeoff. M50 dowels and M80 tank explicitly remain unadmitted as fabrication packages; all actual material quantities are provisional.',
  'ashok-adhikari':'Architectural and MEP coordination is published. Stage-specific structural reinforcement, materials and fabrication orders are not admitted.',
- 'ramachandra-devkota':'REV02 is the current source family, but public stage-specific geometry, quantities and approved work packages have not been admitted.',
+ 'basanti-poudel-baral':'REV02 is the current source family, but public stage-specific geometry, quantities and approved work packages have not been admitted.',
  'js-buddha-jewelers':'JS Buddhal Jewelers Ward 11 identity is owner-confirmed. Received DXF/DWG has ten A3 layouts; old copied title block needs a controlled drawing revision, and structural engineering admission remains on HOLD.'
 };
 export function availableConstructionStages(slug){

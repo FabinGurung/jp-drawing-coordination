@@ -31,12 +31,12 @@ The following never create design editions by themselves: a CSS/theme/window-col
 
 ## Shared engine inheritance across all projects
 
-The real project roots `/projects/ashok-adhikari/`, `/projects/narayani-parajuli/`, `/projects/harisharan-adhikari/` and `/projects/ramachandra-devkota/` all import **the same** `public/assets/js/project-workspace.mjs`. Their adapter/source data is different and remains project-owned.
+The real project roots `/projects/ashok-adhikari/`, `/projects/narayani-parajuli/`, `/projects/harisharan-adhikari/` and `/projects/basanti-poudel-baral/` all import **the same** `public/assets/js/project-workspace.mjs`. Their adapter/source data is different and remains project-owned.
 
 - Ashok: `v3-3` is a released *architectural review* baseline; `v3-2`, `v3-grid`, `v3`, `v2`, `v1` remain selectable. Window colors and coordinate inspector fixes belong to the shared engine and the existing v3.3 visual milestone, **not v3.4 geometry**.
 - Narayani: `source-current` is a current source-review family, not a fictitious v2 design. V02–M80 and M-series project reviews are evidence/workbenches, not editions.
 - Harisharan: `without-basement` is a source-interpreted design option; its member/stage pages remain independent historic workbenches.
-- Ramachandra: `rev02` is the source family with **no admitted public building model**. Display genuine unavailable states rather than pretend Ashok-style 2D/3D.
+- Basanti: `rev02` is the source family with **no admitted public building model**. Display genuine unavailable states rather than pretend Ashok-style 2D/3D.
 - The `example-empty` project is a fictional test fixture and must never become a real project, source admission, cost or issued design.
 
 ## Regression and rollback

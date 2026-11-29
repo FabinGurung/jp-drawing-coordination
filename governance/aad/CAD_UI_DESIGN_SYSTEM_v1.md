@@ -17,7 +17,7 @@ The homepage shows exactly one prominent editor launch. Earlier experiments are 
 All other pages remain reachable under **expandable disclosure**:
 - Capabilities & engines: native tests, M01–M12, production/private execution boundaries.
 - Research: v0.1/v0.2 canonical geometry proofs and archived datasets.
-- Projects: governed Narayani and Ramachandra portals; M80 remains HOLD.
+- Projects: governed Narayani and Basanti portals; M80 remains HOLD.
 - Releases & Sources: immutable history and public-safe provenance.
 
 The homepage is a **single-product entrypoint**, not another geometry engine, project authority, or duplicate A7 catalogue.

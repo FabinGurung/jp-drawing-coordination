@@ -4,7 +4,7 @@ const level=(id,name,note='')=>({id,name,note});
 const archive={title:'Earlier interface record',href:'record.html',note:'Retained navigation, explanations and source links. Interface history is not a new design edition.'};
 export const PROJECTS={
  '14-amrit-hardware-1':{
-  name:'14_Amrit_Hardware_1 · Plot 150',company:'Rohini Engineering and Builders · Pokhara Ward 14',
+  name:'14_Amrit_Hardware_1 · Plot 150',clientTheme:'monochrome',company:'Rohini Engineering and Builders · Pokhara Ward 14',
   status:'Ground floor · 2 bedrooms · Black and white · Feet only',workspaceEngineVersion:'1.4.0',defaultLevel:'site',
   editions:[
    {id:'owner-concept-v5',kind:'design-option',lifecycle:'SOURCE_REVIEW',snapshotPolicy:'SOURCE_POINTER',predecessorId:'owner-concept-v4',
@@ -63,12 +63,12 @@ export const PROJECTS={
   programme:'No verified project schedule, activities, dates or dependencies registered. Peer Scheduling ownership applies.',
   sourceGroups:[{title:'5.1 · Confirmed project identity / original file history',links:[{title:'Current identity-confirmed source intake · v2',href:'../../data/projects/js-buddha-jewelers/source-intake.v2.json',note:'Fishtail Builders; JS Buddhal Jewelers, Ward 11 owner-confirmed. Old copied title block must still be corrected in a new source revision.'},{title:'Previous as-received source intake · v1 (history)',href:'../../data/projects/js-buddha-jewelers/source-intake.v1.json',note:'Immutable intake snapshot before owner clarification. Source filenames and legacy public route are retained for traceability.'},{title:'Source review / title-block correction gate',href:'source-review/',note:'Owner name and Ward 11 are resolved; native CAD title block and municipality must still be reviewed before issuing drawings.'},{title:'A4 print and close-up method',href:'print/',note:'Native AutoCAD A4 plot settings, original A3 page setup and changed physical scale disclaimer.'},{title:'Unadmitted structural axis register',href:'../../data/projects/js-buddha-jewelers/source-axis-register.v1.json',note:'No invented column axes or member positions.'},{title:'CAD project Memory Wall',href:'memory-wall/',note:'Shared engineering review and 16-step normalization checklists.'}]}]
  },
- 'ramachandra-devkota':{
-  name:'Ramachandra Devkota',company:'Rohini Engineering and Builders · REB-002',status:'Planned · public model pending',workspaceEngineVersion:'1.4.0',defaultLevel:'gf',
-  editions:[{id:'rev02',kind:"source-family",lifecycle:"SOURCE_PENDING",snapshotPolicy:"SOURCE_POINTER",predecessorId:null,sourceRef:null,name:'REV02 · CAD source',basis:'Current governed DWG/DXF source family. Public geometry admission is pending.',levels:[level('substructure','Through plinth beam'),level('gf','Ground floor'),level('roof','Roof')]}],
+ 'basanti-poudel-baral':{
+  name:'Basanti Poudel Baral',company:'Rohini Engineering and Builders · REB-002',status:'Planned · public model pending',workspaceEngineVersion:'1.4.0',defaultLevel:'gf',
+  editions:[{id:'rev02',kind:"source-family",lifecycle:"SOURCE_PENDING",snapshotPolicy:"SOURCE_POINTER",predecessorId:null,sourceRef:null,name:'REV02 · CAD source',basis:'Original drawing evidence retained. Public geometry admission is pending.',levels:[level('substructure','Through plinth beam'),level('gf','Ground floor'),level('roof','Roof')]}],
   quantities:'Public measurement lines, structural schedules and a checked BBS are not supplied. Pending quantities remain unknown, not zero.',
   programme:'Construction start and an accepted activity network are not established. No programme dates are invented.',
-  sourceGroups:[{title:'5.1 · Authorized workspaces',links:[{title:'Restricted live Estimate / BOQ',href:'https://docs.google.com/spreadsheets/d/1JoCVJnHHMAAe42uvpGK6PydJ6p85apWwVqIYCzlkYrc/edit',note:'Google named-account access applies. Internal preliminary estimate; not a contract sum.'},{title:'Restricted current project state',href:'https://docs.google.com/document/d/13tFNFy0MX2ZbXRW3KlkgzsafitPKS8rrVJnmcqKFx1M/edit',note:'Google named-account access applies.'}]},{title:'5.2 · Source and publication gates',links:[archive]}]
+  sourceGroups:[{title:'Drawings and guidance',links:[{title:'Drawing viewing guide',href:'../../guide/',note:'Project geometry remains pending source review.'}]}]
  }
 };
 export const CHAPTERS=[['views','01','Drawings'],['boq','02','Measurements'],['packages','04','Project details'],['sources','05','Documents'],['more','⋯','Help']];

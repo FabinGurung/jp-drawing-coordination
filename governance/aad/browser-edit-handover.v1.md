@@ -13,7 +13,7 @@ The shared editor lives in `cad/aad/multistorey/`; project-entry routing uses `p
 | Narayani Parajuli | Open model editor + edit history | Admitted AAD model; source-review overlay and engineering HOLDs preserved |
 | Ashok Adhikari | Open model editor + edit history | The selected v1/v2/v3/v3.1/v3.2 architectural-review manifest, not another project's edition |
 | Harisharan Adhikari | Project-scoped change-request form | Linked source/axonometric engineering viewer, not admitted as shared editable AAD floorGraph |
-| Ramachandra Devkota | Project-scoped change-request form | DWG/DXF source family, but public editable building model not admitted |
+| Basanti Poudel Baral | Project-scoped change-request form | DWG/DXF source family, but public editable building model not admitted |
 | Example-empty template | Project-scoped change-request form | Empty template, not a client model |
 
 **Change requests** use a separate `jp-cad://aad-project-change-requests/1` format: project slug, selected edition, source manifest when available, floor/phase, object/source ID, action, reason and explicit `REVIEW_REQUIRED_NOT_APPLIED`. This record is not an executed deletion or a JSON Patch.

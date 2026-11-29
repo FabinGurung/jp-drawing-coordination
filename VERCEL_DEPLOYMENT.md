@@ -11,10 +11,10 @@ Output directory: `dist`
 
 - `/` — project registry
 - `/projects/narayani-parajuli/` — Narayani project subpage; existing V02→M80 viewer assets remain under `/stages/`
-- `/projects/ramachandra-devkota/` — Ramachandra Devkota project subpage
+- `/projects/basanti-poudel-baral/` — Basanti Poudel Baral project subpage
 
 ## Safety / promotion gate
 
 Do not claim production deployment from the Git commit alone. Promotion requires successful build/typecheck, public-safety readback, A9 Local/Main registration, deployment-provider readback and a verified public URL.
 
-Narayani M80 remains `CODAL_NOT_VERIFIED / HOLD / DEFERRED`. Ramachandra Devkota remains `PLANNED`; its estimate is internal/preliminary.
+Narayani M80 remains `CODAL_NOT_VERIFIED / HOLD / DEFERRED`. Basanti Poudel Baral remains `PLANNED`; its estimate is internal/preliminary.

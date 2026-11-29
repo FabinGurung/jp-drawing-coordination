@@ -7,6 +7,16 @@ const expected=process.env.EXPECTED_SOURCE_SHA;
 const actual=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 if(!/^[a-f0-9]{40}$/.test(actual)||actual!==expected)throw Error('CAD Pages source SHA mismatch; refuse publishing');
 const assets=[
+'index.html',
+'projects/index.html',
+'memory-wall/index.html',
+'data/projects.json',
+'projects/14-amrit-hardware-1/index.html',
+'projects/ashok-adhikari/index.html',
+'projects/basanti-poudel-baral/index.html',
+'projects/harisharan-adhikari/index.html',
+'projects/js-buddha-jewelers/index.html',
+'projects/narayani-parajuli/index.html',
 'assets/js/harisharan-seven-stages.mjs',
 'assets/js/harisharan-stage-app.mjs',
 'assets/js/harisharan-review-data.mjs',
