@@ -27,7 +27,7 @@ jobs:
           # The client homepage now opens building projects, not archived editors.
           # Poll this exact presentation before checking routes to avoid stale CDN content.
           for attempt in $(seq 1 20); do
-            if curl --max-time 15 -fsSL "${BASE}" -o /tmp/cad-root.html &&
+            if curl --max-time 15 -fsSL "${BASE}?jp_release=${{ github.event.workflow_run.id }}" -o /tmp/cad-root.html &&
                grep -q 'Building drawings' /tmp/cad-root.html; then break; fi
             echo "Client homepage propagation wait: $attempt"; sleep 10
           done
@@ -276,11 +276,14 @@ jobs:
           assert m['basis']['structuralReport']['sha256']=='8aa9e0a67817c3d00382f910d3b293cdf172dbda7bda3ea4144308fee4942b35'
           print('HARISHARAN_UPPER_FLOOR_R3_LIVE_REGISTER_PASS')
           PY
-      - name: Verify live Code Library and CAD Memory Wall
+      - name: Verify live Code Library and client Memory Wall
         if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
         env:
           CAD_REFERENCE_BASE: https://fabingurung.github.io/jp-drawing-coordination/
-        run: node tools/site/aad-code-library-browser.mjs
+        run: |
+          CAD_CLIENT_MEMORY_WALL=1 node tools/site/aad-code-library-browser.mjs
+          CAD_FINAL_LIVE=1 PROJECT_SITE_URL=https://fabingurung.github.io/jp-drawing-coordination/ node tools/site/cad-final-client-browser.mjs
+          PROJECT_SITE_URL=https://fabingurung.github.io/jp-drawing-coordination/ node tools/site/cad-six-project-template-browser.mjs
       - name: Archive live Ashok working studio QA
         if: always() && github.event_name == 'workflow_run'
         uses: actions/upload-artifact@v4

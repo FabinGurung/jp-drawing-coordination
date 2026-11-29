@@ -15,8 +15,8 @@ assert.equal(await page.locator('#rule-body tr').count(),39);assert.equal(await 
  await page.locator('#rule-search').fill('head');assert.ok(await page.locator('#rule-body tr').count()<39);await page.locator('#rule-search').fill('');await page.locator('#source-filter').selectOption('NBC208');assert.ok(await page.locator('#rule-body tr').count()>=6);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Code library overflows viewport');
  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:'/tmp/cad-code-library-'+width+'.png',fullPage:false});
- assert.equal((await page.goto(base+'memory-wall/',{waitUntil:'networkidle'})).status(),200);assert.equal(await page.locator('.step').count(),4);assert.match(await page.locator('main').textContent(),/same native Google Doc ID/);
- await page.locator('.toc a[href="#versions"]').click();assert.equal(await page.evaluate(()=>location.hash),'#versions');
+ assert.equal((await page.goto(base+'memory-wall/',{waitUntil:'networkidle'})).status(),200);if(process.env.CAD_CLIENT_MEMORY_WALL==='1'){assert.match(await page.locator('h1').textContent(),/Project milestones/);assert.match(await page.locator('main').textContent(),/Basanti Poudel Baral/);}else{assert.equal(await page.locator('.step').count(),4);assert.match(await page.locator('main').textContent(),/same native Google Doc ID/);
+ await page.locator('.toc a[href="#versions"]').click();assert.equal(await page.evaluate(()=>location.hash),'#versions');}
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Memory Wall overflows viewport');
  await page.screenshot({path:'/tmp/cad-memory-wall-'+width+'.png',fullPage:false});assert.deepEqual(errors,[]);await page.close();
  }console.log('CAD_CODE_LIBRARY_MEMORY_WALL_BROWSER_PASS phone/desktop; 39 rules; 10 references; hydraulic calculator; stable-document policy');

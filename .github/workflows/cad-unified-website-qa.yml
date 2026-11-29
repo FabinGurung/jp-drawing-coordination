@@ -135,6 +135,12 @@ jobs:
           git diff --exit-code -- public/research/open-architecture-engine-v0.1 public/research/open-architecture-engine-v0.2
       - name: Verify client-only archive redirects in the final staging artifact
         run: python3 tools/site/retire-client-archive-routes.py dist
+      - name: Verify final client artifact after retirement and source gallery
+        run: |
+          python3 .github/source-gallery/install.py dist jp-drawing-coordination
+          (npm run preview -- --host 127.0.0.1 --port 5192 --base=/JP_Computer-Aided-Drawings/ >/tmp/final-preview.log 2>&1 &)
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:5192/JP_Computer-Aided-Drawings/ >/dev/null && break; sleep 2; done
+          PROJECT_SITE_URL=http://127.0.0.1:5192/JP_Computer-Aided-Drawings/ node tools/site/cad-final-client-browser.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: cad-unified-site-staging
