@@ -1,8 +1,7 @@
 name: CAD Plot 150 — Google Docs SVG source review
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '17 * * * *' # UTC; GitHub schedule can be delayed, not an instant Drive webhook
+  # Optional authenticated import only. AI-mediated publication is the normal workflow.
 permissions:
   contents: write
   pull-requests: write
@@ -24,8 +23,8 @@ jobs:
             echo 'ready=yes' >> "$GITHUB_OUTPUT"
           else
             echo 'ready=no' >> "$GITHUB_OUTPUT"
-            echo '::error::Set CAD_PLOT150_GOOGLE_DOC_ID, CAD_PLOT150_THREEJS_DOC_ID and CAD_GOOGLE_SERVICE_ACCOUNT_JSON and share the native Google Doc with that service account. No public URL/token fallback is permitted.'
-            exit 1
+            echo '::notice::Optional importer is not configured. Set CAD_PLOT150_GOOGLE_DOC_ID, CAD_PLOT150_THREEJS_DOC_ID and CAD_GOOGLE_SERVICE_ACCOUNT_JSON and share the native Google Doc with that service account. No public URL/token fallback is permitted.'
+            exit 0
           fi
       - uses: actions/checkout@v4
         if: steps.setup.outputs.ready == 'yes'

@@ -222,7 +222,7 @@ jobs:
           PROJECT_SITE_URL=https://fabingurung.github.io/jp-drawing-coordination/ node tools/site/ashok-v37-underporch-option-browser.mjs
           PROJECT_SITE_URL=https://fabingurung.github.io/jp-drawing-coordination/ node tools/site/ashok-grid-browser.mjs
           PROJECT_SITE_URL=https://fabingurung.github.io/jp-drawing-coordination/ node tools/site/ashok-window-colours-browser.mjs
-          PROJECT_SITE_URL=https://fabingurung.github.io/jp-drawing-coordination/ node tools/site/project-design-edition-contract-browser.mjs
+          CAD_FINAL_LIVE=1 PROJECT_SITE_URL=https://fabingurung.github.io/jp-drawing-coordination/ node tools/site/project-design-edition-contract-browser.mjs
       - name: Verify live Harisharan R1-R4 source, routes, and approved-status gates
         if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
         run: |
@@ -400,4 +400,41 @@ jobs:
             /tmp/ashok-qa02-*.png
             /tmp/ashok-roof-access-*.png
             /tmp/ashok-headroom-*.json
+          if-no-files-found: ignore
+
+  aad14-exact-current-production-readback:
+    if: github.event_name == 'pull_request' && github.event.pull_request.base.sha == 'cf8da4df94144a25ec59b2e3fd1959d39adc380b'
+    runs-on: ubuntu-24.04
+    env:
+      PROJECT_SITE_URL: https://fabingurung.github.io/jp-drawing-coordination/
+      CAD_REFERENCE_BASE: https://fabingurung.github.io/jp-drawing-coordination/
+      CAD_PUBLIC_BASE: https://fabingurung.github.io/jp-drawing-coordination/
+      VERIFIED_SOURCE_SHA: cf8da4df94144a25ec59b2e3fd1959d39adc380b
+      PAGES_WORKFLOW_RUN_ID: '46394070802'
+      CAD_FINAL_LIVE: '1'
+      CAD_CLIENT_MEMORY_WALL: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm}
+      - run: npm ci
+      - run: npm install --no-save --no-package-lock playwright@1.55.0 pngjs@7.0.0
+      - run: npx playwright install --with-deps chromium
+      - name: Verify exact deployed artifact and all previously unreached client checks
+        run: |
+          node tools/site/cad-live-provenance-readback.mjs
+          node tools/site/project-design-edition-contract-browser.mjs
+          node tools/site/harisharan-review-ledger-browser.mjs
+          node tools/site/harisharan-upper-floor-browser.mjs
+          node tools/site/aad-code-library-browser.mjs
+          node tools/site/cad-final-client-browser.mjs
+          node tools/site/cad-six-project-template-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aad14-current-production-readback
+          path: |
+            /tmp/cad-memory-wall-*.png
+            /tmp/client-template-*.png
+            /tmp/cad-code-library-*.png
           if-no-files-found: ignore
