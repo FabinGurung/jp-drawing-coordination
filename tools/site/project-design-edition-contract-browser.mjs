@@ -3,6 +3,7 @@ import {chromium} from 'playwright';
 import {PROJECTS,ALL_WORKSPACE_PROJECTS} from '../../public/assets/js/project-workspace-config.mjs';
 
 const root=process.env.PROJECT_SITE_URL||'http://127.0.0.1:5191/JP_Computer-Aided-Drawings/';
+const live=process.env.CAD_FINAL_LIVE==='1';
 const browser=await chromium.launch({headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader']});
 try{
  for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
@@ -12,6 +13,7 @@ try{
    const edition=project.editions[0];
    const url=root+'projects/'+slug+'/?edition='+encodeURIComponent(edition.id)+'&panel=views&phase='+encodeURIComponent(project.defaultLevel)+'&layout=split#views';
    const res=await p.goto(url,{waitUntil:'domcontentloaded',timeout:45000});
+   if(live&&project.synthetic){assert.equal(res.status(),404,slug+' must be absent from production');console.log('PROJECT_EDITION_SYNTHETIC_RETIRED_PASS',viewport.width,slug);await p.close();continue;}
    assert.equal(res.status(),200,slug);
    await p.waitForFunction(id=>document.getElementById('pw-edition-provenance')?.dataset.editionId===id,edition.id,{timeout:45000});
    const status=await p.evaluate(()=>{
