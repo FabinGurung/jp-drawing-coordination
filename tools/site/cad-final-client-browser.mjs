@@ -6,6 +6,8 @@ const base=process.env.PROJECT_SITE_URL;
 assert(base,'PROJECT_SITE_URL must identify the final artifact or actual production origin');
 const live=process.env.CAD_FINAL_LIVE==='1';
 const expected=['14-amrit-hardware-1','ashok-adhikari','basanti-poudel-baral','harisharan-adhikari','js-buddha-jewelers','narayani-parajuli'];
+const retiredRoutes=["memory-wall/level-1/index.html","memory-wall/pages/index.html","releases/index.html","knowledge-centre/index.html","source/index.html","projects/ashok-adhikari/memory-wall/index.html","projects/narayani-parajuli/memory-wall/index.html","projects/harisharan-adhikari/memory-wall/index.html","projects/basanti-poudel-baral/memory-wall/index.html","projects/js-buddha-jewelers/memory-wall/index.html","projects/14-amrit-hardware-1/memory-wall/index.html","projects/example-empty/memory-wall/index.html","projects/narayani-parajuli/record.html","projects/ashok-adhikari/record.html","projects/basanti-poudel-baral/record.html","research/index.html","research/open-architecture-engine-v0.1/index.html","research/open-architecture-engine-v0.2/index.html","research/open-architecture-engine/index.html","research/open-architecture-engine/v0.2/index.html","templates/project-workspace/index.html","templates/project-workspace/control-tower/index.html","projects/example-empty/index.html"];
+if(!live)for(const path of retiredRoutes)assert(!existsSync(join('dist',path)),'Retired file remains: '+path);
 const forbidden=/ramachandra[- ]devkota/i;
 const registry=JSON.parse(readFileSync('public/data/projects.json','utf8')).projects;
 assert.deepEqual(registry.map(p=>p.slug).sort(),expected);
@@ -24,6 +26,9 @@ try{
   assert.equal((await page.goto(new URL('memory-wall/',base).href,{waitUntil:'domcontentloaded'})).status(),200);
   assert.match(await page.locator('h1').innerText(),/Project milestones/);
   assert.match(await page.locator('main').innerText(),/Basanti Poudel Baral/);
+  assert.match(await page.locator('#workflow').innerText(),/deliberately AI-mediated/);
+  assert.equal(await page.locator('#engines tbody tr').count(),8);
+  if(live)for(const path of retiredRoutes){const response=await page.request.get(new URL(path,base).href,{maxRedirects:0});assert.equal(response.status(),404,'Retired route still public: '+path);}
   assert.doesNotMatch(await page.locator('main').innerText(),forbidden);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   await page.screenshot({path:'/tmp/cad-memory-wall-final-'+width+'.png'});
