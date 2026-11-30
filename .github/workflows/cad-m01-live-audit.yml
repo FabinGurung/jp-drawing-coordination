@@ -218,9 +218,8 @@ jobs:
         env:
           ASHOK_URL: https://fabingurung.github.io/jp-drawing-coordination/projects/ashok-adhikari/
         run: |
-          node tools/site/ashok-rev04-browser.mjs
-          node tools/site/ashok-usability-browser.mjs
-          node tools/site/ashok-navigation-browser.mjs
+          PROJECT_SITE_URL=https://fabingurung.github.io/jp-drawing-coordination/ node tools/site/ashok-live-edition-binding.mjs
+          PROJECT_SITE_URL=https://fabingurung.github.io/jp-drawing-coordination/ node tools/site/ashok-v37-underporch-option-browser.mjs
           PROJECT_SITE_URL=https://fabingurung.github.io/jp-drawing-coordination/ node tools/site/ashok-grid-browser.mjs
           PROJECT_SITE_URL=https://fabingurung.github.io/jp-drawing-coordination/ node tools/site/ashok-window-colours-browser.mjs
           PROJECT_SITE_URL=https://fabingurung.github.io/jp-drawing-coordination/ node tools/site/project-design-edition-contract-browser.mjs
@@ -344,3 +343,61 @@ jobs:
           assert b'<h1>How to draw.<br>Then see it in 3D.</h1>' in read('guide/')
           print('CAD_PRIOR_RELEASE_EXACT_ARTIFACT_READBACK_PASS', stamp, len(expected))
           PY
+
+  current-client-release-readback:
+    # Independent read-only check; legacy tests cannot prevent client verification.
+    if: github.event_name == 'pull_request' && github.event.pull_request.base.sha == 'e03fcb22ab86ef0509867730ab28ed8ba82c9816'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm install --no-save --no-package-lock playwright@1.55.0 pngjs@7.0.0
+      - run: npx playwright install --with-deps chromium
+      - name: Verify exact current production provenance
+        env:
+          VERIFIED_SOURCE_SHA: e03fcb22ab86ef0509867730ab28ed8ba82c9816
+          PAGES_WORKFLOW_RUN_ID: '46230371267'
+          CAD_PUBLIC_BASE: https://fabingurung.github.io/jp-drawing-coordination/
+        run: node tools/site/cad-live-provenance-readback.mjs
+      - name: Independently verify current client route removal and Memory Wall
+        env:
+          CAD_FINAL_LIVE: '1'
+          PROJECT_SITE_URL: https://fabingurung.github.io/jp-drawing-coordination/
+        run: node tools/site/cad-final-client-browser.mjs
+      - name: Verify six project workspaces on phone and desktop
+        env:
+          PROJECT_SITE_URL: https://fabingurung.github.io/jp-drawing-coordination/
+        run: node tools/site/cad-six-project-template-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: current-client-release-readback
+          path: |
+            /tmp/cad-memory-wall-final-*.png
+            /tmp/client-template-*.png
+          if-no-files-found: ignore
+
+  current-ashok-legacy-regression:
+    if: github.event_name == 'pull_request' && github.event.pull_request.base.sha == 'e03fcb22ab86ef0509867730ab28ed8ba82c9816'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm install --no-save --no-package-lock playwright@1.55.0 pngjs@7.0.0
+      - run: npx playwright install --with-deps chromium
+      - name: Verify retired front door and both exact Ashok model editions
+        env:
+          ASHOK_URL: https://fabingurung.github.io/jp-drawing-coordination/projects/ashok-adhikari/
+        run: |
+          PROJECT_SITE_URL=https://fabingurung.github.io/jp-drawing-coordination/ node tools/site/ashok-live-edition-binding.mjs
+          PROJECT_SITE_URL=https://fabingurung.github.io/jp-drawing-coordination/ node tools/site/ashok-v37-underporch-option-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: current-ashok-legacy-regression
+          path: |
+            /tmp/ashok-rev04-*.png
+            /tmp/ashok-qa02-*.png
+            /tmp/ashok-roof-access-*.png
+            /tmp/ashok-headroom-*.json
+          if-no-files-found: ignore

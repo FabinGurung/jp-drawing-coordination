@@ -14,7 +14,8 @@ try{
   const frame=page.frameLocator('#ashok-engine');
   const renderProof=()=>page.locator('#ashok-engine').evaluate(f=>f.contentWindow.AADStudio.getViewportProof());
   await frame.locator('#viewer3d canvas').waitFor({timeout:45000});
-  await frame.locator('#action-status').filter({hasText:'Shared AAD building assembly ready'}).waitFor({timeout:45000});
+  // Readiness is a model contract; the client UI intentionally hides internal status text.
+  await frame.locator('#action-status').filter({hasText:'Shared AAD building assembly ready'}).waitFor({state:'attached',timeout:45000});
   const result=await page.locator('#ashok-engine').evaluate(f=>f.contentWindow.AADStudio.getSnapshot().assembly);
   assert.equal(result.projectId,'ashok-adhikari');assert.equal(result.levels.length,2);assert.equal(result.counts.wall,49);
   assert.equal(result.counts.column,28);assert.equal(result.counts.window,18);assert.ok(result.counts.furniture>=30);
