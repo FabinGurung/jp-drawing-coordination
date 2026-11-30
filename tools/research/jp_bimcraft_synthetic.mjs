@@ -46,6 +46,8 @@ export async function jpAadMode({APP,WebIFC,IfcModel,quiet}) {
   const win=s.openings.find(o=>o.kind==='window');
   ed.modelChange(OPS.changeOpening(openIds.get(win.element_id),{width:win.width_mm+100}));
   check('window mutation retains identities',()=>verify(ed,100));
+  fs.mkdirSync(process.env.JP_EVIDENCE,{recursive:true});
+  fs.writeFileSync(path.join(process.env.JP_EVIDENCE,'jp-window-widened.ifc'),ed.save());
   ed.undo();check('undo restores original',()=>verify(ed));
   ed.redo();check('redo restores mutation',()=>verify(ed,100));
   ed.undo();
@@ -53,8 +55,41 @@ export async function jpAadMode({APP,WebIFC,IfcModel,quiet}) {
   const e2=await quiet(IfcModel.create)(WebIFC,null);
   await quiet(b=>e2.load(b))(bytes);
   check('IFC save and native reopen preserve walls, hosts, opening identities',()=>verify(new IfcEditor(WebIFC,e2)));
-  fs.mkdirSync(process.env.JP_EVIDENCE,{recursive:true});
+  // JP owns the shared node. Explicitly plan every incident native wall in one undoable transaction.
+  const original=[6000,0],target=[6200,100],same=(a,b)=>a.every((x,i)=>Math.abs(x-b[i])<.01);
+  const moves=new Map();
+  for(const wall of s.walls){
+    const a=same(wall.start_mm,original)?target:wall.start_mm;
+    const b=same(wall.end_mm,original)?target:wall.end_mm;
+    if(!same(a,wall.start_mm)||!same(b,wall.end_mm))moves.set(ids.get(wall.element_id),{a,b});
+  }
+  assert.equal(moves.size,2,'Two walls must share the selected fixture node');
+  const verifyConnected=editor=>{
+    const snap=OPS.snapshotModel(editor);
+    assert.equal(snap.walls.length,s.walls.length);
+    for(const wall of s.walls){
+      const guid=ids.get(wall.element_id),actual=snap.walls.find(x=>x.guid===guid),expected=moves.get(guid)||{a:wall.start_mm,b:wall.end_mm};
+      assert.ok(actual);
+      actual.a.forEach((x,i)=>near(x,expected.a[i]));actual.b.forEach((x,i)=>near(x,expected.b[i]));
+      near(actual.t,wall.thickness_mm);near(actual.height,wall.height_mm);
+    }
+    verify(editor);
+  };
+  ed.modelChange(OPS.changeWallsBy(moves.keys().next().value,()=>moves));
+  check('explicit JP shared-node movement carries both native wall endpoints',()=>verifyConnected(ed));
+  const movedBytes=ed.save();
+  const e3=await quiet(IfcModel.create)(WebIFC,null);
+  await quiet(b=>e3.load(b))(movedBytes);
+  check('connected wall movement survives native IFC save and reopen',()=>verifyConnected(new IfcEditor(WebIFC,e3)));
+  fs.writeFileSync(path.join(process.env.JP_EVIDENCE,'jp-connected-node.ifc'),movedBytes);
+  ed.undo();check('one undo restores exact wall endpoints and openings',()=>{
+    verify(ed);
+    const snap=OPS.snapshotModel(ed);
+    for(const wall of s.walls){const x=snap.walls.find(y=>y.guid===ids.get(wall.element_id));x.a.forEach((v,i)=>near(v,wall.start_mm[i]));x.b.forEach((v,i)=>near(v,wall.end_mm[i]));}
+  });
+  ed.redo();check('one redo restores all connected endpoints',()=>verifyConnected(ed));
+  ed.undo();
   fs.writeFileSync(path.join(process.env.JP_EVIDENCE,'jp-synthetic.ifc'),bytes);
-  fs.writeFileSync(path.join(process.env.JP_EVIDENCE,'bimcraft-jp-receipt.json'),JSON.stringify({source:src.project_id,checks,wallIds:Object.fromEntries(ids),openingIds:Object.fromEntries(openIds),limitations:['Slab, full IFC oracle comparison, SVG/DXF/glTF equivalence and BCF not covered by this targeted test.']},null,2));
+  fs.writeFileSync(path.join(process.env.JP_EVIDENCE,'bimcraft-jp-receipt.json'),JSON.stringify({source:src.project_id,checks,wallIds:Object.fromEntries(ids),openingIds:Object.fromEntries(openIds),connectedNode:{original,target,wallGuids:[...moves.keys()]},limitations:['Slab, full IFC oracle comparison, SVG/DXF/glTF equivalence and BCF not covered by this targeted test.']},null,2));
   return 0;
 }
