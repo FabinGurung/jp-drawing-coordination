@@ -11,10 +11,10 @@ let generated=0,unchanged=0;
 for(const slug of registered){
  const project=PROJECTS[slug];
  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))throw Error('Unsafe project route '+slug);
- const theme=project.clientTheme||'standard';
- if(!['standard','monochrome'].includes(theme))throw Error('Unsupported client theme '+theme);
+ // One mandatory client theme for every current and future project.
+ if(!template.includes('data-client-theme="monochrome"'))throw Error('Missing universal monochrome theme');
  const target=path.join('public','projects',slug,'index.html');
- const expected=template.replaceAll('{{PROJECT_SLUG}}',slug).replaceAll('{{PROJECT_TITLE}}',html(project.name)).replaceAll('{{PROJECT_THEME}}',theme);
+ const expected=template.replaceAll('{{PROJECT_SLUG}}',slug).replaceAll('{{PROJECT_TITLE}}',html(project.name));
  const previous=fs.existsSync(target)?fs.readFileSync(target,'utf8'):null;
  if(previous===expected){unchanged++;continue;}
  if(process.argv.includes('--check'))throw Error('Regenerate '+target);
