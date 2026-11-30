@@ -11,9 +11,8 @@ try {
   page.on('pageerror',e=>errors.push(e.message));
   const retired=new URL('record.html',project);
   const response=await page.request.get(retired.href);
-  assert.equal(response.status(),200);
-  assert.match(await response.text(),/http-equiv="refresh" content="0;url=index\.html"/i);
-  await page.goto(retired.href,{waitUntil:'domcontentloaded'});
+  assert.equal(response.status(),404,'Archived legacy record must no longer be public');
+  await page.goto(project.href,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.ProjectWorkspace?.getDrawing()?.getState()?.ready,null,{timeout:65000});
   assert.equal(await page.locator('#pw-edition').inputValue(),'v3-7');
   const current=await page.locator('#ashok-engine').evaluate(f=>{
