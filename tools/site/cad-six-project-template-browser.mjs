@@ -13,7 +13,9 @@ try{
   assert.equal(await page.locator('body').getAttribute('data-studio-template'),'standard-client-v1');
   assert.equal(await page.locator('body').getAttribute('data-project'),slug);
   assert.equal(await page.locator('body > nav').count(),0,'No project-specific audit banner');
-  assert.equal(await page.locator('body').getAttribute('data-client-theme'),slug==='14-amrit-hardware-1'?'monochrome':'standard');
+  assert.equal(await page.locator('body').getAttribute('data-client-theme'),'monochrome');
+  const palette=await page.locator('.pw-top').evaluate(el=>({bg:getComputedStyle(el).backgroundColor,fg:getComputedStyle(el).color}));
+  assert.equal(palette.bg,'rgb(255, 255, 255)');assert.equal(palette.fg,'rgb(0, 0, 0)');
   if(['js-buddha-jewelers','basanti-poudel-baral'].includes(slug)){
    await page.locator('#pw-content').getByText('Floor plan pending').waitFor();
    assert.match(await page.locator('#pw-content').innerText(),/3D model pending/);
