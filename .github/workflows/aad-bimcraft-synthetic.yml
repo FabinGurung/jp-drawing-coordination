@@ -7,6 +7,7 @@ on:
       - '.github/workflows/aad-bimcraft-synthetic.yml'
 permissions:
   contents: read
+  actions: read
 jobs:
   evaluate:
     if: github.head_ref == 'research/aad11-bimcraft-preservation'
@@ -23,11 +24,24 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/evidence"
           python3 tools/open_architecture/generate_v02.py --out "$RUNNER_TEMP/evidence/jp" --acceptance-check
-      - name: Download pinned public source and verify before execution
+      - name: Restore previously verified pinned public archive
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          curl --fail --location --retry 2 -o "$RUNNER_TEMP/source.zip" https://codeload.github.com/getcadcraft/bimcraft/zip/79b603f6683f2f000b9e8346c1fc92cf466ab01d
-          python3 tools/research/verify_bimcraft_archive.py "$RUNNER_TEMP/source.zip" "$RUNNER_TEMP/evidence/archive-receipt.json"
-          unzip -q "$RUNNER_TEMP/source.zip" -d "$RUNNER_TEMP/upstream"
+          set -euo pipefail
+          curl --fail --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' -o "$RUNNER_TEMP/verified.zip" https://api.github.com/repos/FabinGurung/jp-drawing-coordination/actions/artifacts/15279060036/zip
+          echo "7273e438c8beb504459ba09cd1dd3174c0b9d998ba847deba2ed9ee3cdbee910  $RUNNER_TEMP/verified.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/verified.zip" -d "$RUNNER_TEMP/verified"
+          python3 - <<'PY'
+          import json, os, hashlib, pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'verified'
+          r=json.loads((p/'receipt.json').read_text())
+          assert r['source_commit']=='79b603f6683f2f000b9e8346c1fc92cf466ab01d'
+          assert r['verified_git_blobs']==36535
+          with (p/'source.zip').open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()==r['archive_sha256']
+          PY
+          cp "$RUNNER_TEMP/verified/receipt.json" "$RUNNER_TEMP/evidence/archive-receipt.json"
+          unzip -q "$RUNNER_TEMP/verified/source.zip" -d "$RUNNER_TEMP/upstream"
       - name: Prepare native upstream harness and run independent suite
         working-directory: ${{ runner.temp }}/upstream/bimcraft-79b603f6683f2f000b9e8346c1fc92cf466ab01d
         run: |
@@ -51,8 +65,12 @@ jobs:
           p.write_text(s.replace(marker,"if (args.includes('--jp-aad')) process.exit(await (await import(path.join(ROOT, 'tools/bimcraft-test/jp-aad-test.mjs'))).jpAadMode({ APP, WebIFC, IfcModel, quiet }));\n"+marker))
           PY
           cd .cc-test
+          set +e
           CC_DEVSHELL=1 node bin/test-bimcraft.mjs --jp-aad 2>&1 | tee "$JP_EVIDENCE/jp-native.log"
+          jp_status=${PIPESTATUS[0]}
+          set -e
           failures=0
+          if [ "$jp_status" -ne 0 ]; then failures=1; fi
           printf 'mode,exit_code\n' > "$JP_EVIDENCE/native-mode-results.csv"
           for mode in model bcf clash qto section; do
             set +e
@@ -64,6 +82,11 @@ jobs:
           done
           cat "$JP_EVIDENCE/native-mode-results.csv"
           test "$failures" -eq 0
+      - name: Independent IfcOpenShell opening-volume and host oracle
+        if: always()
+        run: |
+          python3 -m pip install ifcopenshell==0.8.4
+          python3 tools/research/bimcraft-ifc-oracle.py "$RUNNER_TEMP/evidence"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
