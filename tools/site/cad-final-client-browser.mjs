@@ -28,6 +28,8 @@ try{
   assert.match(await page.locator('main').innerText(),/Basanti Poudel Baral/);
   assert.match(await page.locator('#workflow').innerText(),/deliberately AI-mediated/);
   assert.equal(await page.locator('#engines tbody tr').count(),8);
+  assert.match(await page.locator('#engines').innerText(),/Implemented in isolated research/);
+  assert.match(await page.locator('#engines').innerText(),/Production integration and upstream automatic-join issue remain open/);
   if(live)for(const path of retiredRoutes){const response=await page.request.get(new URL(path,base).href,{maxRedirects:0});assert.equal(response.status(),404,'Retired route still public: '+path);}
   assert.doesNotMatch(await page.locator('main').innerText(),forbidden);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
