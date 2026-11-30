@@ -15,7 +15,8 @@ on:
       - "tools/site/**"
       - "governance/aad/**"
       - "public/memory-wall/**"
-      - ".github/workflows/cad-unified-website-qa.yml"
+      - ".github/workflows/**"
+      - "README.md"
 permissions:
   contents: read
 jobs:
