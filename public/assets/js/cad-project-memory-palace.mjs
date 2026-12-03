@@ -7,6 +7,7 @@ document.title=project.name+' · Engineering Memory Palace';
 const url=p=>new URL(p,root).href;
 const poster=(id,html)=>({id,html});
 const projectLearnings={
+ 'suraj-giri':'<strong>Source review:</strong> Municipal PDF reference geometry, local printed grid and selected openings. Site registration and engineering approval remain on HOLD.',
  'narayani-parajuli':'<strong>Source-derived model audit:</strong> 23 GF columns, 21 footing outlines and 16 M70 runs are published as source-review counts, not accepted fabrication counts. Engineering HOLDs remain for registration, footing/load paths and technical issues. M80 tank is held; no independently source-confirmed soling module.',
  'harisharan-adhikari':'<strong>Provisional site-study case:</strong> through-plinth basic rebar is approximately 11,492.98 kg; cement scenario approximately 713 bags before allowances. These depend on provisional geometry and assumptions, NOT procurement or standard defaults. Source report and drawings have an M20/M25 discrepancy; upper-storey source/floor counts need reconciliation.',
  'ashok-adhikari':'<strong>Current architecture:</strong> v3.7 is a completed, immutable architectural version, with the front-right under-porch sealed septic footprint and ground-floor shared WC. v3.6, v3.5 and older editions remain independently selectable. Client 2D/3D, selected-item previews and Quantity Takeoff present source-derived geometry; source IDs, host relations and engineering records stay in expandable details. Foundation, structural and sanitary systems remain separate documents.',

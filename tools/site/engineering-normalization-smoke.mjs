@@ -11,7 +11,7 @@ const register=JSON.parse(read('public/data/engineering/engineering-package-read
 const quantity=JSON.parse(read('public/data/engineering/quantity-posters.v1.json'));
 const demo=JSON.parse(read('public/templates/project-workspace/project-template.v1.json'));
 const real=Object.keys(PROJECTS).sort(),all=Object.keys(ALL_WORKSPACE_PROJECTS).sort();
-assert.deepEqual(real,['14-amrit-hardware-1','ashok-adhikari','basanti-poudel-baral','harisharan-adhikari','js-buddha-jewelers','narayani-parajuli']);
+assert.deepEqual(real,['14-amrit-hardware-1','ashok-adhikari','basanti-poudel-baral','harisharan-adhikari','js-buddha-jewelers','narayani-parajuli','suraj-giri']);
 assert.deepEqual(all,[...real,'example-empty'].sort());
 assert.equal(EMPTY_DUMMY_PROJECT.synthetic,true);
 assert.equal(EMPTY_DUMMY_PROJECT.editions[0].manifest,undefined);
@@ -27,7 +27,7 @@ assert.equal(new Set(NORMALIZED_PACKAGE_CATALOG.map(x=>x.id)).size,16);
 assert.deepEqual(register.catalog,NORMALIZED_PACKAGE_CATALOG,'JSON and deployed renderer must describe exactly the same package categories');
 assert.deepEqual(register.projects,NORMALIZED_PROJECTS,'No stale/competing machine register or UI status');
 assert.deepEqual(Object.keys(register.projects).sort(),all);
-const expectedCounts={'narayani-parajuli':7,'harisharan-adhikari':8,'ashok-adhikari':1,'basanti-poudel-baral':0,'js-buddha-jewelers':0,'14-amrit-hardware-1':0,'example-empty':0};
+const expectedCounts={'suraj-giri':0,'narayani-parajuli':7,'harisharan-adhikari':8,'ashok-adhikari':1,'basanti-poudel-baral':0,'js-buddha-jewelers':0,'14-amrit-hardware-1':0,'example-empty':0};
 for(const slug of all){
  const p=NORMALIZED_PROJECTS[slug],slots=normalizedSlots(slug);
  assert.equal(slots.length,16,slug);
