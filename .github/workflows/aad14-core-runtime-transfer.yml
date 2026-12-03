@@ -1,0 +1,124 @@
+name: AAD14 transfer verified runtime parts
+on:
+  push:
+    branches: [research/aad14-core-runtime-closure]
+    paths: ['.github/workflows/aad14-core-runtime-transfer.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Restore existing tested rootfs artifact without rebuilding
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/runtime"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' https://api.github.com/repos/FabinGurung/jp-drawing-coordination/actions/artifacts/15672429925/zip -o "$RUNNER_TEMP/runtime.zip"
+          echo "6d51e633fb76355946cf597a91ca4b90e14ad9c465a7aaeac3871d962e0f0665  $RUNNER_TEMP/runtime.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/runtime.zip" -d "$RUNNER_TEMP/runtime"
+          cd "$RUNNER_TEMP/runtime"
+          sha256sum -c PART-SHA256SUMS
+          cat runtime.part-* | sha256sum
+          test "$(cat runtime.part-* | sha256sum | cut -d' ' -f1)" = "$(cut -d' ' -f1 ROOTFS-SHA256SUMS)"
+          test "$(find . -maxdepth 1 -name 'runtime.part-*' | wc -l)" -eq 13
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aad14-runtime-part-000
+          path: ${{ runner.temp }}/runtime/runtime.part-000
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aad14-runtime-part-001
+          path: ${{ runner.temp }}/runtime/runtime.part-001
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aad14-runtime-part-002
+          path: ${{ runner.temp }}/runtime/runtime.part-002
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aad14-runtime-part-003
+          path: ${{ runner.temp }}/runtime/runtime.part-003
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aad14-runtime-part-004
+          path: ${{ runner.temp }}/runtime/runtime.part-004
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aad14-runtime-part-005
+          path: ${{ runner.temp }}/runtime/runtime.part-005
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aad14-runtime-part-006
+          path: ${{ runner.temp }}/runtime/runtime.part-006
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aad14-runtime-part-007
+          path: ${{ runner.temp }}/runtime/runtime.part-007
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aad14-runtime-part-008
+          path: ${{ runner.temp }}/runtime/runtime.part-008
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aad14-runtime-part-009
+          path: ${{ runner.temp }}/runtime/runtime.part-009
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aad14-runtime-part-010
+          path: ${{ runner.temp }}/runtime/runtime.part-010
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aad14-runtime-part-011
+          path: ${{ runner.temp }}/runtime/runtime.part-011
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aad14-runtime-part-012
+          path: ${{ runner.temp }}/runtime/runtime.part-012
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aad14-runtime-transfer-manifest
+          path: |
+            ${{ runner.temp }}/runtime/ROOTFS-SHA256SUMS
+            ${{ runner.temp }}/runtime/PART-SHA256SUMS
