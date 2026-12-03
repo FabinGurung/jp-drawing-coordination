@@ -30,10 +30,9 @@ jobs:
           echo "7273e438c8beb504459ba09cd1dd3174c0b9d998ba847deba2ed9ee3cdbee910  $RUNNER_TEMP/upstream.zip" | sha256sum -c -
           unzip -q "$RUNNER_TEMP/upstream.zip" -d "$RUNNER_TEMP/verified"
           unzip -q "$RUNNER_TEMP/verified/source.zip" -d "$RUNNER_TEMP/upstream"
-          curl --fail --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' -o "$RUNNER_TEMP/pages.zip" https://api.github.com/repos/FabinGurung/jp-drawing-coordination/actions/artifacts/15366895108/zip
-          echo "f52246442c31feeab6cd683a856325ef47a0df187639a837d35e48e3d77f8361  $RUNNER_TEMP/pages.zip" | sha256sum -c -
-          unzip -q "$RUNNER_TEMP/pages.zip" -d "$RUNNER_TEMP/pages"
-          tar -xOf "$RUNNER_TEMP/pages/artifact.tar" ./data/projects/narayani-parajuli/PRJ-000007_AAD_CONCEPTUAL_3STOREY_IFC4.ifc > "$RUNNER_TEMP/evidence/actual-source.ifc"
+          curl --fail --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' -o "$RUNNER_TEMP/roundtrip.zip" https://api.github.com/repos/FabinGurung/jp-drawing-coordination/actions/artifacts/15389824252/zip
+          echo "05f2587d4318533873541d4c4202732a225a331b64a0814ab17275a354502f5f  $RUNNER_TEMP/roundtrip.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/roundtrip.zip" actual-source.ifc > "$RUNNER_TEMP/evidence/actual-source.ifc"
           echo "e643708a7ba9bb399f0d7adde46eefb7580214bf3d06c7ea7c06f6321af948d0  $RUNNER_TEMP/evidence/actual-source.ifc" | sha256sum -c -
       - name: Prepare pinned native test harness
         working-directory: ${{ runner.temp }}/upstream/bimcraft-79b603f6683f2f000b9e8346c1fc92cf466ab01d
