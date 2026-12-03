@@ -3,6 +3,58 @@
 const level=(id,name,note='')=>({id,name,note});
 const archive={title:'Earlier interface record',href:'record.html',note:'Retained navigation, explanations and source links. Interface history is not a new design edition.'};
 export const PROJECTS={
+  "suraj-giri":{
+  "name": "18 Suraj Giri",
+  "clientTheme": "monochrome",
+  "company": "Fishtail Builders · Ward 18, Pokhara",
+  "status": "R000001 · Source review · Engineering HOLD",
+  "workspaceEngineVersion": "1.4.0",
+  "defaultLevel": "gf",
+  "editions": [
+    {
+      "id": "r000001",
+      "kind": "source-family",
+      "lifecycle": "SOURCE_REVIEW",
+      "snapshotPolicy": "SOURCE_POINTER",
+      "predecessorId": null,
+      "sourceRef": "data/projects/suraj-giri/aad-building-r000001.json",
+      "manifest": "data/projects/suraj-giri/aad-building-r000001.json",
+      "name": "R000001 · Source review",
+      "basis": "A3/A4 reference outlines, selected partitions and five W1 openings; S1/S3 printed local grid. Site registration, survey, other openings, stairs and slab voids require verification. Not for construction.",
+      "levels": [
+        {
+          "id": "gf",
+          "name": "Ground floor",
+          "note": "PDF-derived reference graph; engineering review pending."
+        },
+        {
+          "id": "ff",
+          "name": "First floor",
+          "note": "PDF-derived reference graph; engineering review pending."
+        },
+        {
+          "id": "sf",
+          "name": "Second floor",
+          "note": "PDF-derived reference graph; engineering review pending."
+        }
+      ]
+    }
+  ],
+  "quantities": "Reference envelopes only; not approved quantities or procurement.",
+  "programme": "No verified programme.",
+  "sourceGroups": [
+    {
+      "title": "Source review and provenance",
+      "links": [
+        {
+          "title": "Source dimensions and discrepancy register",
+          "href": "../../data/projects/suraj-giri/source-review.json",
+          "note": "Review only; not approved construction geometry."
+        }
+      ]
+    }
+  ]
+},
  '14-amrit-hardware-1':{
   name:'14_Amrit_Hardware_1 · Plot 150',clientTheme:'monochrome',company:'Rohini Engineering and Builders · Pokhara Ward 14',
   status:'Ground floor · 2 bedrooms · Black and white · Feet only',workspaceEngineVersion:'1.4.0',defaultLevel:'site',

@@ -5,7 +5,7 @@ import {join} from 'node:path';
 const base=process.env.PROJECT_SITE_URL;
 assert(base,'PROJECT_SITE_URL must identify the final artifact or actual production origin');
 const live=process.env.CAD_FINAL_LIVE==='1';
-const expected=['14-amrit-hardware-1','ashok-adhikari','basanti-poudel-baral','harisharan-adhikari','js-buddha-jewelers','narayani-parajuli'];
+const expected=['14-amrit-hardware-1','ashok-adhikari','basanti-poudel-baral','harisharan-adhikari','js-buddha-jewelers','narayani-parajuli','suraj-giri'];
 const retiredRoutes=["memory-wall/level-1/index.html","memory-wall/pages/index.html","releases/index.html","knowledge-centre/index.html","source/index.html","projects/ashok-adhikari/memory-wall/index.html","projects/narayani-parajuli/memory-wall/index.html","projects/harisharan-adhikari/memory-wall/index.html","projects/basanti-poudel-baral/memory-wall/index.html","projects/js-buddha-jewelers/memory-wall/index.html","projects/14-amrit-hardware-1/memory-wall/index.html","projects/example-empty/memory-wall/index.html","projects/narayani-parajuli/record.html","projects/ashok-adhikari/record.html","projects/basanti-poudel-baral/record.html","research/index.html","research/open-architecture-engine-v0.1/index.html","research/open-architecture-engine-v0.2/index.html","research/open-architecture-engine/index.html","research/open-architecture-engine/v0.2/index.html","templates/project-workspace/index.html","templates/project-workspace/control-tower/index.html","projects/example-empty/index.html"];
 if(!live)for(const path of retiredRoutes)assert(!existsSync(join('dist',path)),'Retired file remains: '+path);
 const forbidden=/ramachandra[- ]devkota/i;
