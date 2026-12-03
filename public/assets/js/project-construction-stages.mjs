@@ -42,6 +42,7 @@ export const PROJECT_STAGE_EVIDENCE=Object.freeze({
  '14-amrit-hardware-1':{}
 });
 const INTRO={
+ 'suraj-giri':'Municipal PDF reference geometry is available for review. Detailed construction-stage workbenches, reinforcement and engineering approval remain on HOLD.',
  '14-amrit-hardware-1':'Plot 150 has a PDF-derived boundary sketch only. No construction-stage plans, surveyed setting-out, levels, material quantities or approval have been admitted.',
  'narayani-parajuli':'The seven frozen V02–M80 work packages are preserved as original detailed viewers. They remain work-package records, not alternative design editions.',
  'harisharan-adhikari':'Seven separate source-qualified V02–M80 stage pages link through the original 18-column takeoff. M50 dowels and M80 tank explicitly remain unadmitted as fabrication packages; all actual material quantities are provisional.',
