@@ -1,0 +1,157 @@
+name: AAD14 Core runtime closure — offline reproduction
+on:
+  push:
+    branches: [research/aad14-core-runtime-closure]
+    paths: ['.github/workflows/aad14-core-runtime-closure.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE_SHA: '7302d1bbfd13d92a27ceae559935cbc8ec8eb50f'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+      - name: Archive exact production source and tree
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          mkdir -p "$RUNNER_TEMP/source" "$RUNNER_TEMP/core/evidence" "$RUNNER_TEMP/runtime"
+          git archive --format=tar HEAD | gzip -n > "$RUNNER_TEMP/source/jp-source.tar.gz"
+          git ls-tree -r HEAD > "$RUNNER_TEMP/source/git-tree.txt"
+          git rev-parse HEAD > "$RUNNER_TEMP/source/commit.txt"
+          (cd "$RUNNER_TEMP/source"; sha256sum jp-source.tar.gz git-tree.txt commit.txt > SHA256SUMS)
+          mkdir -p "$RUNNER_TEMP/core/source"
+          tar xzf "$RUNNER_TEMP/source/jp-source.tar.gz" -C "$RUNNER_TEMP/core/source"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aad14-core-exact-source
+          path: ${{ runner.temp }}/source
+          retention-days: 30
+      - name: Restore prior independently Drive-verified offline package bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/parts"
+          cd "$RUNNER_TEMP/parts"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/FabinGurung/jp-drawing-coordination/actions/artifacts/15278571104/zip" -o 00.zip
+          echo "452a83e140953f0c306e9f840f96fb34d6dad0af0f3e21d9ba7f41917b6fcea4  00.zip" | sha256sum -c -
+          unzip -q 00.zip
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/FabinGurung/jp-drawing-coordination/actions/artifacts/15279135019/zip" -o 01.zip
+          echo "79e453aa69bf10800068ae272de9c29faaf4d6b65e43dcd59f206d7f8b5619f8  01.zip" | sha256sum -c -
+          unzip -q 01.zip
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/FabinGurung/jp-drawing-coordination/actions/artifacts/15279135023/zip" -o 02.zip
+          echo "6cf4f6aac40635f4054f6be06bdf1fd5ddda417cd75d293ca2f5d20e68195607  02.zip" | sha256sum -c -
+          unzip -q 02.zip
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/FabinGurung/jp-drawing-coordination/actions/artifacts/15278905403/zip" -o 03.zip
+          echo "b56307f36d69533705f26f99b749318cfcb858cea50186f5ba744ca2ab4ec96b  03.zip" | sha256sum -c -
+          unzip -q 03.zip
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/FabinGurung/jp-drawing-coordination/actions/artifacts/15277534943/zip" -o 04.zip
+          echo "71594763ccdbc882f494874d86ebc30d29aadcb8075759019218d05d321ea316  04.zip" | sha256sum -c -
+          unzip -q 04.zip
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/FabinGurung/jp-drawing-coordination/actions/artifacts/15278845509/zip" -o manifest.zip
+          echo "2658df199a5f5d4e9689f176869f59500d35df72e10f1ff91865adeed1a1be75  manifest.zip" | sha256sum -c -
+          unzip -q manifest.zip
+          sha256sum -c PART-SHA256SUMS
+          cat dependencies.part-* > dependencies.tar.gz
+          sha256sum -c ARCHIVE-SHA256SUMS
+          tar xzf dependencies.tar.gz -C "$RUNNER_TEMP/core"
+          (cd "$RUNNER_TEMP/core/deps"; sha256sum -c "$RUNNER_TEMP/parts/FILE-SHA256SUMS")
+          cmp "$RUNNER_TEMP/core/source/package-lock.json" "$RUNNER_TEMP/core/deps/package-lock.json"
+      - name: Capture exact browser and language runtime root filesystem
+        run: |
+          set -euo pipefail
+          ctx="$RUNNER_TEMP/runtime-context"; mkdir -p "$ctx"
+          cp -a "$(dirname "$(dirname "$(command -v node)")")" "$ctx/node"
+          cp -a "$(dirname "$(dirname "$(command -v python)")")" "$ctx/python"
+          docker pull mcr.microsoft.com/playwright:v1.55.0-noble
+          image=$(docker image inspect mcr.microsoft.com/playwright:v1.55.0-noble --format '{{index .RepoDigests 0}}')
+          printf '%s\n' "$image" > "$RUNNER_TEMP/core/evidence/playwright-base-digest.txt"
+          cat > "$ctx/Dockerfile" <<EOF
+          FROM $image
+          COPY node /opt/jp-node
+          COPY python /opt/jp-python
+          RUN rm -rf /ms-playwright/firefox-* /ms-playwright/webkit-* /root/.cache /home/pwuser/.cache
+          EOF
+          docker build -t jp-runtime-candidate "$ctx"
+          id=$(docker create jp-runtime-candidate)
+          docker export "$id" | gzip -1 > "$RUNNER_TEMP/runtime/runtime-rootfs.tar.gz"
+          docker rm "$id"
+          docker import "$RUNNER_TEMP/runtime/runtime-rootfs.tar.gz" jp-runtime-restored
+          (cd "$RUNNER_TEMP/runtime"; sha256sum runtime-rootfs.tar.gz > ROOTFS-SHA256SUMS)
+          docker image inspect jp-runtime-restored --format '{{.Id}}' > "$RUNNER_TEMP/core/evidence/restored-image-id.txt"
+      - name: Build and test from restored rootfs with networking disabled
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/core/reproduce.sh" <<'SH'
+          #!/bin/bash
+          set -euo pipefail
+          export PATH=/opt/jp-node/bin:/opt/jp-python/bin:/usr/local/bin:/usr/bin:/bin
+          export LD_LIBRARY_PATH=/opt/jp-python/lib
+          export PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+          export HOME=/tmp/jp-home
+          mkdir -p "$HOME"
+          { cat /etc/os-release; uname -m; node --version; npm --version; python --version; } > /work/evidence/runtime-versions.txt
+          cd /work/source
+          npm ci --offline --cache /work/deps/npm-cache --no-audit --no-fund
+          (cd /work/deps/qa; npm ci --offline --cache /work/deps/npm-cache --no-audit --no-fund)
+          for p in playwright playwright-core pngjs; do ln -s /work/deps/qa/node_modules/$p node_modules/$p; done
+          python -m venv /work/venv
+          /work/venv/bin/python -m pip install --no-index --find-links=/work/deps/wheels -r /work/deps/python-lock.txt
+          /work/venv/bin/python -c 'import ifcopenshell, ezdxf, OCP'
+          node tools/site/aad-ai-build-all.mjs --publish
+          npm run build -- --base=/jp-drawing-coordination/
+          node tools/site/aad-building-build.mjs
+          /work/venv/bin/python tools/site/aad-ifc-independent-check.py
+          /work/venv/bin/python -m unittest backend.tests.test_design_machine -v
+          /work/venv/bin/python -m backend.cad_bridge.design_cli --job design_jobs/synthetic/m08_demo.job.json --repo-root . --out dist/cad/jobs/m08-demo
+          /work/venv/bin/python tools/site/cad-m08-verify.py --out dist/cad/jobs/m08-demo --job design_jobs/synthetic/m08_demo.job.json
+          python tools/site/retire-client-archive-routes.py dist
+          python .github/source-gallery/install.py dist jp-drawing-coordination
+          npm run preview -- --host 127.0.0.1 --port 5191 --base=/jp-drawing-coordination/ > /work/evidence/preview.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          export PROJECT_SITE_URL=http://127.0.0.1:5191/jp-drawing-coordination/
+          for i in $(seq 1 25); do curl -fsS "$PROJECT_SITE_URL" >/dev/null && break; sleep 1; done
+          node tools/site/cad-six-project-template-browser.mjs
+          node tools/site/cad-final-client-browser.mjs
+          cp /tmp/client-template-*.png /work/evidence/
+          cp /tmp/cad-memory-wall-final-*.png /work/evidence/
+          echo AAD14_OFFLINE_RUNTIME_RESTORED_CORE_PASS
+          SH
+          cp "$RUNNER_TEMP/core/reproduce.sh" "$RUNNER_TEMP/core/evidence/reproduce.sh"
+          docker run --rm --network none --shm-size=1g -v "$RUNNER_TEMP/core:/work" jp-runtime-restored /bin/bash /work/reproduce.sh 2>&1 | tee "$RUNNER_TEMP/core/evidence/offline-reproduction.log"
+      - name: Split restored runtime and preserve exact checksums
+        if: success()
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/runtime"
+          split -b 70m -d -a 3 runtime-rootfs.tar.gz runtime.part-
+          sha256sum runtime.part-* > PART-SHA256SUMS
+          rm runtime-rootfs.tar.gz
+          cp ROOTFS-SHA256SUMS PART-SHA256SUMS "$RUNNER_TEMP/core/evidence/"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: aad14-core-runtime-rootfs
+          path: ${{ runner.temp }}/runtime
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aad14-core-runtime-evidence
+          path: ${{ runner.temp }}/core/evidence
+          retention-days: 30
