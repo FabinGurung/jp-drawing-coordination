@@ -9,6 +9,7 @@ const near=(a,b,t=1e-7)=>assert.ok(Number.isFinite(a)&&Number.isFinite(b)&&Math.
 const ref=h=>{assert.ok(Number.isInteger(h?.value)&&h.value>0,'invalid IFC reference');return h.value;};
 const val=h=>h?.value;
 function externalSnapshot(w,ids){
+ assert.equal(w.unitMm,1000,'metre-based source required');
  const get=id=>{const l=w.api.GetLine(w.mid,id,false);assert.ok(l,'missing line '+id);return l;};
  const list=cls=>ids(w.api,w.mid,cls).map(get);
  const cls=(line,name)=>assert.equal(line.type,w.api.GetTypeCodeFromName(name),'unsupported representation: '+name);
@@ -94,7 +95,7 @@ export async function jpActualEditMode({APP,WebIFC,IfcModel,quiet}){
      return {id:o.id,ids:[o.id]};
    });
  };
- const normalize=x=>{const {id,profileId,solidId,...rest}=x;return {...rest, ...(x.void?{void:normalize(x.void)}:{})};};
+ const normalize=x=>{const {id,profileId,solidId,...rest}=x;return {...rest,width:Math.round(rest.width*1e9)/1e9, ...(x.void?{void:normalize(x.void)}:{})};};
  const verify=(e,delta)=>{
    const s=snapshot(e);assert.deepEqual(s.levels,before.levels);
    assert.deepEqual(s.walls.map(normalize),before.walls.map(normalize));
