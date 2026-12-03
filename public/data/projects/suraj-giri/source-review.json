@@ -1,0 +1,57 @@
+{
+  "source_pdf_sha256": "c679eedb7e52cd0e05efe1fd0cc819d10d612087c69661f2040f1cab1035a6e6",
+  "source": "Suraj Giri Municipal - Merged Final.pdf, A2/A3/A4/S1/S2/S3",
+  "plot": {
+    "D": [
+      0,
+      0
+    ],
+    "C": [
+      18568,
+      0
+    ],
+    "B": [
+      18346.443639595003,
+      10490.660693167236
+    ],
+    "A": [
+      -220.4204814735028,
+      10076.589493045105
+    ],
+    "computed_area_m2": 190.98626272258977,
+    "title_block_area_m2": 212.61,
+    "AB_residual_mm": -26.519223040086217,
+    "printed_lengths_mm": {
+      "AB": 18598,
+      "BC": 10493,
+      "CD": 18568,
+      "DA": 10079,
+      "AC": 21320,
+      "DB": 21134
+    }
+  },
+  "grid_mm": {
+    "X": {
+      "A": 0,
+      "B": 3962,
+      "C": 8946,
+      "D": 12451
+    },
+    "Y": {
+      "1": 0,
+      "2": 3286,
+      "3": 6883
+    }
+  },
+  "holds": [
+    "Site-to-grid registration is provisional; exact building orientation and site datum need survey.",
+    "A4 second-floor plan says 56.07 m2; title block 62.07 m2.",
+    "A2 hatched width 12801 vs A3 outside width 12802 mm; grid span +350 = 12801 mm.",
+    "Footing box envelopes are not tapered solids; eccentric offset and vertical datums need confirmation.",
+    "S3 orange tie-beam markup is not modeled; source status and dimensions need review.",
+    "No slab, stair, openings, walls, rebar or architectural semantic model issued; source vector reference only.",
+    "No IFC/BIMcraft runtime executed; verified archived OpenCascade and ezdxf adapters used."
+  ],
+  "review_revision": "R000001",
+  "aad_floor_graph_scope": "Reference outer envelopes and selected visual partitions; selected top-chain W1 hosted openings only; no stair voids, approved wall-face positions or full building semantic model. sourceArea in engine is the geometric reference area; printed source values preserved separately."
+}

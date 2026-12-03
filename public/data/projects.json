@@ -98,6 +98,21 @@
         "Project drawings",
         "A4 printing"
       ]
+    },
+    {
+      "project_id": "PRJ-000033",
+      "slug": "suraj-giri",
+      "name": "18 Suraj Giri Residence",
+      "organization": "Fishtail Builders",
+      "location": "Ward 18, Pokhara",
+      "status": "Source review · Engineering HOLD",
+      "href": "projects/suraj-giri/",
+      "modules": [
+        "2D/3D drawings",
+        "Measurements",
+        "Project details",
+        "Documents"
+      ]
     }
   ]
 }

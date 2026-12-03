@@ -7,7 +7,7 @@ const read=p=>fs.readFileSync(p,'utf8');
 const p=JSON.parse(read('public/data/projects.json')).projects;
 const h=read('public/projects/index.html');
 const cards=[...h.matchAll(/class="primary" href="\.\/([a-z0-9-]+)\/">Open project/g)].map(x=>x[1]);
-assert.equal(p.length,6);assert.equal(new Set(cards).size,cards.length);assert.deepEqual(cards.sort(),p.map(x=>x.slug).sort());
+assert.equal(p.length,7);assert.equal(new Set(cards).size,cards.length);assert.deepEqual(cards.sort(),p.map(x=>x.slug).sort());
 assert.ok(h.includes('>'+p.length+' listed'));
 for(const x of p)assert.ok(fs.existsSync('public/'+x.href+'index.html'));
 const workflow=read('.github/workflows/amrit-drive-svg-review.yml');

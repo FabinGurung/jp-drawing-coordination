@@ -383,6 +383,29 @@
           "sourceRef": "data/projects/14-amrit-hardware-1/plot-150-working.json"
         }
       ]
+    },
+    "suraj-giri": {
+      "axisEvidence": "SOURCE_UNADMITTED",
+      "gateIds": [
+        "SRC-01",
+        "AX-02"
+      ],
+      "gates": [
+        {
+          "id": "SRC-01",
+          "title": "Source drawing review",
+          "status": "REVIEW_ONLY",
+          "detail": "Municipal PDF-derived local reference geometry. Source dimensions preserved; wall and void admission incomplete.",
+          "focus": "sources"
+        },
+        {
+          "id": "AX-02",
+          "title": "Site-to-grid registration",
+          "status": "HOLD",
+          "detail": "Printed local grid known; site datum and axis display registration require verification.",
+          "focus": "sources"
+        }
+      ]
     }
   },
   "viewTemplate": {

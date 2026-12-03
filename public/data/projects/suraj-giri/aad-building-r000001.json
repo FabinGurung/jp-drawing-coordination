@@ -1,0 +1,112 @@
+{
+  "schema": "jp-cad://aad-building/1",
+  "projectId": "PRJ-000033",
+  "name": "Suraj Giri — source-based building review",
+  "revision": "R000001",
+  "coordinateSystem": {
+    "units": "m",
+    "axes": "X grid A-D; Z grid 1-3; Y elevation",
+    "worldOrigin": "A1 column centre; NOT SURVEYED"
+  },
+  "levels": [
+    {
+      "id": "gf",
+      "name": "Ground floor",
+      "elevation": 0,
+      "height": 3,
+      "model": "gf-r000001.json",
+      "sourceArea": 92.589633,
+      "printedPlanArea_m2": 92.59,
+      "status": "DRAFT_GEOMETRY_AREA_NOT_SOURCE_CERTIFIED",
+      "transform": {
+        "x": 0,
+        "z": 0,
+        "rotationDeg": 0
+      }
+    },
+    {
+      "id": "ff",
+      "name": "First floor",
+      "elevation": 3,
+      "height": 3,
+      "model": "ff-r000001.json",
+      "sourceArea": 92.589633,
+      "printedPlanArea_m2": 92.59,
+      "status": "DRAFT_GEOMETRY_AREA_NOT_SOURCE_CERTIFIED",
+      "transform": {
+        "x": 0,
+        "z": 0,
+        "rotationDeg": 0
+      }
+    },
+    {
+      "id": "sf",
+      "name": "Second floor",
+      "elevation": 6,
+      "height": 3,
+      "model": "sf-r000001.json",
+      "sourceArea": 55.346448,
+      "printedPlanArea_m2": 56.07,
+      "status": "DRAFT_GEOMETRY_AREA_NOT_SOURCE_CERTIFIED",
+      "transform": {
+        "x": 0,
+        "z": 0,
+        "rotationDeg": 0
+      }
+    }
+  ],
+  "structural": {
+    "columns": {
+      "gridX": [
+        0,
+        3.962,
+        8.946,
+        12.451
+      ],
+      "gridZ": [
+        0,
+        3.286,
+        6.883
+      ],
+      "sizeX": 0.35,
+      "sizeZ": 0.35,
+      "source": "S1/S3 printed grid and sections; upper members are generated review envelopes"
+    },
+    "beams": {
+      "widthX": 0.23,
+      "widthZ": 0.23,
+      "depth": 0.43,
+      "source": "S3/S4 printed sections"
+    },
+    "slabs": {
+      "thickness": 0.125,
+      "roofThickness": 0.125,
+      "source": "S4 printed thickness; gross envelope only, openings pending"
+    }
+  },
+  "sourceAuthority": {
+    "source": "Municipal PDF A2-A4 S1-S7",
+    "sourcePdfSha256": "c679eedb7e52cd0e05efe1fd0cc819d10d612087c69661f2040f1cab1035a6e6",
+    "printedFloorAreas_m2": [
+      92.59,
+      92.59,
+      56.07
+    ],
+    "titleBlockFloorAreas_m2": [
+      92.59,
+      92.59,
+      62.07
+    ]
+  },
+  "sourceLedger": "source-review.json",
+  "restrictions": {
+    "issueForConstruction": false,
+    "engineeringApproval": "HOLD"
+  },
+  "reviewHolds": [
+    {
+      "code": "SOURCE_DRAFT",
+      "message": "Draft reference wall graph, not verified wall faces, remaining doors/windows, staircase or slab voids. Structural grid exact to printed spans; absolute site registration pending."
+    }
+  ]
+}

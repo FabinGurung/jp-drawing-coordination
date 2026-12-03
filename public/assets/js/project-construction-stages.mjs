@@ -33,6 +33,7 @@ const ASHOK={
  'upper-floors':{code:'Architectural / MEP coordination',href:'projects/ashok-adhikari/?panel=views&phase=ff',mode:'link',status:'COORDINATION ONLY',note:'Existing linked architectural/MEP floor view, not a structural slab or reinforcement stage.'}
 };
 export const PROJECT_STAGE_EVIDENCE=Object.freeze({
+ 'suraj-giri':{},
  'narayani-parajuli':NARAYANI,
  'harisharan-adhikari':HARISHARAN,
  'ashok-adhikari':ASHOK,

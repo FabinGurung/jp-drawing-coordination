@@ -1,0 +1,202 @@
+{
+  "schema": "jp-cad://linked-one-bay-demo/0.5",
+  "height": 3,
+  "length": 12.801,
+  "width": 7.233,
+  "wallThickness": 0.23,
+  "floorGraph": {
+    "nodes": [
+      {
+        "id": "N1",
+        "x": 3.787,
+        "z": -0.175
+      },
+      {
+        "id": "N2",
+        "x": 12.626,
+        "z": -0.175
+      },
+      {
+        "id": "N3",
+        "x": 12.626,
+        "z": 3.461
+      },
+      {
+        "id": "N4",
+        "x": 10.239,
+        "z": 3.461
+      },
+      {
+        "id": "N5",
+        "x": 10.239,
+        "z": 7.058
+      },
+      {
+        "id": "N6",
+        "x": 3.787,
+        "z": 7.058
+      },
+      {
+        "id": "N7",
+        "x": 8.946,
+        "z": -0.175
+      },
+      {
+        "id": "N8",
+        "x": 8.946,
+        "z": 3.461
+      },
+      {
+        "id": "N9",
+        "x": 5.17,
+        "z": -0.175
+      },
+      {
+        "id": "N10",
+        "x": 5.17,
+        "z": 2.45
+      },
+      {
+        "id": "N11",
+        "x": 3.787,
+        "z": 2.45
+      },
+      {
+        "id": "N12",
+        "x": 8.946,
+        "z": 7.058
+      },
+      {
+        "id": "N13",
+        "x": 8.946,
+        "z": 4.48
+      },
+      {
+        "id": "N14",
+        "x": 10.239,
+        "z": 4.48
+      }
+    ],
+    "walls": [
+      {
+        "id": "EXT1",
+        "a": "N1",
+        "b": "N2",
+        "thickness": 0.23,
+        "source": "A4 PDF dimensioned reference envelope / visual partition trace",
+        "status": "DRAFT_REFERENCE_TRACE_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "EXT2",
+        "a": "N2",
+        "b": "N3",
+        "thickness": 0.23,
+        "source": "A4 PDF dimensioned reference envelope / visual partition trace",
+        "status": "DRAFT_REFERENCE_TRACE_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "EXT3",
+        "a": "N3",
+        "b": "N4",
+        "thickness": 0.23,
+        "source": "A4 PDF dimensioned reference envelope / visual partition trace",
+        "status": "DRAFT_REFERENCE_TRACE_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "EXT4",
+        "a": "N4",
+        "b": "N5",
+        "thickness": 0.23,
+        "source": "A4 PDF dimensioned reference envelope / visual partition trace",
+        "status": "DRAFT_REFERENCE_TRACE_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "EXT5",
+        "a": "N5",
+        "b": "N6",
+        "thickness": 0.23,
+        "source": "A4 PDF dimensioned reference envelope / visual partition trace",
+        "status": "DRAFT_REFERENCE_TRACE_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "EXT6",
+        "a": "N6",
+        "b": "N1",
+        "thickness": 0.23,
+        "source": "A4 PDF dimensioned reference envelope / visual partition trace",
+        "status": "DRAFT_REFERENCE_TRACE_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "INT7",
+        "a": "N7",
+        "b": "N8",
+        "thickness": 0.115,
+        "source": "A4 PDF dimensioned reference envelope / visual partition trace",
+        "status": "DRAFT_REFERENCE_TRACE_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "INT8",
+        "a": "N8",
+        "b": "N3",
+        "thickness": 0.115,
+        "source": "A4 PDF dimensioned reference envelope / visual partition trace",
+        "status": "DRAFT_REFERENCE_TRACE_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "INT9",
+        "a": "N9",
+        "b": "N10",
+        "thickness": 0.115,
+        "source": "A4 PDF dimensioned reference envelope / visual partition trace",
+        "status": "DRAFT_REFERENCE_TRACE_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "INT10",
+        "a": "N11",
+        "b": "N10",
+        "thickness": 0.115,
+        "source": "A4 PDF dimensioned reference envelope / visual partition trace",
+        "status": "DRAFT_REFERENCE_TRACE_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "INT11",
+        "a": "N8",
+        "b": "N12",
+        "thickness": 0.115,
+        "source": "A4 PDF dimensioned reference envelope / visual partition trace",
+        "status": "DRAFT_REFERENCE_TRACE_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "INT12",
+        "a": "N13",
+        "b": "N14",
+        "thickness": 0.115,
+        "source": "A4 PDF dimensioned reference envelope / visual partition trace",
+        "status": "DRAFT_REFERENCE_TRACE_NOT_WALL_FACE_VERIFIED"
+      }
+    ],
+    "perimeter": [
+      "EXT1",
+      "EXT2",
+      "EXT3",
+      "EXT4",
+      "EXT5",
+      "EXT6"
+    ],
+    "openings": [
+      {
+        "id": "W1-1",
+        "kind": "window",
+        "wallId": "EXT5",
+        "offset": 2.87,
+        "width": 1.829,
+        "height": 1.37,
+        "sill": 0.76,
+        "source": "A3/A4 top dimension chain; A4 opening schedule and Y-Y section",
+        "status": "SOURCE_DIMENSIONED_DRAFT_HOST_ALIGNMENT_PENDING"
+      }
+    ],
+    "labels": {}
+  },
+  "projectNote": "Review-only envelope and selected visual partition references; only top-chain W1 openings admitted; not for construction."
+}
