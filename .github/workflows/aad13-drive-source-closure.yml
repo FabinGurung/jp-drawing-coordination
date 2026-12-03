@@ -1,0 +1,63 @@
+name: AAD13 Drive source closure and guard checks
+on:
+  push:
+    branches: [research/aad11-bimcraft-preservation]
+    paths: ['.github/workflows/aad13-drive-source-closure.yml', 'tools/research/guarded-bimcraft-adapter.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive-and-guard:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify guarded JP prototype
+        run: |
+          node --input-type=module <<'JS'
+          import {moveConnectedNode, wallVolume, checkExchange} from './tools/research/guarded-bimcraft-adapter.mjs';
+          import assert from 'node:assert/strict';
+          const m={nodes:[{id:'n1',x:0,y:0},{id:'n2',x:4000,y:0},{id:'n3',x:4000,y:3000}],walls:[{id:'w1',a:'n1',b:'n2',height:3000,thickness:200},{id:'w2',a:'n2',b:'n3',height:3000,thickness:200}],openings:[{id:'o1',wall:'w1',offset:1000,sill:0,width:1000,height:2000},{id:'o2',wall:'w1',offset:1500,sill:1000,width:1000,height:1000}]};
+          const n=moveConnectedNode(m,'n2',100,0);
+          assert.equal(n.nodes[1].x,4100); assert.equal(m.nodes[1].x,4000);
+          assert.equal(n.walls[0].b,n.walls[1].a); assert.deepEqual(n.openings,m.openings);
+          assert.throws(()=>moveConnectedNode(m,'n2',-2000,0));
+          assert.deepEqual(wallVolume(m,'w1'),{gross:2400000000,voidVolume:500000000,net:1900000000});
+          assert.equal(wallVolume(m,'w2').net,1800000000);
+          assert.equal(checkExchange(m,[{id:'w1',netVolume:1900000000},{id:'w2',netVolume:1800000000}],0),true);
+          assert.throws(()=>checkExchange(m,[{id:'w1',netVolume:1900001000},{id:'w2',netVolume:1800000000}],0));
+          assert.throws(()=>checkExchange(m,[{id:'w1',netVolume:1900000000},{id:'w1',netVolume:1900000000}],0));
+          JS
+      - name: Archive and verify exact production source
+        env:
+          BASELINE: bf523da8a5f0dddf4c0fe32c820a2b756f44dc7c
+        run: |
+          git fetch --depth=1 origin "$BASELINE"
+          mkdir -p drive-source
+          git archive --format=tar "$BASELINE" | gzip -n > drive-source/jp-source.tar.gz
+          git ls-tree -r "$BASELINE" > drive-source/git-tree.txt
+          python - <<'PY'
+          import hashlib,json,pathlib,tarfile
+          root=pathlib.Path("drive-source")
+          tree={}
+          for line in (root/"git-tree.txt").read_text().splitlines():
+              meta,path=line.split("\t",1)
+              mode,kind,sha=meta.split()
+              if kind=="blob": tree[path]=(mode,sha)
+          with tarfile.open(root/"jp-source.tar.gz","r:gz") as t:
+              members={m.name:m for m in t.getmembers() if m.isfile() or m.issym()}
+              assert set(members)==set(tree),(len(members),len(tree))
+              receipt=[]
+              for p,m in sorted(members.items()):
+                  data=m.linkname.encode() if m.issym() else t.extractfile(m).read()
+                  sha=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+                  assert sha==tree[p][1],p
+                  receipt.append({"path":p,"mode":tree[p][0],"bytes":len(data),"git_blob":sha,"sha256":hashlib.sha256(data).hexdigest()})
+              (root/"manifest.json").write_text(json.dumps({"baseline":"bf523da8a5f0dddf4c0fe32c820a2b756f44dc7c","count":len(receipt),"files":receipt},indent=2)+"\n")
+          PY
+          (cd drive-source && sha256sum jp-source.tar.gz git-tree.txt manifest.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aad13-jp-source-closure
+          path: drive-source/
+          retention-days: 30
+          if-no-files-found: error
