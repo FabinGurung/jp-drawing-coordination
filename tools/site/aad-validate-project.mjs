@@ -27,8 +27,8 @@ assert.ok(check.valid,"Fatal floor/structural topology diagnostics: "+JSON.strin
 const ifc=writeIFC4(building),step=checkIfcReferences(ifc.text);
 assert.ok(step.lines>200,"Expected spatial/physical IFC graph");
 assert.equal(step.counts.IFCBUILDINGSTOREY,manifest.levels.length);
-assert.equal(step.counts.IFCRELVOIDSELEMENT,building.counts.door+building.counts.window);
-assert.equal(step.counts.IFCRELFILLSELEMENT,building.counts.door+building.counts.window);
+assert.equal(step.counts.IFCRELVOIDSELEMENT,(building.counts.door??0)+(building.counts.window??0));
+assert.equal(step.counts.IFCRELFILLSELEMENT,(building.counts.door??0)+(building.counts.window??0));
 console.log("AAD_TEMPLATE_PROJECT_VALIDATION_PASS",JSON.stringify({
  projectId:manifest.projectId,levels:building.levels.length,counts:building.counts,
  areaDeviation_m2:check.areaDeviation,ifcEntities:step.lines,warnings:check.assumptions.length,

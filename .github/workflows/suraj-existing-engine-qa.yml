@@ -1,0 +1,73 @@
+name: Suraj existing engine and guarded IFC interoperability QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'public/data/projects/suraj-giri/**'
+      - 'tools/site/suraj-engine-ifc-smoke.mjs'
+      - 'tools/research/suraj-*.mjs'
+      - 'tools/research/suraj-*.py'
+      - '.github/workflows/suraj-existing-engine-qa.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  guarded-project-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - name: Existing production engine and independent web-ifc
+        env:
+          JP_EVIDENCE: ${{ runner.temp }}/evidence
+        run: |
+          node tools/site/aad-validate-project.mjs public/data/projects/suraj-giri/aad-building-r000001.json
+          node tools/site/suraj-engine-ifc-smoke.mjs
+      - name: Restore pinned upstream BIMcraft archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' -o "$RUNNER_TEMP/upstream.zip" https://api.github.com/repos/FabinGurung/jp-drawing-coordination/actions/artifacts/15279060036/zip
+          echo "7273e438c8beb504459ba09cd1dd3174c0b9d998ba847deba2ed9ee3cdbee910  $RUNNER_TEMP/upstream.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/upstream.zip" -d "$RUNNER_TEMP/verified"
+          unzip -q "$RUNNER_TEMP/verified/source.zip" -d "$RUNNER_TEMP/upstream"
+      - name: Pinned native harness
+        working-directory: ${{ runner.temp }}/upstream/bimcraft-79b603f6683f2f000b9e8346c1fc92cf466ab01d
+        run: |
+          set -o pipefail
+          npm test -- --only test-bimcraft.mjs --oracles 2>&1 | tee "$RUNNER_TEMP/evidence/upstream-harness.log"
+      - name: Existing R000003 guarded external rectangle trial on disposable project copy
+        working-directory: ${{ runner.temp }}/upstream/bimcraft-79b603f6683f2f000b9e8346c1fc92cf466ab01d
+        env:
+          JP_ACTUAL_IFC: ${{ runner.temp }}/evidence/actual-source.ifc
+          JP_EVIDENCE: ${{ runner.temp }}/evidence
+        run: |
+          set -o pipefail
+          cp "$GITHUB_WORKSPACE/tools/research/suraj-external-rect-edit.mjs" .cc-test/tools/bimcraft-test/jp-actual-edit-test.mjs
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('.cc-test/bin/test-bimcraft.mjs')
+          s=p.read_text()
+          marker="if (args.includes('--model'))"
+          assert s.count(marker)==1
+          p.write_text(s.replace(marker,"if (args.includes('--jp-actual-edit')) process.exit(await (await import(path.join(ROOT, 'tools/bimcraft-test/jp-actual-edit-test.mjs'))).jpActualEditMode({ APP, WebIFC, IfcModel, quiet }));\n"+marker))
+          PY
+          cd .cc-test
+          CC_DEVSHELL=1 node bin/test-bimcraft.mjs --jp-actual-edit 2>&1 | tee "$JP_EVIDENCE/actual-native.log"
+      - name: Independent IfcOpenShell edit, undo and redo oracle
+        run: |
+          python3 -m pip install ifcopenshell==0.8.4
+          python3 tools/research/suraj-external-rect-oracle.py "$RUNNER_TEMP/evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: suraj-existing-engine-evidence
+          path: ${{ runner.temp }}/evidence
+          retention-days: 30
