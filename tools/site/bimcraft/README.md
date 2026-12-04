@@ -1,0 +1,7 @@
+# CAD reusable BIMcraft external IFC worker — candidate
+
+Restore pinned BIMcraft commit 79b603f6683f2f000b9e8346c1fc92cf466ab01d from the verified Drive archive. Use the same harness injection as the QA workflow, but set JP_ACTUAL_IFC to the exact local source copy, JP_REVIEWED_REQUEST to an explicit reviewed JSON request and JP_EVIDENCE to a new private evidence directory. Do not use production or private sources in the public QA workflow. No Docs code runs in a client browser.
+
+Read the project Drawing Control Doc and Source Register before forming the exact jp.external-ifc-edit/1 request: schema, sourceSha256, project, baseEdition, evidence, operation (resize-hosted-opening-center-fixed), targetGuid, hostGuid, voidGuid, oldWidthMm and newWidthMm. Values must be from the reviewed source. The worker accepts only supported metre-based rectangular extrusions with direct storey placement, valid fit and exclusive profiles; it refuses overlapping voids, unknown operations and stale source hashes. Candidate outputs never overwrite the original.
+
+Run independent-oracle.py on the reviewed-candidate directory. Only after a passing oracle and human source/engineering review may AI prepare a new design edition in the existing reviewed CAD PR/Actions/Pages path. A geometry pass does not authorize construction. The supported operation is hosted opening width editing, not the upstream general auto-join or arbitrary IFC parametric authoring. Tests use two distinct GUIDs on a disposable published conceptual IFC fixture plus six rejected requests.
