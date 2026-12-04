@@ -79,7 +79,10 @@ try{
    }
    if(slug==='basanti-poudel-baral'){
     assert.equal(await p.locator('#pw-edit-direct').isHidden(),true);
-    assert.match(await p.locator('#pw-edition-provenance').textContent(),/R000002|Architectural draft|source review/i);
+    assert.equal(await p.locator('#pw-edition-provenance').getAttribute('data-edition-id'),'r000002');
+    assert.equal(await p.locator('#pw-edition-provenance').getAttribute('data-lifecycle'),'SOURCE_REVIEW');
+    assert.match(await p.locator('#pw-edition-provenance').textContent(),/Source interpretation only/);
+    assert.match(await p.locator('#pw-edit-direct').getAttribute('href'),/aad-building-r000002\.json/);
    }
    assert.deepEqual(errors,[],slug+' browser page errors');
    console.log('PROJECT_EDITION_1_4_BROWSER_PASS',viewport.width,slug,edition.id,edition.kind);
