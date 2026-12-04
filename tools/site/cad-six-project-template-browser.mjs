@@ -16,7 +16,7 @@ try{
   assert.equal(await page.locator('body').getAttribute('data-client-theme'),'monochrome');
   const palette=await page.locator('.pw-top').evaluate(el=>({bg:getComputedStyle(el).backgroundColor,fg:getComputedStyle(el).color}));
   assert.equal(palette.bg,'rgb(255, 255, 255)');assert.equal(palette.fg,'rgb(0, 0, 0)');
-  if(['js-buddha-jewelers','basanti-poudel-baral'].includes(slug)){
+  if(slug==='js-buddha-jewelers'){
    await page.locator('#pw-content').getByText('Floor plan pending').waitFor();
    assert.match(await page.locator('#pw-content').innerText(),/3D model pending/);
   }else{

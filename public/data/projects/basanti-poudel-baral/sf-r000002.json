@@ -1,0 +1,120 @@
+{
+  "schema": "jp-cad://linked-one-bay-demo/0.5",
+  "height": 3,
+  "length": 4.14,
+  "width": 3.445,
+  "wallThickness": 0.23,
+  "floorGraph": {
+    "nodes": [
+      {
+        "id": "N1",
+        "x": 0,
+        "z": 0
+      },
+      {
+        "id": "N2",
+        "x": 4.14,
+        "z": 0
+      },
+      {
+        "id": "N3",
+        "x": 4.14,
+        "z": 3.445
+      },
+      {
+        "id": "N4",
+        "x": 0,
+        "z": 3.445
+      },
+      {
+        "id": "N5",
+        "x": 0,
+        "z": 2.34
+      },
+      {
+        "id": "N6",
+        "x": 2.89,
+        "z": 2.34
+      },
+      {
+        "id": "N7",
+        "x": 2.89,
+        "z": 3.445
+      }
+    ],
+    "walls": [
+      {
+        "id": "EXT1",
+        "a": "N1",
+        "b": "N2",
+        "thickness": 0.23,
+        "source": "Original PDF p4 visually traced reference",
+        "status": "DRAFT_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "EXT2",
+        "a": "N2",
+        "b": "N3",
+        "thickness": 0.23,
+        "source": "Original PDF p4 visually traced reference",
+        "status": "DRAFT_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "EXT3",
+        "a": "N3",
+        "b": "N4",
+        "thickness": 0.23,
+        "source": "Original PDF p4 visually traced reference",
+        "status": "DRAFT_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "EXT4",
+        "a": "N4",
+        "b": "N1",
+        "thickness": 0.23,
+        "source": "Original PDF p4 visually traced reference",
+        "status": "DRAFT_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "INT5",
+        "a": "N5",
+        "b": "N6",
+        "thickness": 0.115,
+        "source": "Original PDF p4 visually traced reference",
+        "status": "DRAFT_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "INT6",
+        "a": "N6",
+        "b": "N7",
+        "thickness": 0.115,
+        "source": "Original PDF p4 visually traced reference",
+        "status": "DRAFT_NOT_WALL_FACE_VERIFIED"
+      }
+    ],
+    "perimeter": [
+      "EXT1",
+      "EXT2",
+      "EXT3",
+      "EXT4"
+    ],
+    "openings": [
+      {
+        "id": "W1",
+        "kind": "window",
+        "wallId": "EXT1",
+        "offset": 1.008,
+        "width": 1.524,
+        "height": 2.13,
+        "sill": 0.625,
+        "source": "p4 visual centre; p7 opening schedule and section",
+        "status": "DRAFT_HOST_ALIGNMENT_PENDING"
+      }
+    ],
+    "labels": {
+      "L1": "Staircase",
+      "L2": "Store"
+    }
+  },
+  "projectNote": "AI-authored architectural reference trace. Not for construction; no certified dimensions."
+}

@@ -71,6 +71,7 @@ jobs:
           node tools/site/harisharan-material-smoke.mjs
           node tools/site/harisharan-workspace-smoke.mjs
           node tools/site/project-workspace-smoke.mjs
+          node tools/site/basanti-r000002-smoke.mjs
           node tools/site/cad-control-tower-smoke.mjs
           node tools/site/cad-knowledge-centre-smoke.mjs
           node tools/site/cad-design-studio-sandbox-smoke.mjs

@@ -14,7 +14,8 @@ try{
  const page=await browser.newPage({viewport:{width:1400,height:900},acceptDownloads:true});
  const admitted={
   "ashok-adhikari":"/data/projects/ashok-adhikari/aad-building-v3-7-architectural-final.json",
-  "narayani-parajuli":"/data/projects/narayani-parajuli/aad-building-v1.json"
+  "narayani-parajuli":"/data/projects/narayani-parajuli/aad-building-v1.json",
+  "basanti-poudel-baral":"/data/projects/basanti-poudel-baral/aad-building-r000002.json"
  };
  for(const [slug,suffix] of Object.entries(admitted)){
   await open(page,slug);
@@ -48,7 +49,12 @@ try{
  await page.waitForFunction(()=>document.getElementById("pw-edit-direct")?.href?.includes("aad-building-v3-grid-review"));
  assert(new URL(await page.locator("#pw-edit-direct").getAttribute("href")).searchParams.get("manifest").endsWith("aad-building-v3-grid-review.json"),
  "Changing Ashok edition must retarget the model, not mix earlier client editions");
- const readOnly=["harisharan-adhikari","basanti-poudel-baral","js-buddha-jewelers","example-empty"];
+ await open(page,"basanti-poudel-baral");
+ await page.locator("#pw-edition").selectOption("rev02");
+ await page.waitForFunction(()=>document.getElementById("pw-edit-readiness")?.textContent.includes("SOURCE REVIEW HOLD"));
+ assert.equal(await page.locator("#pw-edit-direct").isVisible(),false);
+ assert.equal(await page.locator("#pw-edit-direct").getAttribute("href"),null,"Original Basanti source family must not have an editor route");
+ const readOnly=["harisharan-adhikari","js-buddha-jewelers","example-empty"];
  for(const slug of readOnly){
   await open(page,slug);
   assert.equal(await page.locator("#pw-edit-direct").isVisible(),false,"Client editor must be hidden: "+slug);

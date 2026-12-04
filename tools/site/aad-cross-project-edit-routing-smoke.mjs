@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {PROJECTS,ALL_WORKSPACE_PROJECTS} from "../../public/assets/js/project-workspace-config.mjs";
-const modelProjects=["narayani-parajuli","ashok-adhikari","suraj-giri"],sourceOnly=["harisharan-adhikari","basanti-poudel-baral","js-buddha-jewelers","example-empty"];
+const modelProjects=["narayani-parajuli","ashok-adhikari","suraj-giri","basanti-poudel-baral"],sourceOnly=["harisharan-adhikari","js-buddha-jewelers","example-empty"];
 for(const slug of modelProjects){
  const p=ALL_WORKSPACE_PROJECTS[slug];assert(p&&p.editions?.length>0);
  assert(p.editions.some(e=>e.manifest?.startsWith("data/projects/"+slug+"/")),slug+" expected exact model-owned source");
@@ -17,6 +17,13 @@ for(const slug of sourceOnly){
  const p=ALL_WORKSPACE_PROJECTS[slug];assert(p);
  assert(p.editions.every(e=>!e.manifest),slug+" must NOT be represented as editable shared AAD graph");
 }
+const basanti=PROJECTS["basanti-poudel-baral"];
+assert.equal(basanti.editions[0].id,"r000002");
+assert.equal(basanti.editions[1].id,"rev02");
+assert(!basanti.editions[1].manifest,"Original source family must remain source only");
+const draft=JSON.parse(readFileSync("public/"+basanti.editions[0].manifest,"utf8"));
+assert.equal(draft.representation,"ARCHITECTURAL_REVIEW_ONLY");
+assert.equal(draft.levels.length,3);
 const page=readFileSync("public/assets/js/project-workspace.mjs","utf8");
 for(const id of ["pw-edit-direct","pw-edit-request-open","pw-change-request","pw-request-record",
  "pw-request-copy","pw-request-export","pw-request-export-preview"])assert(page.includes('id="'+id+'"'),"Missing project-wide control: "+id);
