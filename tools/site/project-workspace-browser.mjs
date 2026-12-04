@@ -2,7 +2,7 @@ import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 const base=process.env.PROJECT_SITE_URL||'http://127.0.0.1:5191/JP_Computer-Aided-Drawings/';
 const widths=(process.env.PROJECT_WIDTHS||'390,1440').split(',').map(Number);
-const sourceOnly=slug=>['basanti-poudel-baral','js-buddha-jewelers'].includes(slug);
+const sourceOnly=slug=>slug==='js-buddha-jewelers';
 const browser=await chromium.launch({headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader']});
 async function ready(p,slug){if(sourceOnly(slug))return;await p.waitForFunction(()=>window.ProjectWorkspace?.getDrawing()?.getState().ready,null,{timeout:60000});await p.waitForFunction(()=>document.querySelector('iframe')?.contentDocument?.body?.dataset.projectEngine);}
 async function chapter(p,id){await p.locator('#pw-tab-'+id).click();await p.waitForFunction(id=>window.ProjectWorkspace.getState().panel===id,id);}

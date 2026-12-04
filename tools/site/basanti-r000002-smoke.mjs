@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {assembleBuilding} from '../../public/assets/js/aad-building-core.mjs';
+import {PROJECTS} from '../../public/assets/js/project-workspace-config.mjs';
+const dir='public/data/projects/basanti-poudel-baral/',read=f=>JSON.parse(fs.readFileSync(dir+f,'utf8'));
+const m=read('aad-building-r000002.json'),ledger=read('source-review-r000002.json');
+const models=Object.fromEntries(m.levels.map(l=>[l.id,read(l.model)]));
+assert.equal(m.sourceAuthority.sourcePdfSha256,'a951721f046d4321542ae0c6b386c9a54b5575bc4c0676544daaff98a9e77611');
+assert.deepEqual(m.sourceAuthority.printedFloorAreas_m2,[50.82,47.67,17.09]);
+assert.equal(m.restrictions.issueForConstruction,false);assert.equal(m.representation,'ARCHITECTURAL_REVIEW_ONLY');
+assert.equal(m.levels.length,3);assert.deepEqual(m.levels.map(l=>l.elevation),[0,3,6]);
+const a=assembleBuilding(m,models);assert.equal(a.counts.wall,29);assert.equal(a.counts.window,5);
+assert.ok(a.elements.every(e=>['wall','window','space-label'].includes(e.kind)));assert.equal(a.structuralAlignment.approval,'NOT_ADMITTED');
+assert.deepEqual(a.levels.map(l=>l.area),ledger.reviewPolygonAreas_m2);assert.equal(ledger.structure.perimeterDifference_mm,5);assert.equal(ledger.references.length,2);
+assert.equal(PROJECTS['basanti-poudel-baral'].editions[0].manifest,'data/projects/basanti-poudel-baral/aad-building-r000002.json');assert.equal(PROJECTS['basanti-poudel-baral'].editions[1].id,'rev02');
+console.log('BASANTI_R000002_ARCHITECTURAL_DRAFT_PASS',JSON.stringify({levels:a.levels.length,counts:a.counts,areas:a.levels.map(l=>l.area),approval:a.structuralAlignment.approval}));

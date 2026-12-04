@@ -79,7 +79,7 @@ try{
    }
    if(slug==='basanti-poudel-baral'){
     assert.equal(await p.locator('#pw-edit-direct').isHidden(),true);
-    assert.ok((await p.locator('#pw-edition-provenance').textContent()).includes('Public model not admitted'));
+    assert.match(await p.locator('#pw-edition-provenance').textContent(),/R000002|Architectural draft|source review/i);
    }
    assert.deepEqual(errors,[],slug+' browser page errors');
    console.log('PROJECT_EDITION_1_4_BROWSER_PASS',viewport.width,slug,edition.id,edition.kind);

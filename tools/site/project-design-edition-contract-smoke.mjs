@@ -71,8 +71,8 @@ assert.equal(ashokEditions['v3-3'].sourceRef,'data/projects/ashok-adhikari/aad-b
 assert.equal(PROJECTS['narayani-parajuli'].editions[0].kind,'source-family');
 assert.equal(PROJECTS['narayani-parajuli'].editions[0].snapshotPolicy,'SOURCE_POINTER');
 assert.equal(PROJECTS['harisharan-adhikari'].editions[0].kind,'design-option');
-assert.equal(PROJECTS['basanti-poudel-baral'].editions[0].lifecycle,'SOURCE_PENDING');
-assert.equal(PROJECTS['basanti-poudel-baral'].editions[0].manifest,undefined);
+assert.equal(PROJECTS['basanti-poudel-baral'].editions[0].lifecycle,'SOURCE_REVIEW'); assert.equal(PROJECTS['basanti-poudel-baral'].editions[1].lifecycle,'SOURCE_PENDING');
+assert.equal(PROJECTS['basanti-poudel-baral'].editions[0].manifest,'data/projects/basanti-poudel-baral/aad-building-r000002.json');
 assert.equal(EMPTY_DUMMY_PROJECT.editions[0].lifecycle,'TEMPLATE_ONLY');
 const ashok=read('public/data/projects/ashok-adhikari/aad-building-v3-3-review.json');
 assert.equal(ashok.release.version,'v3-3-review');

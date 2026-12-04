@@ -1,0 +1,70 @@
+{
+  "source": "Basanti original architectural/structural PDF, pages 2–4, 7–17",
+  "sourcePdfSha256": "a951721f046d4321542ae0c6b386c9a54b5575bc4c0676544daaff98a9e77611",
+  "author": "JP drawing draft — AI-mediated reconstruction",
+  "scope": "Architectural review only, visually traced centerline references; NOT FOR CONSTRUCTION",
+  "references": [
+    {
+      "title": "DUDBC, Nepal National Building Code NBC 205:2024, Ready-to-Use Detailing Guideline",
+      "url": "https://dudbc.gov.np/content/13279/nepal-national-building-code-nbc-205%E2%80%932024/",
+      "role": "Future structural review reference only; eligibility and member adequacy not established."
+    },
+    {
+      "title": "DUDBC official building-code index, NBC 105:2025",
+      "url": "https://dudbc.gov.np/pages/building-code/",
+      "role": "Future seismic design review; no compliance or structural capacity inferred."
+    }
+  ],
+  "assumptions": [
+    "Local axes: X grid 1–4; Z grid B to A; Y elevation. Grid centres 0,4140,7715,11315 mm and 0,3445 mm. No surveyed site coordinates or orientation.",
+    "Printed overall width 11675 mm conflicts with grid plus 355 mm = 11670 mm; local grid spans take precedence for draft, both preserved.",
+    "Exterior/interior rendering thickness 230/115 mm is a schematic author assumption consistent with common masonry visual conventions, not a measured source wall or a code requirement.",
+    "Upper-floor perimeter is the visually traced enclosed zone; open balconies and terraces are omitted; perimeter area is centerline polygon area, not the municipal floor-area measure.",
+    "Selected W1/W3 schedule dimensions from p7; opening centres are visual trace approximations, not fabrication set-out. Window sill 625 mm follows p7 section; W3 height 2130 mm retained as shown in schedule. Remaining openings not modeled.",
+    "No floor slab, roof, columns, stair flights, footings, rebar, MEP, structural quantities or construction approval generated; graphic wall extrusion uses 3 m storey envelope.",
+    "Strap beam printed 355×600 plan/footing detail vs 300×500 section, and 5 mm perimeter discrepancy remain explicit engineering conflicts. No code can identify the as-built member size."
+  ],
+  "gridMm": {
+    "X": [
+      0,
+      4140,
+      7715,
+      11315
+    ],
+    "Z": [
+      0,
+      3445
+    ]
+  },
+  "printedFloorAreas_m2": [
+    50.82,
+    47.67,
+    17.09
+  ],
+  "reviewPolygonAreas_m2": [
+    40.3313,
+    41.69295,
+    14.2623
+  ],
+  "differences_m2": [
+    -10.4887,
+    -5.97705,
+    -2.8277
+  ],
+  "structure": {
+    "approval": "HOLD",
+    "sourceSchedule": "p8–17; retained in project source register",
+    "strapBeamCandidates_mm": [
+      [
+        355,
+        600
+      ],
+      [
+        300,
+        500
+      ]
+    ],
+    "perimeterDifference_mm": 5
+  },
+  "sourceNotChanged": true
+}

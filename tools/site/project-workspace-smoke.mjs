@@ -16,7 +16,7 @@ for(const [f,sha] of Object.entries(p.filesSha256))assert.equal(crypto.createHas
 const v1=JSON.parse(fs.readFileSync(dir+'aad-building-qa02.json')),v2=JSON.parse(fs.readFileSync('public/data/projects/ashok-adhikari/aad-building-qa02.json'));
 assert.equal(v1.services,undefined);assert.ok(v2.services);assert.equal(v1.revision,'AAD-ASHOK-MODEL-001-R000003');assert.equal(p.geometryEdited,false);
 assert.ok(fs.existsSync('projects/harisharan-adhikari/plinth/index.html'));assert.ok(fs.existsSync('projects/harisharan-adhikari/workspace/index.html'));
-assert.equal(PROJECTS['basanti-poudel-baral'].editions[0].manifest,undefined);
+assert.equal(PROJECTS['basanti-poudel-baral'].editions[0].manifest,'data/projects/basanti-poudel-baral/aad-building-r000002.json'); assert.equal(PROJECTS['basanti-poudel-baral'].editions[1].manifest,undefined);
 
 // The construction navigation is a publication view of source-backed work
 // packages; old stage bytes stay frozen and missing details remain unknown.

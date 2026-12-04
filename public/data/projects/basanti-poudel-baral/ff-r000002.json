@@ -1,0 +1,197 @@
+{
+  "schema": "jp-cad://linked-one-bay-demo/0.5",
+  "height": 3,
+  "length": 11.315,
+  "width": 4.55,
+  "wallThickness": 0.23,
+  "floorGraph": {
+    "nodes": [
+      {
+        "id": "N1",
+        "x": 0,
+        "z": 0
+      },
+      {
+        "id": "N2",
+        "x": 11.315,
+        "z": 0
+      },
+      {
+        "id": "N3",
+        "x": 11.315,
+        "z": 4.55
+      },
+      {
+        "id": "N4",
+        "x": 8.86,
+        "z": 4.55
+      },
+      {
+        "id": "N5",
+        "x": 8.86,
+        "z": 3.445
+      },
+      {
+        "id": "N6",
+        "x": 0,
+        "z": 3.445
+      },
+      {
+        "id": "N7",
+        "x": 4.14,
+        "z": 0
+      },
+      {
+        "id": "N8",
+        "x": 4.14,
+        "z": 3.445
+      },
+      {
+        "id": "N9",
+        "x": 7.715,
+        "z": 0
+      },
+      {
+        "id": "N10",
+        "x": 7.715,
+        "z": 3.445
+      },
+      {
+        "id": "N11",
+        "x": 0,
+        "z": 2.34
+      },
+      {
+        "id": "N12",
+        "x": 2.89,
+        "z": 2.34
+      },
+      {
+        "id": "N13",
+        "x": 2.89,
+        "z": 3.445
+      }
+    ],
+    "walls": [
+      {
+        "id": "EXT1",
+        "a": "N1",
+        "b": "N2",
+        "thickness": 0.23,
+        "source": "Original PDF p3 visually traced reference",
+        "status": "DRAFT_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "EXT2",
+        "a": "N2",
+        "b": "N3",
+        "thickness": 0.23,
+        "source": "Original PDF p3 visually traced reference",
+        "status": "DRAFT_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "EXT3",
+        "a": "N3",
+        "b": "N4",
+        "thickness": 0.23,
+        "source": "Original PDF p3 visually traced reference",
+        "status": "DRAFT_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "EXT4",
+        "a": "N4",
+        "b": "N5",
+        "thickness": 0.23,
+        "source": "Original PDF p3 visually traced reference",
+        "status": "DRAFT_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "EXT5",
+        "a": "N5",
+        "b": "N6",
+        "thickness": 0.23,
+        "source": "Original PDF p3 visually traced reference",
+        "status": "DRAFT_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "EXT6",
+        "a": "N6",
+        "b": "N1",
+        "thickness": 0.23,
+        "source": "Original PDF p3 visually traced reference",
+        "status": "DRAFT_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "INT7",
+        "a": "N7",
+        "b": "N8",
+        "thickness": 0.115,
+        "source": "Original PDF p3 visually traced reference",
+        "status": "DRAFT_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "INT8",
+        "a": "N9",
+        "b": "N10",
+        "thickness": 0.115,
+        "source": "Original PDF p3 visually traced reference",
+        "status": "DRAFT_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "INT9",
+        "a": "N11",
+        "b": "N12",
+        "thickness": 0.115,
+        "source": "Original PDF p3 visually traced reference",
+        "status": "DRAFT_NOT_WALL_FACE_VERIFIED"
+      },
+      {
+        "id": "INT10",
+        "a": "N12",
+        "b": "N13",
+        "thickness": 0.115,
+        "source": "Original PDF p3 visually traced reference",
+        "status": "DRAFT_NOT_WALL_FACE_VERIFIED"
+      }
+    ],
+    "perimeter": [
+      "EXT1",
+      "EXT2",
+      "EXT3",
+      "EXT4",
+      "EXT5",
+      "EXT6"
+    ],
+    "openings": [
+      {
+        "id": "W1",
+        "kind": "window",
+        "wallId": "EXT1",
+        "offset": 1.008,
+        "width": 1.524,
+        "height": 2.13,
+        "sill": 0.625,
+        "source": "p3 visual centre; p7 opening schedule and section",
+        "status": "DRAFT_HOST_ALIGNMENT_PENDING"
+      },
+      {
+        "id": "W2",
+        "kind": "window",
+        "wallId": "EXT1",
+        "offset": 5.0155,
+        "width": 1.829,
+        "height": 1.524,
+        "sill": 0.625,
+        "source": "p3 visual centre; p7 opening schedule and section",
+        "status": "DRAFT_HOST_ALIGNMENT_PENDING"
+      }
+    ],
+    "labels": {
+      "L1": "Staircase",
+      "L2": "T/B",
+      "L3": "Bedroom 1",
+      "L4": "Bedroom 2"
+    }
+  },
+  "projectNote": "AI-authored architectural reference trace. Not for construction; no certified dimensions."
+}

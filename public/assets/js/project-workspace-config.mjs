@@ -116,12 +116,89 @@ export const PROJECTS={
   sourceGroups:[{title:'5.1 · Confirmed project identity / original file history',links:[{title:'Current identity-confirmed source intake · v2',href:'../../data/projects/js-buddha-jewelers/source-intake.v2.json',note:'Fishtail Builders; JS Buddhal Jewelers, Ward 11 owner-confirmed. Old copied title block must still be corrected in a new source revision.'},{title:'Previous as-received source intake · v1 (history)',href:'../../data/projects/js-buddha-jewelers/source-intake.v1.json',note:'Immutable intake snapshot before owner clarification. Source filenames and legacy public route are retained for traceability.'},{title:'Source review / title-block correction gate',href:'source-review/',note:'Owner name and Ward 11 are resolved; native CAD title block and municipality must still be reviewed before issuing drawings.'},{title:'A4 print and close-up method',href:'print/',note:'Native AutoCAD A4 plot settings, original A3 page setup and changed physical scale disclaimer.'},{title:'Unadmitted structural axis register',href:'../../data/projects/js-buddha-jewelers/source-axis-register.v1.json',note:'No invented column axes or member positions.'},{title:'CAD project Memory Wall',href:'memory-wall/',note:'Shared engineering review and 16-step normalization checklists.'}]}]
  },
  'basanti-poudel-baral':{
-  name:'Basanti Poudel Baral',company:'Rohini Engineering and Builders · REB-002',status:'Planned · public model pending',workspaceEngineVersion:'1.4.0',defaultLevel:'gf',
-  editions:[{id:'rev02',kind:"source-family",lifecycle:"SOURCE_PENDING",snapshotPolicy:"SOURCE_POINTER",predecessorId:null,sourceRef:null,name:'REV02 · CAD source',basis:'Original drawing evidence retained. Public geometry admission is pending.',levels:[level('substructure','Through plinth beam'),level('gf','Ground floor'),level('roof','Roof')]}],
-  quantities:'Public measurement lines, structural schedules and a checked BBS are not supplied. Pending quantities remain unknown, not zero.',
-  programme:'Construction start and an accepted activity network are not established. No programme dates are invented.',
-  sourceGroups:[{title:'Drawings and guidance',links:[{title:'Drawing viewing guide',href:'../../guide/',note:'Project geometry remains pending source review.'}]}]
- }
+  "name": "Basanti Poudel Baral",
+  "clientTheme": "monochrome",
+  "company": "Rohini Engineering and Builders · Ward 14, Pokhara",
+  "status": "R000002 · Architectural draft · Engineering HOLD",
+  "workspaceEngineVersion": "1.4.0",
+  "defaultLevel": "gf",
+  "editions": [
+    {
+      "id": "r000002",
+      "kind": "architectural-design",
+      "lifecycle": "SOURCE_REVIEW",
+      "snapshotPolicy": "IMMUTABLE_MODEL_PATH",
+      "predecessorId": "rev02",
+      "sourceRef": "data/projects/basanti-poudel-baral/aad-building-r000002.json",
+      "manifest": "data/projects/basanti-poudel-baral/aad-building-r000002.json",
+      "name": "R000002 · Architectural draft",
+      "basis": "AI-authored visual reference trace of original PDF p2–4 and p7. Printed grids and levels retained; approximate walls, selected windows, no structural model, construction approval or surveyed positions.",
+      "levels": [
+        {
+          "id": "gf",
+          "name": "Ground floor",
+          "note": "Draft architectural reference; area differs from printed municipal area."
+        },
+        {
+          "id": "ff",
+          "name": "First floor",
+          "note": "Draft architectural reference; area differs from printed municipal area."
+        },
+        {
+          "id": "sf",
+          "name": "Second floor",
+          "note": "Draft architectural reference; area differs from printed municipal area."
+        }
+      ]
+    },
+    {
+      "id": "rev02",
+      "kind": "source-family",
+      "lifecycle": "SOURCE_PENDING",
+      "snapshotPolicy": "SOURCE_POINTER",
+      "predecessorId": null,
+      "sourceRef": null,
+      "name": "REV02 · CAD source",
+      "basis": "Original drawing evidence retained. Prior source family, no model.",
+      "levels": [
+        {
+          "id": "substructure",
+          "name": "Through plinth beam",
+          "note": "Source evidence only"
+        },
+        {
+          "id": "gf",
+          "name": "Ground floor",
+          "note": "Source evidence only"
+        },
+        {
+          "id": "roof",
+          "name": "Roof",
+          "note": "Source evidence only"
+        }
+      ]
+    }
+  ],
+  "quantities": "Reference geometry only; no approved structural quantities, procurement or BBS.",
+  "programme": "No verified programme.",
+  "sourceGroups": [
+    {
+      "title": "Drawings and guidance",
+      "links": [
+        {
+          "title": "Source dimensions and draft assumptions",
+          "href": "../../data/projects/basanti-poudel-baral/source-review-r000002.json",
+          "note": "Not for construction; cites original PDF and code review references."
+        },
+        {
+          "title": "Drawing viewing guide",
+          "href": "../../guide/",
+          "note": "Shared client drawing interface."
+        }
+      ]
+    }
+  ]
+}
 };
 export const CHAPTERS=[['views','01','Drawings'],['boq','02','Measurements'],['packages','04','Project details'],['sources','05','Documents'],['more','⋯','Help']];
 
