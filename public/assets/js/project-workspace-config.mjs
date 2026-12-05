@@ -119,10 +119,42 @@ export const PROJECTS={
   "name": "Basanti Poudel Baral",
   "clientTheme": "monochrome",
   "company": "Rohini Engineering and Builders · Ward 14, Pokhara",
-  "status": "R000002 · Architectural draft · Engineering HOLD",
+  "status": "R000004 · Revised source received · Model and engineering HOLD",
   "workspaceEngineVersion": "1.4.0",
   "defaultLevel": "gf",
   "editions": [
+    {
+      "id": "r000004",
+      "kind": "source-family",
+      "lifecycle": "SOURCE_PENDING",
+      "snapshotPolicy": "SOURCE_POINTER",
+      "predecessorId": "r000002",
+      "sourceRef": "data/projects/basanti-poudel-baral/source-review-r000004.json",
+      "name": "R000004 · Revised source · model pending",
+      "basis": "Revised source received 05 December 2026; earlier model superseded. All geometry, design, BBS and QTO require revalidation. No approved construction geometry.",
+      "levels": [
+        {
+          "id": "substructure",
+          "name": "Through plinth beam",
+          "note": "Revised source; model pending."
+        },
+        {
+          "id": "gf",
+          "name": "Ground floor",
+          "note": "Revised source; model pending."
+        },
+        {
+          "id": "ff",
+          "name": "First floor",
+          "note": "Revised source; model pending."
+        },
+        {
+          "id": "sf",
+          "name": "Second floor",
+          "note": "Revised source; model pending."
+        }
+      ]
+    },
     {
       "id": "r000002",
       "kind": "architectural-design",
@@ -131,8 +163,8 @@ export const PROJECTS={
       "predecessorId": "rev02",
       "sourceRef": "data/projects/basanti-poudel-baral/aad-building-r000002.json",
       "manifest": "data/projects/basanti-poudel-baral/aad-building-r000002.json",
-      "name": "R000002 · Architectural draft",
-      "basis": "AI-authored visual reference trace of original PDF p2–4 and p7. Printed grids and levels retained; approximate walls, selected windows, no structural model, construction approval or surveyed positions.",
+      "name": "R000002 · HISTORICAL — superseded source",
+      "basis": "HISTORICAL ONLY. Earlier source was superseded on 05 December 2026. Do not use this model for current setting-out, design or quantities.",
       "levels": [
         {
           "id": "gf",
@@ -179,16 +211,17 @@ export const PROJECTS={
       ]
     }
   ],
-  "quantities": "Reference geometry only; no approved structural quantities, procurement or BBS.",
+  "quantities": "HOLD — prior-source BBS, QTO and BOQ values are historical; no procurement or fabrication release.",
   "programme": "No verified programme.",
   "sourceGroups": [
     {
       "title": "Drawings and guidance",
       "links": [
+        {"title":"Current source revision status","href":"../../data/projects/basanti-poudel-baral/source-review-r000004.json","note":"Model regeneration and engineering release pending."},
         {
-          "title": "Source dimensions and draft assumptions",
+          "title": "Historical source dimensions and draft assumptions",
           "href": "../../data/projects/basanti-poudel-baral/source-review-r000002.json",
-          "note": "Not for construction; cites original PDF and code review references."
+          "note": "Superseded source; historical only. Not for construction."
         },
         {
           "title": "Drawing viewing guide",
