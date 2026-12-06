@@ -1,0 +1,11 @@
+{
+  "revision": "R000004",
+  "sourceStatus": "REVISED_SOURCE_RECEIVED",
+  "modelStatus": "SOURCE_PENDING",
+  "previousModelStatus": "SUPERSEDED_SOURCE_HISTORICAL_ONLY",
+  "engineeringStatus": "HOLD",
+  "sourceDate": "2026-12-05",
+  "description": "New 19-sheet drawing set replaces prior source. Current model regeneration, dimensions, member design and quantities require review. Earlier model is historical, not a current drawing.",
+  "constructionApproval": false,
+  "procurementApproval": false
+}

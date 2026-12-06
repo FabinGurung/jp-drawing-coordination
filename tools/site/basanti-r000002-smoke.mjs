@@ -12,5 +12,5 @@ assert.equal(m.levels.length,3);assert.deepEqual(m.levels.map(l=>l.elevation),[0
 const a=assembleBuilding(m,models);assert.equal(a.counts.wall,29);assert.equal(a.counts.window,5);
 assert.ok(a.elements.every(e=>['wall','window','space-label'].includes(e.kind)));assert.equal(a.structuralAlignment.approval,'NOT_ADMITTED');
 assert.deepEqual(a.levels.map(l=>l.area),ledger.reviewPolygonAreas_m2);assert.equal(ledger.structure.perimeterDifference_mm,5);assert.equal(ledger.references.length,2);
-assert.equal(PROJECTS['basanti-poudel-baral'].editions[0].manifest,'data/projects/basanti-poudel-baral/aad-building-r000002.json');assert.equal(PROJECTS['basanti-poudel-baral'].editions[1].id,'rev02');
+const editions=PROJECTS['basanti-poudel-baral'].editions;assert.equal(editions[0].id,'r000004');assert.equal(editions[0].lifecycle,'SOURCE_PENDING');assert.equal(editions[0].manifest,undefined);assert.equal(editions[1].manifest,'data/projects/basanti-poudel-baral/aad-building-r000002.json');assert.match(editions[1].name,/HISTORICAL/);assert.equal(editions[2].id,'rev02');
 console.log('BASANTI_R000002_ARCHITECTURAL_DRAFT_PASS',JSON.stringify({levels:a.levels.length,counts:a.counts,areas:a.levels.map(l=>l.area),approval:a.structuralAlignment.approval}));
