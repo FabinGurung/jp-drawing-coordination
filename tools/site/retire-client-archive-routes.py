@@ -4,6 +4,7 @@ Do not remove drawings, geometry assets, approval boundaries or model dependenci
 """
 from pathlib import Path
 import argparse
+import runpy
 SLUGS = ("narayani-parajuli","ashok-adhikari","harisharan-adhikari","14-amrit-hardware-1","js-buddha-jewelers","basanti-poudel-baral","example-empty")
 ROUTES = {p: "projects/index.html" for p in ("memory-wall/level-1/index.html","memory-wall/pages/index.html","releases/index.html","knowledge-centre/index.html","source/index.html")}
 ROUTES.update({f"projects/{s}/memory-wall/index.html": f"projects/{s}/index.html" for s in SLUGS})
@@ -25,6 +26,8 @@ def retire(root):
         p.unlink()
     (root/"memory-wall/index.html").write_text(Path("governance/aad/client-memory-wall.html").read_text(encoding="utf-8"),encoding="utf-8")
     assert not (root/"projects/ramachandra-devkota").exists(), "Retired route must not exist"
+    hygiene=runpy.run_path(str(Path(__file__).with_name("client-release-hygiene.py")))["project"](root)
+    print("CAD_CLIENT_RELEASE_HYGIENE_PASS",hygiene)
     print(f"CAD_CLIENT_ARCHIVE_REMOVAL_PASS {len(ROUTES)} archived HTML routes removed; geometry unchanged")
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("root",type=Path);retire(p.parse_args().root)
