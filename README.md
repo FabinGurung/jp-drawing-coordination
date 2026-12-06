@@ -8,9 +8,13 @@ Google Drive is the editable source authority: project Drawing Control Docs, Sou
 
 Every current and future project uses the same monochrome client interface. Missing or unverified geometry must remain explicitly pending. Client visualization does not confer survey, structural, municipal or construction approval.
 
+## Domain ownership
+
+This CAD repository owns the drawing engine and its AAD template, `governance/aad/aad-domain-template.v0.1.json`. A7 is the read-only federated catalogue for CAD tasks; its records are not modified as a side effect of drawing development. Specialist repositories retain their own domain authority.
+
 ## Engine capabilities
 
-Three.js, shared AAD geometry and SVG rendering support the shared client workspace. web-ifc, IfcOpenShell, OpenCascade and ezdxf support the exchange and geometry workflows. BIMcraft has verified isolated native write-back, connected-node movement, undo/redo, IFC reopening and independent opening-volume verification on a synthetic fixture. Production integration is not yet accepted.
+Three.js, shared AAD geometry and SVG rendering support the shared client workspace. web-ifc, IfcOpenShell, OpenCascade and ezdxf support the exchange and geometry workflows. BIMcraft has verified bounded IFC opening-width write-back and undo/redo on actual-model fixtures; general parametric editing and automatic joining are not accepted. The shared Python plan-clipping kernel handles rectangular members and column footprint subtraction; the result is a geometric reference, not a certified quantity.
 
 ## Build and review
 
