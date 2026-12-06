@@ -1,0 +1,49 @@
+name: CAD bounded software prerelease
+on:
+  workflow_run:
+    workflows: ["CAD M01 Live Pages Readback"]
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  publish-once:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'workflow_run' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+      pull-requests: read
+    concurrency:
+      group: cad-bounded-m01-rc1
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      AUDITED_SHA: ${{ github.event.workflow_run.head_sha }}
+      TAG: v0.5.0-m01-rc.1
+    steps:
+      - name: Publish only the verified AAD31 cleanup revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          pr="$(gh api "repos/$GH_REPO/pulls/168")"
+          target="$(jq -r '.merge_commit_sha // empty' <<<"$pr")"
+          if [[ "$(jq -r .merged <<<"$pr")" != true || "$(jq -r .base.ref <<<"$pr")" != main || "$target" != "$AUDITED_SHA" ]]; then
+            echo "Not the authorized release revision; no publication."
+            exit 0
+          fi
+          [[ "$target" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)" == "$target" ]]
+          curl --fail --silent --show-error --max-time 25 "https://fabingurung.github.io/jp-drawing-coordination/cad/provenance.json?release=$target" > "$RUNNER_TEMP/cad-provenance.json"
+          jq -e --arg sha "$target" '.sourceCommitSha == $sha and .constructionApproval == false and (.assets | length >= 21)' "$RUNNER_TEMP/cad-provenance.json" >/dev/null
+          pages_run="$(jq -r .pagesWorkflowRunId "$RUNNER_TEMP/cad-provenance.json")"
+          gh api "repos/$GH_REPO/actions/runs/$pages_run" | jq -e --arg sha "$target" '.head_sha == $sha and .head_branch == "main" and .conclusion == "success"' >/dev/null
+          if existing="$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq .object.sha 2>/dev/null)"; then
+            [[ "$existing" == "$target" ]] || { echo "Tag already points elsewhere; refusing mutation."; exit 1; }
+          fi
+          if ! gh release view "$TAG" --json tagName >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$target" --title "CAD/AAD M01 — bounded software release candidate 1" --prerelease --latest=false --notes "Verified client drawing interface, shared model engine, source review and native CAD rendering. Project-specific engineering approvals, historical recovery and source completeness are outside this bounded software release. Google Drive remains the editable authority. No construction issue or structural approval is implied."
+          fi
+          [[ "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq .object.sha)" == "$target" ]]
+          gh release view "$TAG" --json tagName,url,isPrerelease
+          echo CAD_BOUNDED_PRERELEASE_VERIFIED
