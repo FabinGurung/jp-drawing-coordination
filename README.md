@@ -14,7 +14,7 @@ This CAD repository owns the drawing engine and its AAD template, `governance/aa
 
 ## Engine capabilities
 
-Three.js, shared AAD geometry and SVG rendering support the shared client workspace. web-ifc, IfcOpenShell, OpenCascade and ezdxf support the exchange and geometry workflows. BIMcraft has verified bounded IFC opening-width write-back and undo/redo on actual-model fixtures; general parametric editing and automatic joining are not accepted. The shared Python plan-clipping kernel handles rectangular members and column footprint subtraction; the result is a geometric reference, not a certified quantity.
+Three.js, shared AAD geometry and SVG rendering support the shared client workspace. web-ifc, IfcOpenShell, OpenCascade and ezdxf support the exchange and geometry workflows. BIMcraft has verified bounded IFC opening-width write-back and undo/redo on actual-model fixtures; general parametric editing and automatic joining are not accepted. The shared Python plan-clipping kernel handles rectangular members and column footprint subtraction; source-feature validation and deterministic rendering are review-only shared kernels. These are geometric references, not certified quantities.
 
 ## Build and review
 
@@ -26,6 +26,6 @@ python -m pip install -r backend/requirements.txt
 python -m unittest discover -s backend/tests -v
 ```
 
-Use staging QA before merging, then verify exact-commit Pages deployment and live readback. Historical engineering models and immutable editions remain subject to dependency-aware retention. Earlier documentation, obsolete release automation and retired page sources are preserved in controlled archives; existing release tags are immutable.
+Use staging QA before merging, then verify exact-commit Pages deployment and live readback. Historical engineering models and immutable editions remain subject to dependency-aware retention. Earlier documentation, obsolete release automation and retired page sources are preserved in controlled archives; the final client projection removes restricted provider links and unreferenced historical review snapshots without changing engineering geometry. Existing release tags are immutable.
 
-M01 remains open. No new milestone tag or release is authorized until the remaining acceptance gates are reviewed with the owner.
+The AAD30 bounded M01 software deployment is accepted at commit `cf0bb17080e949ca99a6277b0015e8fda51b34b2`. Project-specific engineering and historical-source exceptions remain restricted; the comprehensive M01 engineering seal is not granted. A separately versioned software pre-release is authorized by the owner; a tag or release is not claimed until GitHub confirms it.
