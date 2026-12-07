@@ -3,6 +3,7 @@ Run after archive-route retirement and before provenance stamping. Never edit so
 """
 from pathlib import Path
 import argparse
+import json
 import re
 import shutil
 
@@ -29,6 +30,26 @@ LABELS = {
 }
 TEXT_TYPES = {'.html','.json','.js','.mjs','.md','.txt','.css','.svg'}
 ARCHIVE = 'data/projects/narayani-parajuli/archive'
+
+# Only explicit Drive identifier fields in publication JSON; never project IDs or hashes.
+DRIVE_ID_KEY = re.compile(r'(?:drive.*id|id.*drive)', re.I)
+DRIVE_ID_VALUE = re.compile(r'[A-Za-z0-9_-]{25,}')
+
+def private_ids(node, redact=False):
+    count = 0
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if (DRIVE_ID_KEY.search(key) and isinstance(value, str)
+                    and DRIVE_ID_VALUE.fullmatch(value) and value not in PUBLIC_DXF_IDS):
+                count += 1
+                if redact:
+                    node[key] = 'REDACTED_PRIVATE_SOURCE'
+            else:
+                count += private_ids(value, redact)
+    elif isinstance(node, list):
+        for value in node:
+            count += private_ids(value, redact)
+    return count
 
 def restricted(url):
     m=GOOGLE.fullmatch(url)
@@ -74,12 +95,22 @@ def project(root):
             return ''
         s=GOOGLE.sub(redact,s)
         if s!=before:p.write_text(s,encoding='utf-8');files+=1
+    raw_ids=0; metadata_files=0
+    for p in root.rglob('*.json'):
+        if not p.is_file(): continue
+        obj=json.loads(p.read_text(encoding='utf-8'))
+        count=private_ids(obj, redact=True)
+        if count:
+            raw_ids+=count; metadata_files+=1
+            p.write_text(json.dumps(obj, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+        if private_ids(obj):
+            raise ValueError('Restricted provider ID remains: '+str(p.relative_to(root)))
     # Strictly fail if any restricted provider URL survived the publication projection.
     for p in root.rglob('*'):
         if p.is_file() and p.suffix in TEXT_TYPES:
             if any(m.group(1) not in PUBLIC_DXF_IDS for m in GOOGLE.finditer(p.read_text(encoding='utf-8'))):
                 raise ValueError('Restricted provider URL remains: '+str(p.relative_to(root)))
-    return {'repaired_routes':repaired,'removed_archive_files':archived,'redacted_references':redacted,'redacted_files':files}
+    return {'repaired_routes':repaired,'removed_archive_files':archived,'redacted_references':redacted,'redacted_files':files,'redacted_raw_ids':raw_ids,'metadata_files':metadata_files}
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('root',type=Path)
