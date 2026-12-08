@@ -22,11 +22,11 @@ jobs:
       AUDITED_SHA: ${{ github.event.workflow_run.head_sha }}
       TAG: v0.5.0-m01-rc.1
     steps:
-      - name: Publish only the verified AAD31 cleanup revision
+      - name: Publish only the verified AAD33 privacy and audit revision
         shell: bash
         run: |
           set -euo pipefail
-          pr="$(gh api "repos/$GH_REPO/pulls/168")"
+          pr="$(gh api "repos/$GH_REPO/pulls/169")"
           target="$(jq -r '.merge_commit_sha // empty' <<<"$pr")"
           if [[ "$(jq -r .merged <<<"$pr")" != true || "$(jq -r .base.ref <<<"$pr")" != main || "$target" != "$AUDITED_SHA" ]]; then
             echo "Not the authorized release revision; no publication."

@@ -30,7 +30,8 @@ try{
  assert.equal(await app.locator("#aad-m32-plot line").first().getAttribute("data-native-handles"),"B057D,B057E");
  assert.equal(await app.locator("#aad-m32-plot line").count(),17);
  const href=await app.locator("#aad-m32-archive-link").getAttribute("href");
- assert.match(href,/1DMPF-RiOVDldGKjl4CHq8q0GPb8ZmaTp/);
+ // The archive is private. The final public projection must not expose its URL.
+ assert.ok(href===null || href==='', 'Private archive target must not be published');
  const state=await page.locator("#aad-unified-engine").evaluate(iframe=>
   iframe.contentWindow.AADStudio.getSnapshot().assembly);
  assert.deepEqual([state.counts.column,state.counts.footing,state.counts.beam],[23,21,16]);
