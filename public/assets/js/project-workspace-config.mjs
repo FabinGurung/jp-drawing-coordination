@@ -119,7 +119,7 @@ export const PROJECTS={
   "name": "Basanti Poudel Baral",
   "clientTheme": "monochrome",
   "company": "Rohini Engineering and Builders · Ward 14, Pokhara",
-  "status": "R000002 · Architectural draft · Engineering HOLD",
+  "status": "R000002 · Historical reference · R000005 review pending publication · Engineering HOLD",
   "workspaceEngineVersion": "1.4.0",
   "defaultLevel": "gf",
   "editions": [
