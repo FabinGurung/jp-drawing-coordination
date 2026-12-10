@@ -46,7 +46,7 @@ export const PROJECTS={
   ],
   "quantities": "Measurements are not yet available.",
   "programme": "No published programme.",
-  "sourceGroups": []
+  "sourceGroups": [{ "title": "Drawings", "links": [{ "title": "Drawing availability", "href": "../../data/projects/tara-bahadur-thapa/drawing-availability.json" }] }]
 },
   "suraj-giri":{
   "name": "18 Suraj Giri",
