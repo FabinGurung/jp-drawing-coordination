@@ -133,6 +133,8 @@ jobs:
         run: node tools/site/aad-unified-workspace-smoke.mjs
       - name: Verify advanced AAD topology drafting and four-room IFC non-regression
         run: node tools/site/aad-topology-smoke.mjs
+      - name: Validate source-archive visibility phase contract
+        run: node --test tools/site/cad-source-archive-visibility.test.mjs
       - name: Pre-publish visual acceptance on built Pages bundle
         env:
           PROJECT_SITE_URL: http://127.0.0.1:5191/jp-drawing-coordination/
@@ -149,7 +151,7 @@ jobs:
           AAD_M26_PROJECT_URL=http://127.0.0.1:5191/jp-drawing-coordination/projects/narayani-parajuli/aad/ node tools/site/aad-m26-primary-studio-browser-smoke.mjs
           AAD_M29_PROJECT_URL=http://127.0.0.1:5191/jp-drawing-coordination/projects/narayani-parajuli/aad/ node tools/site/aad-m29-primary-studio-browser-smoke.mjs
           AAD_M30_PROJECT_URL=http://127.0.0.1:5191/jp-drawing-coordination/projects/narayani-parajuli/aad/ node tools/site/aad-m30-source-browser-smoke.mjs
-          AAD_M32_PROJECT_URL=http://127.0.0.1:5191/jp-drawing-coordination/projects/narayani-parajuli/aad/ node tools/site/aad-m32-native-strip-browser-smoke.mjs
+          AAD_M32_SOURCE_PHASE=internal AAD_M32_PROJECT_URL=http://127.0.0.1:5191/jp-drawing-coordination/projects/narayani-parajuli/aad/ node tools/site/aad-m32-native-strip-browser-smoke.mjs
           AAD_M33_PROJECT_URL=http://127.0.0.1:5191/jp-drawing-coordination/projects/narayani-parajuli/aad/ node tools/site/aad-m33-source-registration-browser-smoke.mjs
           AAD_M34_PROJECT_URL=http://127.0.0.1:5191/jp-drawing-coordination/projects/narayani-parajuli/aad/ node tools/site/aad-m34-owner-source-browser-smoke.mjs
           AAD_BUILDING_URL=http://127.0.0.1:5191/jp-drawing-coordination/cad/aad/multistorey/ node tools/site/aad-building-browser-smoke.mjs
@@ -238,6 +240,7 @@ jobs:
           (npm run preview -- --host 127.0.0.1 --port 5192 --base=/jp-drawing-coordination/ >/tmp/final-preview.log 2>&1 &)
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:5192/jp-drawing-coordination/ >/dev/null && break; sleep 2; done
           PROJECT_SITE_URL=http://127.0.0.1:5192/jp-drawing-coordination/ node tools/site/cad-final-client-browser.mjs
+          AAD_M32_SOURCE_PHASE=public AAD_M32_PROJECT_URL=http://127.0.0.1:5192/jp-drawing-coordination/projects/narayani-parajuli/aad/ node tools/site/aad-m32-native-strip-browser-smoke.mjs
       - name: Stamp deployed asset checksums, source commit and upstream QA run into Pages
         env:
           EXPECTED_SOURCE_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
