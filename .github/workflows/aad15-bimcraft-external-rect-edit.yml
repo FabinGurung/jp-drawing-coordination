@@ -1,0 +1,69 @@
+name: AAD15 BIMcraft external rectangular IFC edit
+on:
+  push:
+    branches: [research/aad11-bimcraft-preservation]
+    paths:
+      - '.github/workflows/aad15-bimcraft-external-rect-edit.yml'
+      - 'tools/research/jp_bimcraft_external_rect_edit.mjs'
+      - 'tools/research/bimcraft-actual-edit-oracle.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  guarded-edit-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Restore verified public source and exact deployed project IFC
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/evidence"
+          curl --fail --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' -o "$RUNNER_TEMP/upstream.zip" https://api.github.com/repos/FabinGurung/jp-drawing-coordination/actions/artifacts/15279060036/zip
+          echo "7273e438c8beb504459ba09cd1dd3174c0b9d998ba847deba2ed9ee3cdbee910  $RUNNER_TEMP/upstream.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/upstream.zip" -d "$RUNNER_TEMP/verified"
+          unzip -q "$RUNNER_TEMP/verified/source.zip" -d "$RUNNER_TEMP/upstream"
+          curl --fail --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' -o "$RUNNER_TEMP/roundtrip.zip" https://api.github.com/repos/FabinGurung/jp-drawing-coordination/actions/artifacts/15389824252/zip
+          echo "05f2587d4318533873541d4c4202732a225a331b64a0814ab17275a354502f5f  $RUNNER_TEMP/roundtrip.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/roundtrip.zip" actual-source.ifc > "$RUNNER_TEMP/evidence/actual-source.ifc"
+          echo "e643708a7ba9bb399f0d7adde46eefb7580214bf3d06c7ea7c06f6321af948d0  $RUNNER_TEMP/evidence/actual-source.ifc" | sha256sum -c -
+      - name: Prepare pinned native test harness
+        working-directory: ${{ runner.temp }}/upstream/bimcraft-79b603f6683f2f000b9e8346c1fc92cf466ab01d
+        run: |
+          set -o pipefail
+          npm test -- --only test-bimcraft.mjs --oracles 2>&1 | tee "$RUNNER_TEMP/evidence/upstream-harness.log"
+      - name: Native trial edit, undo, redo and reopen
+        working-directory: ${{ runner.temp }}/upstream/bimcraft-79b603f6683f2f000b9e8346c1fc92cf466ab01d
+        env:
+          JP_ACTUAL_IFC: ${{ runner.temp }}/evidence/actual-source.ifc
+          JP_EVIDENCE: ${{ runner.temp }}/evidence
+        run: |
+          set -o pipefail
+          cp "$GITHUB_WORKSPACE/tools/research/jp_bimcraft_external_rect_edit.mjs" .cc-test/tools/bimcraft-test/jp-actual-edit-test.mjs
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('.cc-test/bin/test-bimcraft.mjs')
+          s=p.read_text()
+          marker="if (args.includes('--model'))"
+          assert s.count(marker)==1
+          p.write_text(s.replace(marker,"if (args.includes('--jp-actual-edit')) process.exit(await (await import(path.join(ROOT, 'tools/bimcraft-test/jp-actual-edit-test.mjs'))).jpActualEditMode({ APP, WebIFC, IfcModel, quiet }));\n"+marker))
+          PY
+          cd .cc-test
+          CC_DEVSHELL=1 node bin/test-bimcraft.mjs --jp-actual-edit 2>&1 | tee "$JP_EVIDENCE/actual-native.log"
+      - name: Independent real IFC trial-edit geometry and relationship oracle
+        run: |
+          python3 -m pip install ifcopenshell==0.8.4
+          python3 tools/research/bimcraft-actual-edit-oracle.py "$RUNNER_TEMP/evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aad15-bimcraft-external-rect-edit-evidence
+          path: ${{ runner.temp }}/evidence
+          retention-days: 30

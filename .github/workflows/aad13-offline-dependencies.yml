@@ -1,0 +1,143 @@
+name: AAD13 Offline dependency closure
+on:
+  push:
+    branches: [research/aad11-bimcraft-preservation]
+    paths: ['.github/workflows/aad13-offline-dependencies.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-deps:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Restore pinned source and collect npm and Python package bytes
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin bf523da8a5f0dddf4c0fe32c820a2b756f44dc7c
+          mkdir -p baseline deps/npm-cache deps/wheels deps/qa parts
+          git archive bf523da8a5f0dddf4c0fe32c820a2b756f44dc7c | tar -x -C baseline
+          (cd baseline && npm ci --cache "$GITHUB_WORKSPACE/deps/npm-cache" --no-audit --no-fund)
+          printf '%s\n' '{"name":"jp-qa","private":true,"dependencies":{"playwright":"1.55.0","pngjs":"7.0.0"}}' > deps/qa/package.json
+          (cd deps/qa && npm install --package-lock-only --cache "$GITHUB_WORKSPACE/deps/npm-cache" --no-audit --no-fund && npm ci --cache "$GITHUB_WORKSPACE/deps/npm-cache" --no-audit --no-fund && rm -rf node_modules)
+          python -m pip download --only-binary=:all: -r baseline/backend/requirements.txt -d deps/wheels
+          cp baseline/package.json baseline/package-lock.json deps/
+          cp baseline/backend/requirements.txt deps/requirements.txt
+          { node --version; npm --version; python --version; python -m pip --version; uname -a; cat /etc/os-release; } > deps/runtime.txt
+      - name: Offline reinstall and source build
+        run: |
+          set -euo pipefail
+          rm -rf baseline/node_modules
+          (cd baseline && npm ci --offline --cache "$GITHUB_WORKSPACE/deps/npm-cache" --no-audit --no-fund && npm run build -- --base=/jp-drawing-coordination/) | tee deps/npm-offline-build.log
+          python -m venv offline-venv
+          offline-venv/bin/python -m pip install --no-index --find-links=deps/wheels -r deps/requirements.txt | tee deps/python-offline-install.log
+          offline-venv/bin/python -m pip freeze > deps/python-lock.txt
+          offline-venv/bin/python -c 'import ifcopenshell, ezdxf, OCP'
+          (cd deps/qa && npm ci --offline --cache "$GITHUB_WORKSPACE/deps/npm-cache" --no-audit --no-fund && rm -rf node_modules)
+          printf '%s\n' 'PASS: pinned source npm ci --offline and build; Python wheel-only installation and import; QA npm package installation. Browser binaries and OS dependencies are not included.' > deps/VERIFICATION.txt
+      - name: Split and checksum dependency archive
+        run: |
+          set -euo pipefail
+          rm -rf deps/npm-cache/_logs
+          (cd deps && find . -type f -print0 | sort -z | xargs -0 sha256sum > "$GITHUB_WORKSPACE/parts/FILE-SHA256SUMS")
+          tar -czf dependencies.tar.gz deps
+          sha256sum dependencies.tar.gz > parts/ARCHIVE-SHA256SUMS
+          split -b 70m -d -a 2 dependencies.tar.gz parts/dependencies.part-
+          (cd parts && sha256sum dependencies.part-* > PART-SHA256SUMS)
+          test "$(find parts -name 'dependencies.part-*' | wc -l)" -le 12
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aad13-dependency-manifest
+          path: parts/*SUMS
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/dependencies.part-00') != '' }}
+        with:
+          name: aad13-dependency-part-00
+          path: parts/dependencies.part-00
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/dependencies.part-01') != '' }}
+        with:
+          name: aad13-dependency-part-01
+          path: parts/dependencies.part-01
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/dependencies.part-02') != '' }}
+        with:
+          name: aad13-dependency-part-02
+          path: parts/dependencies.part-02
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/dependencies.part-03') != '' }}
+        with:
+          name: aad13-dependency-part-03
+          path: parts/dependencies.part-03
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/dependencies.part-04') != '' }}
+        with:
+          name: aad13-dependency-part-04
+          path: parts/dependencies.part-04
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/dependencies.part-05') != '' }}
+        with:
+          name: aad13-dependency-part-05
+          path: parts/dependencies.part-05
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/dependencies.part-06') != '' }}
+        with:
+          name: aad13-dependency-part-06
+          path: parts/dependencies.part-06
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/dependencies.part-07') != '' }}
+        with:
+          name: aad13-dependency-part-07
+          path: parts/dependencies.part-07
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/dependencies.part-08') != '' }}
+        with:
+          name: aad13-dependency-part-08
+          path: parts/dependencies.part-08
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/dependencies.part-09') != '' }}
+        with:
+          name: aad13-dependency-part-09
+          path: parts/dependencies.part-09
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/dependencies.part-10') != '' }}
+        with:
+          name: aad13-dependency-part-10
+          path: parts/dependencies.part-10
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/dependencies.part-11') != '' }}
+        with:
+          name: aad13-dependency-part-11
+          path: parts/dependencies.part-11
+          compression-level: 0
+          retention-days: 30
