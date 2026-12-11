@@ -3,6 +3,51 @@
 const level=(id,name,note='')=>({id,name,note});
 const archive={title:'Earlier interface record',href:'record.html',note:'Retained navigation, explanations and source links. Interface history is not a new design edition.'};
 export const PROJECTS={
+  "tara-bahadur-thapa":{
+  "name": "15 Tara Bahadur Thapa Residence",
+  "clientTheme": "monochrome",
+  "company": "Rohini Engineering and Builders · Ward 15, Pokhara",
+  "status": "Drawings in preparation",
+  "workspaceEngineVersion": "1.4.0",
+  "defaultLevel": "gf",
+  "editions": [
+    {
+      "id": "r000001-preliminary",
+      "kind": "source-family",
+      "lifecycle": "SOURCE_PENDING",
+      "snapshotPolicy": "SOURCE_POINTER",
+      "predecessorId": null,
+      "sourceRef": null,
+      "name": "R000001 · Preliminary",
+      "basis": "Architectural and structural drawings are in preparation. No construction drawings have been issued.",
+      "levels": [
+        {
+          "id": "substructure",
+          "name": "Foundation",
+          "note": "Drawing in preparation"
+        },
+        {
+          "id": "gf",
+          "name": "Ground floor",
+          "note": "Drawing in preparation"
+        },
+        {
+          "id": "ff",
+          "name": "First floor",
+          "note": "Drawing in preparation"
+        },
+        {
+          "id": "roof",
+          "name": "Roof",
+          "note": "Drawing in preparation"
+        }
+      ]
+    }
+  ],
+  "quantities": "Measurements are not yet available.",
+  "programme": "No published programme.",
+  "sourceGroups": [{ "title": "Drawings", "links": [{ "title": "Drawing availability", "href": "../../data/projects/tara-bahadur-thapa/drawing-availability.json" }] }]
+},
   "suraj-giri":{
   "name": "18 Suraj Giri",
   "clientTheme": "monochrome",

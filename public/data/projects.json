@@ -1,6 +1,6 @@
 {
   "schema": "a9-project-drawings://public-project-registry/0.2",
-  "generated_at_npt": "2026-11-28",
+  "generated_at_npt": "2026-12-10",
   "policy": "Public-safe project metadata only. A9-governed Google Drive remains engineering/project authority. Private Drive IDs, private source URLs, internal checkpoint links and unapproved contact details are excluded.",
   "projects": [
     {
@@ -115,6 +115,24 @@
       "project_status": "Source review · Engineering HOLD",
       "portal_status": "Linked drawing reference workspace",
       "summary": "Municipal PDF reference geometry across three floors; engineering review and site registration pending."
+    },
+    {
+      "project_id": "PRJ-000034",
+      "project_code": "REB-005",
+      "slug": "tara-bahadur-thapa",
+      "name": "15 Tara Bahadur Thapa Residence",
+      "organization": "Rohini Engineering and Builders",
+      "location": "Ward 15, Pokhara",
+      "project_status": "Drawings in preparation",
+      "portal_status": "STANDARD CLIENT STUDIO 1.5",
+      "summary": "Project drawing workspace. Construction drawings have not been issued.",
+      "href": "projects/tara-bahadur-thapa/",
+      "modules": [
+        "Drawings",
+        "Measurements",
+        "Project details",
+        "Documents"
+      ]
     }
   ]
 }
