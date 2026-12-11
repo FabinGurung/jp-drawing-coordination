@@ -28,6 +28,8 @@ jobs:
         with: {node-version: "22", cache: "npm"}
       - run: npm ci
       - run: npm run typecheck
+      - name: Validate source-archive visibility phase contract
+        run: node --test tools/site/cad-source-archive-visibility.test.mjs
       - name: Ashok REV04 source admission and architecture-only template QA
         run: |
           node tools/site/ashok-rev04-smoke.mjs
@@ -97,6 +99,7 @@ jobs:
           npx playwright install --with-deps chromium
           (npm run preview -- --host 127.0.0.1 --port 5191 --base=/JP_Computer-Aided-Drawings/ > /tmp/ashok-preview.log 2>&1 &)
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:5191/JP_Computer-Aided-Drawings/projects/ashok-adhikari/ >/dev/null && break; sleep 2; done
+          AAD_M32_SOURCE_PHASE=internal AAD_M32_PROJECT_URL=http://127.0.0.1:5191/JP_Computer-Aided-Drawings/projects/narayani-parajuli/aad/ node tools/site/aad-m32-native-strip-browser-smoke.mjs
           node tools/site/cad-design-studio-sandbox-browser.mjs
           node tools/site/amrit-plot-150-v4-browser.mjs
           node tools/site/amrit-plot-150-v5-browser.mjs
@@ -143,6 +146,7 @@ jobs:
           (npm run preview -- --host 127.0.0.1 --port 5192 --base=/JP_Computer-Aided-Drawings/ >/tmp/final-preview.log 2>&1 &)
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:5192/JP_Computer-Aided-Drawings/ >/dev/null && break; sleep 2; done
           PROJECT_SITE_URL=http://127.0.0.1:5192/JP_Computer-Aided-Drawings/ node tools/site/cad-final-client-browser.mjs
+          AAD_M32_SOURCE_PHASE=public AAD_M32_PROJECT_URL=http://127.0.0.1:5192/JP_Computer-Aided-Drawings/projects/narayani-parajuli/aad/ node tools/site/aad-m32-native-strip-browser-smoke.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: cad-unified-site-staging

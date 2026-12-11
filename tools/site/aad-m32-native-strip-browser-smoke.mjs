@@ -1,6 +1,7 @@
 // M32 real browser: source-native tracing exists but never enters structural BIM/IFC.
 import assert from "node:assert/strict";
 import {chromium} from "playwright";
+import {assertSourceArchiveVisibility} from "./cad-source-archive-visibility.mjs";
 const url=process.env.AAD_M32_PROJECT_URL;
 if(!url)throw Error("AAD_M32_PROJECT_URL missing");
 const browser=await chromium.launch({headless:true,args:["--no-sandbox","--use-gl=angle","--use-angle=swiftshader"]});
@@ -30,8 +31,8 @@ try{
  assert.equal(await app.locator("#aad-m32-plot line").first().getAttribute("data-native-handles"),"B057D,B057E");
  assert.equal(await app.locator("#aad-m32-plot line").count(),17);
  const href=await app.locator("#aad-m32-archive-link").getAttribute("href");
- // The archive is private. The final public projection must not expose its URL.
- assert.ok(href===null || href==='', 'Private archive target must not be published');
+ // Check the correct security boundary without changing any source/geometry assertion.
+ assertSourceArchiveVisibility(href, process.env.AAD_M32_SOURCE_PHASE ?? 'public');
  const state=await page.locator("#aad-unified-engine").evaluate(iframe=>
   iframe.contentWindow.AADStudio.getSnapshot().assembly);
  assert.deepEqual([state.counts.column,state.counts.footing,state.counts.beam],[23,21,16]);
