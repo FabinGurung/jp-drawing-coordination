@@ -27,9 +27,9 @@ try{
   assert.match(await page.locator('h1').innerText(),/Project milestones/);
   assert.match(await page.locator('main').innerText(),/Basanti Poudel Baral/);
   assert.match(await page.locator('#workflow').innerText(),/deliberately AI-mediated/);
-  assert.equal(await page.locator('#engines tbody tr').count(),8);
-  assert.match(await page.locator('#engines').innerText(),/Implemented in isolated research/);
-  assert.match(await page.locator('#engines').innerText(),/Production integration and upstream automatic-join issue remain open/);
+  assert.equal(await page.locator('#engines').count(),0,'Internal engine research must not be visible on client milestones');
+  assert.doesNotMatch(await page.locator('main').innerText(),/Implemented in isolated research|upstream automatic-join|QA checkpoint|regression test/i);
+  assert.match(await page.locator('main').innerText(),/not for construction/);
   if(live)for(const path of retiredRoutes){const response=await page.request.get(new URL(path,base).href,{maxRedirects:0});assert.equal(response.status(),404,'Retired route still public: '+path);}
   assert.doesNotMatch(await page.locator('main').innerText(),forbidden);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
