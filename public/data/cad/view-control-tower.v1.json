@@ -406,6 +406,21 @@
           "focus": "sources"
         }
       ]
+    },
+    "tara-bahadur-thapa": {
+      "axisEvidence": "AXES_NOT_ADMITTED",
+      "gateIds": [
+        "DRAW-01"
+      ],
+      "gates": [
+        {
+          "id": "DRAW-01",
+          "title": "Drawings in preparation",
+          "status": "HOLD",
+          "detail": "Construction drawings have not been issued.",
+          "focus": "views"
+        }
+      ]
     }
   },
   "viewTemplate": {
