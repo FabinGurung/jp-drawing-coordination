@@ -1,0 +1,217 @@
+{
+  "schema": "jp-cad://linked-one-bay-demo/0.5",
+  "height": 3.048,
+  "length": 4.4196,
+  "width": 8.5344,
+  "wallThickness": 0.2286,
+  "floorGraph": {
+    "nodes": [
+      {
+        "id": "N001",
+        "x": 0.1143,
+        "z": 9.9441
+      },
+      {
+        "id": "N002",
+        "x": 2.7432,
+        "z": 9.9441
+      },
+      {
+        "id": "N003",
+        "x": 5.7912,
+        "z": 9.9441
+      },
+      {
+        "id": "N004",
+        "x": 8.4201,
+        "z": 9.9441
+      },
+      {
+        "id": "N005",
+        "x": 0.1143,
+        "z": 5.7531
+      },
+      {
+        "id": "N006",
+        "x": 2.7432,
+        "z": 5.7531
+      },
+      {
+        "id": "N007",
+        "x": 5.7912,
+        "z": 5.7531
+      },
+      {
+        "id": "N008",
+        "x": 8.4201,
+        "z": 5.7531
+      }
+    ],
+    "walls": [
+      {
+        "id": "W-S-STAIR",
+        "a": "N001",
+        "b": "N002",
+        "thickness": 0.2286,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-S-FLEX",
+        "a": "N002",
+        "b": "N003",
+        "thickness": 0.2286,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-S-UTILITY",
+        "a": "N003",
+        "b": "N004",
+        "thickness": 0.2286,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-N-STAIR",
+        "a": "N005",
+        "b": "N006",
+        "thickness": 0.2286,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-N-FLEX",
+        "a": "N006",
+        "b": "N007",
+        "thickness": 0.2286,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-N-UTILITY",
+        "a": "N007",
+        "b": "N008",
+        "thickness": 0.2286,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-W-STAIR",
+        "a": "N001",
+        "b": "N005",
+        "thickness": 0.2286,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-V-FLEX-STAIR",
+        "a": "N002",
+        "b": "N006",
+        "thickness": 0.1143,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-V-FLEX-UTILITY",
+        "a": "N003",
+        "b": "N007",
+        "thickness": 0.1143,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-E-UTILITY",
+        "a": "N004",
+        "b": "N008",
+        "thickness": 0.2286,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      }
+    ],
+    "perimeter": [
+      "W-S-STAIR",
+      "W-S-FLEX",
+      "W-S-UTILITY",
+      "W-E-UTILITY",
+      "W-N-UTILITY",
+      "W-N-FLEX",
+      "W-N-STAIR",
+      "W-W-STAIR"
+    ],
+    "openings": [
+      {
+        "id": "D-STAIR",
+        "kind": "door",
+        "wallId": "W-N-STAIR",
+        "offset": 0.81915,
+        "width": 0.9906,
+        "height": 2.1336,
+        "sill": 0,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "D-FLEX",
+        "kind": "door",
+        "wallId": "W-N-FLEX",
+        "offset": 1.0668,
+        "width": 0.9144,
+        "height": 2.1336,
+        "sill": 0,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "D-UTILITY",
+        "kind": "door",
+        "wallId": "W-N-UTILITY",
+        "offset": 0.85725,
+        "width": 0.9144,
+        "height": 2.1336,
+        "sill": 0,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-STAIR",
+        "kind": "window",
+        "wallId": "W-S-STAIR",
+        "offset": 0.62865,
+        "width": 1.3716,
+        "height": 1.2192,
+        "sill": 0.9144,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-FLEX",
+        "kind": "window",
+        "wallId": "W-S-FLEX",
+        "offset": 0.762,
+        "width": 1.524,
+        "height": 1.2192,
+        "sill": 0.9144,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-UTILITY",
+        "kind": "window",
+        "wallId": "W-E-UTILITY",
+        "offset": 1.4097,
+        "width": 1.3716,
+        "height": 1.2192,
+        "sill": 0.9144,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      }
+    ],
+    "labels": {
+      "R-STAIR": "Enclosed stair / landing",
+      "R-FLEX": "Hobby room",
+      "R-UTILITY": "Laundry / utility"
+    }
+  },
+  "projectNote": "Owner-input architectural concept, nominal coordinates. No construction or structural approval."
+}

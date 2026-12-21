@@ -3,6 +3,195 @@
 const level=(id,name,note='')=>({id,name,note});
 const archive={title:'Earlier interface record',href:'record.html',note:'Retained navigation, explanations and source links. Interface history is not a new design edition.'};
 export const PROJECTS={
+  "anita-karki":{
+  "name": "Anita Karki Residence",
+  "clientTheme": "monochrome",
+  "company": "Pokhara · Concept design",
+  "status": "R000001 · Five alternatives · Engineering HOLD",
+  "workspaceEngineVersion": "1.4.0",
+  "defaultLevel": "gf",
+  "editions": [
+    {
+      "id": "a01-r000001",
+      "kind": "design-option",
+      "lifecycle": "SOURCE_REVIEW",
+      "snapshotPolicy": "PROJECT_CONTROLLED_SOURCE",
+      "predecessorId": null,
+      "sourceRef": "data/projects/anita-karki/a01-r000001.json",
+      "manifest": "data/projects/anita-karki/a01-r000001.json",
+      "name": "A01 - Balanced family",
+      "basis": "Owner brief, site/parking envelope, verified nominal partitions; not for construction. Municipal/structural approvals pending.",
+      "levels": [
+        {
+          "id": "gf",
+          "name": "Ground floor",
+          "note": "Concept only"
+        },
+        {
+          "id": "ff",
+          "name": "First floor",
+          "note": "Concept only"
+        },
+        {
+          "id": "hf",
+          "name": "Half floor / terrace",
+          "note": "Concept only"
+        }
+      ],
+      "pdf": "projects/anita-karki/pdf/anita-karki-a01-r000001.pdf"
+    },
+    {
+      "id": "a02-r000001",
+      "kind": "design-option",
+      "lifecycle": "SOURCE_REVIEW",
+      "snapshotPolicy": "PROJECT_CONTROLLED_SOURCE",
+      "predecessorId": null,
+      "sourceRef": "data/projects/anita-karki/a02-r000001.json",
+      "manifest": "data/projects/anita-karki/a02-r000001.json",
+      "name": "A02 - NE living and privacy",
+      "basis": "Owner brief, site/parking envelope, verified nominal partitions; not for construction. Municipal/structural approvals pending.",
+      "levels": [
+        {
+          "id": "gf",
+          "name": "Ground floor",
+          "note": "Concept only"
+        },
+        {
+          "id": "ff",
+          "name": "First floor",
+          "note": "Concept only"
+        },
+        {
+          "id": "hf",
+          "name": "Half floor / terrace",
+          "note": "Concept only"
+        }
+      ],
+      "pdf": "projects/anita-karki/pdf/anita-karki-a02-r000001.pdf"
+    },
+    {
+      "id": "a03-r000001",
+      "kind": "design-option",
+      "lifecycle": "SOURCE_REVIEW",
+      "snapshotPolicy": "PROJECT_CONTROLLED_SOURCE",
+      "predecessorId": null,
+      "sourceRef": "data/projects/anita-karki/a03-r000001.json",
+      "manifest": "data/projects/anita-karki/a03-r000001.json",
+      "name": "A03 - Open-plan family",
+      "basis": "Owner brief, site/parking envelope, verified nominal partitions; not for construction. Municipal/structural approvals pending.",
+      "levels": [
+        {
+          "id": "gf",
+          "name": "Ground floor",
+          "note": "Concept only"
+        },
+        {
+          "id": "ff",
+          "name": "First floor",
+          "note": "Concept only"
+        },
+        {
+          "id": "hf",
+          "name": "Half floor / terrace",
+          "note": "Concept only"
+        }
+      ],
+      "pdf": "projects/anita-karki/pdf/anita-karki-a03-r000001.pdf"
+    },
+    {
+      "id": "a04-r000001",
+      "kind": "design-option",
+      "lifecycle": "SOURCE_REVIEW",
+      "snapshotPolicy": "PROJECT_CONTROLLED_SOURCE",
+      "predecessorId": null,
+      "sourceRef": "data/projects/anita-karki/a04-r000001.json",
+      "manifest": "data/projects/anita-karki/a04-r000001.json",
+      "name": "A04 - Independent rental floor",
+      "basis": "Owner brief, site/parking envelope, verified nominal partitions; not for construction. Municipal/structural approvals pending.",
+      "levels": [
+        {
+          "id": "gf",
+          "name": "Ground floor",
+          "note": "Concept only"
+        },
+        {
+          "id": "ff",
+          "name": "First floor",
+          "note": "Concept only"
+        },
+        {
+          "id": "hf",
+          "name": "Half floor / terrace",
+          "note": "Concept only"
+        }
+      ],
+      "pdf": "projects/anita-karki/pdf/anita-karki-a04-r000001.pdf"
+    },
+    {
+      "id": "a05-r000001",
+      "kind": "design-option",
+      "lifecycle": "SOURCE_REVIEW",
+      "snapshotPolicy": "PROJECT_CONTROLLED_SOURCE",
+      "predecessorId": null,
+      "sourceRef": "data/projects/anita-karki/a05-r000001.json",
+      "manifest": "data/projects/anita-karki/a05-r000001.json",
+      "name": "A05 - Elders and extended family",
+      "basis": "Owner brief, site/parking envelope, verified nominal partitions; not for construction. Municipal/structural approvals pending.",
+      "levels": [
+        {
+          "id": "gf",
+          "name": "Ground floor",
+          "note": "Concept only"
+        },
+        {
+          "id": "ff",
+          "name": "First floor",
+          "note": "Concept only"
+        },
+        {
+          "id": "hf",
+          "name": "Half floor / terrace",
+          "note": "Concept only"
+        }
+      ],
+      "pdf": "projects/anita-karki/pdf/anita-karki-a05-r000001.pdf"
+    }
+  ],
+  "quantities": "Nominal architectural zone areas only. No approved quantities or structural design.",
+  "programme": "No verified construction programme.",
+  "sourceGroups": [
+    {
+      "title": "Vector drawing sheets — five alternatives",
+      "links": [
+        {
+          "title": "A01 · Balanced family · 4-page vector PDF",
+          "href": "pdf/anita-karki-a01-r000001.pdf",
+          "note": "Concept only. Plot, ground, first and half floor."
+        },
+        {
+          "title": "A02 · NE living and privacy · 4-page vector PDF",
+          "href": "pdf/anita-karki-a02-r000001.pdf",
+          "note": "Concept only. Plot, ground, first and half floor."
+        },
+        {
+          "title": "A03 · Open-plan family · 4-page vector PDF",
+          "href": "pdf/anita-karki-a03-r000001.pdf",
+          "note": "Concept only. Plot, ground, first and half floor."
+        },
+        {
+          "title": "A04 · Independent rental floor · 4-page vector PDF",
+          "href": "pdf/anita-karki-a04-r000001.pdf",
+          "note": "Concept only. Plot, ground, first and half floor."
+        },
+        {
+          "title": "A05 · Elders and extended family · 4-page vector PDF",
+          "href": "pdf/anita-karki-a05-r000001.pdf",
+          "note": "Concept only. Plot, ground, first and half floor."
+        }
+      ]
+    }
+  ]
+},
   "suraj-giri":{
   "name": "18 Suraj Giri",
   "clientTheme": "monochrome",
