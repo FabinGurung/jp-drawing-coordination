@@ -1,6 +1,6 @@
 {
   "schema": "a9-project-drawings://public-project-registry/0.2",
-  "generated_at_npt": "2026-11-28",
+  "generated_at_npt": "2026-12-22",
   "policy": "Public-safe project metadata only. A9-governed Google Drive remains engineering/project authority. Private Drive IDs, private source URLs, internal checkpoint links and unapproved contact details are excluded.",
   "projects": [
     {
@@ -115,6 +115,22 @@
       "project_status": "Source review · Engineering HOLD",
       "portal_status": "Linked drawing reference workspace",
       "summary": "Municipal PDF reference geometry across three floors; engineering review and site registration pending."
+    },
+    {
+      "project_id": "AAD-ANITA-KARKI-001",
+      "slug": "anita-karki",
+      "name": "Anita Karki Residence",
+      "organization": "Company not confirmed",
+      "location": "Pokhara, Nepal",
+      "project_status": "Concept review · Engineering HOLD",
+      "portal_status": "STANDARD CLIENT STUDIO 1.5",
+      "summary": "Five concept alternatives with site boundary, parking, separate stair access, aligned shaft and vector sheets. Not for construction.",
+      "href": "projects/anita-karki/",
+      "modules": [
+        "2D and 3D drawings",
+        "Five concept alternatives",
+        "Vector PDFs"
+      ]
     }
   ]
 }
