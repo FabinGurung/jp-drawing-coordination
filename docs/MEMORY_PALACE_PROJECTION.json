@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "kind": "NATIVE_GOOGLE_DOC_REVIEWED_PROJECTION",
+  "owner": "FabinGurung/jp-drawing-coordination",
+  "document_title_prefix": "Memory Palace — jp-drawing-coordination — LIVE V000001",
+  "source_mode": "authorized manual export; owner review required; no private source identifier in Git",
+  "baseline_ref": "main",
+  "first_verified_date": "2026-12-23",
+  "files": {
+    "public/memory-wall/index.html": {
+      "git_blob_sha": "a125a7143be176e4f66fa252c4048a82a8d9710e",
+      "final_newline": true,
+      "sha256": "2ab029bdf3c7c3b5833cba5d70110219252781d3eb49ab1bcea797bac5fa8c87"
+    },
+    "public/memory-wall/level-1/index.html": {
+      "git_blob_sha": "f056f1508f805406a36917b1f9408117be9b123a",
+      "final_newline": false,
+      "sha256": "22ab6f0397177c205d822c1c92a8d0bbbc3d75a08ff192b2251d653d1b9cc799"
+    },
+    "public/memory-wall/pages/index.html": {
+      "git_blob_sha": "c62d56ed78b0378dbbe89afad752930d3cf9ba12",
+      "final_newline": false,
+      "sha256": "1a65ecb1dd18d90f50f67abf83538958bc2b52a41727ade728b3608efd266ac1"
+    },
+    "public/data/cad/memory-palace-level-1.v1.json": {
+      "git_blob_sha": "f714f48ce5bb13fbe0cd4d0e95592634ee799e98",
+      "final_newline": true,
+      "sha256": "12ab6470b480731d6f023cf98ec19f5a84c215db3154c5d24438cca26c902d60"
+    },
+    "governance/aad/MEMORY_WALL_L1_READ_FIRST.md": {
+      "git_blob_sha": "815ad70ecf4ca6fa2253ea209b0e7363f8013c5f",
+      "final_newline": true,
+      "sha256": "7a40ee302d2d3817bef75289768959f11fc306ea04934d6ff93c06a7d33d8326"
+    },
+    "governance/aad/engineering-normalization-memory-palace.v1.md": {
+      "git_blob_sha": "960223206420f5b5417d05be971addd3cf241918",
+      "final_newline": true,
+      "sha256": "8f0e0430a05bc17cc1bdf7f67a550cf1956c53da4779a105e39f750b36eecadc"
+    },
+    "public/assets/js/cad-project-memory-palace.mjs": {
+      "git_blob_sha": "4d4c544f5a60f3aa68866c39ddda470f3ee10d76",
+      "final_newline": true,
+      "sha256": "54df6571269f65fb4dd363ed7836ea6fcadb011d5a1c0f97cf8443b24903ff3a"
+    },
+    "governance/aad/client-memory-wall.html": {
+      "git_blob_sha": "32d4b32c966ea627b2318b1b629e7028144e3731",
+      "final_newline": true,
+      "sha256": "72b73818537fcf0383e96af9d216e3694c87d31466db3951eec55a46f343d57a"
+    },
+    "public/projects/14-amrit-hardware-1/memory-wall/index.html": {
+      "git_blob_sha": "d00ce6f24b28b7cc2177c054dfaffe9f7910f355",
+      "final_newline": true,
+      "sha256": "e46e5692276857c040c552026a0ccc3e2121da42747686a5747a283cd811dbc8"
+    },
+    "public/projects/ashok-adhikari/memory-wall/index.html": {
+      "git_blob_sha": "1629df69449844966518135cad29e53205be919f",
+      "final_newline": false,
+      "sha256": "c205511594c2564bbde51f3e093cbf9c5654dceb6fb753c555b7bf616e4b2193"
+    },
+    "public/projects/basanti-poudel-baral/memory-wall/index.html": {
+      "git_blob_sha": "ba78b315d73722b4bac29a2c39b6dd09a53a757f",
+      "final_newline": false,
+      "sha256": "34b67495ccbe39295d721001467932efed1985112f78bac87db8754b7e53ae6e"
+    },
+    "public/projects/example-empty/memory-wall/index.html": {
+      "git_blob_sha": "31a9ec84d459c5b77287be4c23defb24d6828395",
+      "final_newline": false,
+      "sha256": "e21a94ce5ade49e296317cd2d33ba943d28b3b1e4a0a55ac38f9b0937bedd96e"
+    },
+    "public/projects/harisharan-adhikari/memory-wall/index.html": {
+      "git_blob_sha": "f8301d5a7738f47842d4a8cdcb6925a4a6220664",
+      "final_newline": false,
+      "sha256": "49145ad786efeaa101a0167d8688693df763ef369c4daab6c4d6c841f99d6994"
+    },
+    "public/projects/js-buddha-jewelers/memory-wall/index.html": {
+      "git_blob_sha": "6fd0b745ccac87504fcaa078a1b8b27adf0e238b",
+      "final_newline": true,
+      "sha256": "af12749e1467237de127c4e623e1b4c9b33883355e2c392b649adbbca551e8ca"
+    },
+    "public/projects/narayani-parajuli/memory-wall/index.html": {
+      "git_blob_sha": "22d8d18b4ee41bc49bdd02173b5b9fd4ca755d06",
+      "final_newline": false,
+      "sha256": "d29b90d23557d115a3b3eeff771cd74097689acd21bd3d94eae2795fdd7152ac"
+    },
+    "public/projects/suraj-giri/memory-wall/index.html": {
+      "git_blob_sha": "aefa071fbf6cd9f887018b9f7c6512a76308c6fe",
+      "final_newline": false,
+      "sha256": "963d98873f25a2ca6b0e28e33ad89b5242a8e15dda34ceb7752ed3a0f850d3b7"
+    }
+  },
+  "approved_export_sha256": "c4ea3f9684ccfee1bf2bf9b0fcc575b5a8e5c02b1570e1a72445e5d66a54e64b"
+}
