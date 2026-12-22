@@ -1,0 +1,519 @@
+{
+  "schema": "jp-cad://linked-one-bay-demo/0.5",
+  "height": 3.048,
+  "length": 10.0584,
+  "width": 8.5344,
+  "wallThickness": 0.2286,
+  "floorGraph": {
+    "nodes": [
+      {
+        "id": "N001",
+        "x": 0.1143,
+        "z": 9.9441
+      },
+      {
+        "id": "N002",
+        "x": 2.8194,
+        "z": 9.9441
+      },
+      {
+        "id": "N003",
+        "x": 5.8674,
+        "z": 9.9441
+      },
+      {
+        "id": "N004",
+        "x": 8.4201,
+        "z": 9.9441
+      },
+      {
+        "id": "N005",
+        "x": 2.8194,
+        "z": 6.9342
+      },
+      {
+        "id": "N006",
+        "x": 5.8674,
+        "z": 6.9342
+      },
+      {
+        "id": "N007",
+        "x": 8.4201,
+        "z": 6.9342
+      },
+      {
+        "id": "N008",
+        "x": 0.1143,
+        "z": 5.4102
+      },
+      {
+        "id": "N009",
+        "x": 1.6764,
+        "z": 5.4102
+      },
+      {
+        "id": "N010",
+        "x": 2.8194,
+        "z": 5.4102
+      },
+      {
+        "id": "N011",
+        "x": 3.5814,
+        "z": 5.4102
+      },
+      {
+        "id": "N012",
+        "x": 8.4201,
+        "z": 5.4102
+      },
+      {
+        "id": "N013",
+        "x": 0.1143,
+        "z": 3.2004
+      },
+      {
+        "id": "N014",
+        "x": 1.6764,
+        "z": 3.2004
+      },
+      {
+        "id": "N015",
+        "x": 3.5814,
+        "z": 3.2004
+      },
+      {
+        "id": "N016",
+        "x": 4.8768,
+        "z": 3.2004
+      },
+      {
+        "id": "N017",
+        "x": 8.4201,
+        "z": 3.2004
+      },
+      {
+        "id": "N018",
+        "x": 0.1143,
+        "z": 0.1143
+      },
+      {
+        "id": "N019",
+        "x": 4.8768,
+        "z": 0.1143
+      },
+      {
+        "id": "N020",
+        "x": 8.4201,
+        "z": 0.1143
+      }
+    ],
+    "walls": [
+      {
+        "id": "W-S-STAIR",
+        "a": "N001",
+        "b": "N002",
+        "thickness": 0.2286,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-S-SOUTH_MID",
+        "a": "N002",
+        "b": "N003",
+        "thickness": 0.2286,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-S-SOUTH_EAST",
+        "a": "N003",
+        "b": "N004",
+        "thickness": 0.2286,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-H-PASSAGE-SOUTH_MID",
+        "a": "N005",
+        "b": "N006",
+        "thickness": 0.1143,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-H-PASSAGE-SOUTH_EAST",
+        "a": "N006",
+        "b": "N007",
+        "thickness": 0.1143,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-H-DUCT-STAIR",
+        "a": "N008",
+        "b": "N009",
+        "thickness": 0.1143,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-H-BATH-STAIR",
+        "a": "N009",
+        "b": "N010",
+        "thickness": 0.1143,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-H-BATH-PASSAGE",
+        "a": "N010",
+        "b": "N011",
+        "thickness": 0.1143,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-H-LOBBY-PASSAGE",
+        "a": "N011",
+        "b": "N012",
+        "thickness": 0.1143,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-H-DUCT-NORTH_WEST",
+        "a": "N013",
+        "b": "N014",
+        "thickness": 0.1143,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-H-BATH-NORTH_WEST",
+        "a": "N014",
+        "b": "N015",
+        "thickness": 0.1143,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-H-LOBBY-NORTH_WEST",
+        "a": "N015",
+        "b": "N016",
+        "thickness": 0.1143,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-H-LOBBY-NORTH_EAST",
+        "a": "N016",
+        "b": "N017",
+        "thickness": 0.1143,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-N-NORTH_WEST",
+        "a": "N018",
+        "b": "N019",
+        "thickness": 0.2286,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-N-NORTH_EAST",
+        "a": "N019",
+        "b": "N020",
+        "thickness": 0.2286,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-W-STAIR",
+        "a": "N001",
+        "b": "N008",
+        "thickness": 0.2286,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-W-DUCT",
+        "a": "N008",
+        "b": "N013",
+        "thickness": 0.2286,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-W-NORTH_WEST",
+        "a": "N013",
+        "b": "N018",
+        "thickness": 0.2286,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-V-BATH-DUCT",
+        "a": "N009",
+        "b": "N014",
+        "thickness": 0.1143,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-V-SOUTH_MID-STAIR",
+        "a": "N002",
+        "b": "N005",
+        "thickness": 0.1143,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-V-PASSAGE-STAIR",
+        "a": "N005",
+        "b": "N010",
+        "thickness": 0.1143,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-V-BATH-LOBBY",
+        "a": "N011",
+        "b": "N015",
+        "thickness": 0.1143,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-V-NORTH_EAST-NORTH_WEST",
+        "a": "N016",
+        "b": "N019",
+        "thickness": 0.1143,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-V-SOUTH_EAST-SOUTH_MID",
+        "a": "N003",
+        "b": "N006",
+        "thickness": 0.1143,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-E-SOUTH_EAST",
+        "a": "N004",
+        "b": "N007",
+        "thickness": 0.2286,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-E-PASSAGE",
+        "a": "N007",
+        "b": "N012",
+        "thickness": 0.2286,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-E-LOBBY",
+        "a": "N012",
+        "b": "N017",
+        "thickness": 0.2286,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-E-NORTH_EAST",
+        "a": "N017",
+        "b": "N020",
+        "thickness": 0.2286,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      }
+    ],
+    "perimeter": [
+      "W-S-STAIR",
+      "W-S-SOUTH_MID",
+      "W-S-SOUTH_EAST",
+      "W-E-SOUTH_EAST",
+      "W-E-PASSAGE",
+      "W-E-LOBBY",
+      "W-E-NORTH_EAST",
+      "W-N-NORTH_EAST",
+      "W-N-NORTH_WEST",
+      "W-W-NORTH_WEST",
+      "W-W-DUCT",
+      "W-W-STAIR"
+    ],
+    "openings": [
+      {
+        "id": "D-STAIR",
+        "kind": "door",
+        "wallId": "W-S-STAIR",
+        "offset": 0.85725,
+        "width": 0.9906,
+        "height": 2.1336,
+        "sill": 0,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "D-SOUTH_MID",
+        "kind": "door",
+        "wallId": "W-H-PASSAGE-SOUTH_MID",
+        "offset": 1.0668,
+        "width": 0.9144,
+        "height": 2.1336,
+        "sill": 0,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "D-SOUTH_EAST",
+        "kind": "door",
+        "wallId": "W-H-PASSAGE-SOUTH_EAST",
+        "offset": 0.81915,
+        "width": 0.9144,
+        "height": 2.1336,
+        "sill": 0,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "D-PASSAGE",
+        "kind": "door",
+        "wallId": "W-H-LOBBY-PASSAGE",
+        "offset": 1.65735,
+        "width": 1.524,
+        "height": 2.1336,
+        "sill": 0,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "D-BATH",
+        "kind": "door",
+        "wallId": "W-V-BATH-LOBBY",
+        "offset": 0.6858,
+        "width": 0.8382,
+        "height": 2.1336,
+        "sill": 0,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "D-LOBBY",
+        "kind": "door",
+        "wallId": "W-E-LOBBY",
+        "offset": 0.10668,
+        "width": 0.9906,
+        "height": 2.1336,
+        "sill": 0,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "D-NORTH_WEST",
+        "kind": "door",
+        "wallId": "W-H-LOBBY-NORTH_WEST",
+        "offset": 0.1905,
+        "width": 0.9144,
+        "height": 2.1336,
+        "sill": 0,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "D-NORTH_EAST",
+        "kind": "door",
+        "wallId": "W-H-LOBBY-NORTH_EAST",
+        "offset": 1.31445,
+        "width": 0.9144,
+        "height": 2.1336,
+        "sill": 0,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-SOUTH_MID",
+        "kind": "window",
+        "wallId": "W-S-SOUTH_MID",
+        "offset": 0.9906,
+        "width": 1.0668,
+        "height": 1.2192,
+        "sill": 0.9144,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-SOUTH_EAST",
+        "kind": "window",
+        "wallId": "W-E-SOUTH_EAST",
+        "offset": 0.89535,
+        "width": 1.2192,
+        "height": 1.2192,
+        "sill": 0.9144,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "V-BATH",
+        "kind": "window",
+        "wallId": "W-V-BATH-DUCT",
+        "offset": 0.8001,
+        "width": 0.6096,
+        "height": 0.6096,
+        "sill": 1.6764,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-LOBBY",
+        "kind": "window",
+        "wallId": "W-E-LOBBY",
+        "offset": 1.49352,
+        "width": 0.6096,
+        "height": 0.9144,
+        "sill": 1.2192,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-NORTH_WEST",
+        "kind": "window",
+        "wallId": "W-N-NORTH_WEST",
+        "offset": 1.54305,
+        "width": 1.6764,
+        "height": 1.2192,
+        "sill": 0.9144,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      },
+      {
+        "id": "W-NORTH_EAST",
+        "kind": "window",
+        "wallId": "W-N-NORTH_EAST",
+        "offset": 1.08585,
+        "width": 1.3716,
+        "height": 1.2192,
+        "sill": 0.9144,
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "CONCEPT_ONLY"
+      }
+    ],
+    "labels": {
+      "R-STAIR": "Enclosed stair",
+      "R-SOUTH_MID": "Guest bedroom",
+      "R-SOUTH_EAST": "SE kitchen",
+      "R-PASSAGE": "Common passage",
+      "R-DUCT": "Open-to-sky duct",
+      "R-BATH": "Common bath / WC",
+      "R-LOBBY": "Dining / entry lobby",
+      "R-NORTH_WEST": "Office / consultation",
+      "R-NORTH_EAST": "NE living room"
+    }
+  },
+  "projectNote": "Owner-input architectural concept, nominal coordinates. No construction or structural approval."
+}

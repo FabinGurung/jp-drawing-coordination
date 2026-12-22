@@ -1,4 +1,5 @@
 import './anita-r000001-smoke.mjs';
+import './anita-r000002-smoke.mjs';
 import './plot-150-source-geometry-smoke.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
