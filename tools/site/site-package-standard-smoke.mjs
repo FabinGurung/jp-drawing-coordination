@@ -28,7 +28,7 @@ assert.match(sourceApp,/pw-dock/);
 assert.match(sourceApp,/packageRecords/);
 assert.doesNotMatch(sourceConfig,/4\.2 · Detailed material module/);
 assert.doesNotMatch(sourceConfig,/4\.2 · Work-package records/);
-assert.equal(Object.keys(PROJECTS).length,7);
+assert.equal(Object.keys(PROJECTS).length,8);
 
 for(const slug of Object.keys(PROJECTS)){
  const records=packageRecords(slug);
@@ -58,7 +58,7 @@ for(const slug of Object.keys(PROJECTS)){
   assert.match(records[1].status,/PROVISIONAL/);
  }
  if(slug==='ashok-adhikari'){assert.equal(records.length,1);assert.match(records[0].status,/COORDINATION/);}
- if(slug==='basanti-poudel-baral'){assert.equal(records.length,0);assert.doesNotMatch(html,/pw-package-badge frozen/);}
+ if(slug==='basanti-poudel-baral'||slug==='anita-karki'){assert.equal(records.length,0);assert.doesNotMatch(html,/pw-package-badge frozen/);}
 }
 assert.match(packageShareUrl({slug:'narayani-parajuli',root:new URL('https://example.org/JP_Computer-Aided-Drawings/'),editionId:'source-current',id:'tank'}).href,/panel=packages/);
 for(const code of ['v02','v03','m40','m50','m60','m70','m80']){
@@ -84,4 +84,4 @@ const expected={
 };
 for(const [stage,sha] of Object.entries(expected))
  assert.equal(execFileSync('git',['rev-parse','HEAD:public/stages/'+stage],{encoding:'utf8'}).trim(),sha,'frozen stage '+stage);
-console.log('SITE_PACKAGE_STANDARD_PASS five chapters, all six projects, four directions, original stage tree hashes, truthful missing stages');
+console.log('SITE_PACKAGE_STANDARD_PASS five chapters, all eight projects, four directions, original stage tree hashes, truthful missing stages');

@@ -33,6 +33,7 @@ const ASHOK={
  'upper-floors':{code:'Architectural / MEP coordination',href:'projects/ashok-adhikari/?panel=views&phase=ff',mode:'link',status:'COORDINATION ONLY',note:'Existing linked architectural/MEP floor view, not a structural slab or reinforcement stage.'}
 };
 export const PROJECT_STAGE_EVIDENCE=Object.freeze({
+ 'anita-karki':{},
  'suraj-giri':{},
  'narayani-parajuli':NARAYANI,
  'harisharan-adhikari':HARISHARAN,
@@ -42,6 +43,7 @@ export const PROJECT_STAGE_EVIDENCE=Object.freeze({
  '14-amrit-hardware-1':{}
 });
 const INTRO={
+ 'anita-karki':'Ten R000002 conceptual architectural alternatives are available. Survey, municipal and structural engineering admission remains on HOLD; construction-stage quantities are not available.',
  'suraj-giri':'Municipal PDF reference geometry is available for review. Detailed construction-stage workbenches, reinforcement and engineering approval remain on HOLD.',
  '14-amrit-hardware-1':'Plot 150 has a PDF-derived boundary sketch only. No construction-stage plans, surveyed setting-out, levels, material quantities or approval have been admitted.',
  'narayani-parajuli':'The seven frozen V02–M80 work packages are preserved as original detailed viewers. They remain work-package records, not alternative design editions.',

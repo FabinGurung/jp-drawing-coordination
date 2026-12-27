@@ -406,6 +406,29 @@
           "focus": "sources"
         }
       ]
+    },
+    "anita-karki": {
+      "axisEvidence": "SOURCE_UNADMITTED",
+      "gateIds": [
+        "SRC-01",
+        "AX-02"
+      ],
+      "gates": [
+        {
+          "id": "SRC-01",
+          "title": "Architectural concept review",
+          "status": "REVIEW_ONLY",
+          "detail": "Ten R000002 owner-brief alternatives from native coordinates. Survey, municipal and engineering approval remain held.",
+          "focus": "sources"
+        },
+        {
+          "id": "AX-02",
+          "title": "Structural axes and site registration",
+          "status": "HOLD",
+          "detail": "No approved structural axes or surveyed site datum.",
+          "focus": "sources"
+        }
+      ]
     }
   },
   "viewTemplate": {

@@ -1,0 +1,1608 @@
+{
+  "schema": "jp-cad://aad-building/1",
+  "projectId": "AAD-ANITA-KARKI-001",
+  "name": "Anita Karki Residence - Larger central light court",
+  "revision": "a08-r000002",
+  "representation": "ARCHITECTURAL_REVIEW_ONLY",
+  "coordinateSystem": {
+    "units": "m",
+    "axes": "X east; Z south; Y elevation",
+    "worldOrigin": "northwest building outer corner; owner rectangle, not surveyed"
+  },
+  "levels": [
+    {
+      "id": "gf",
+      "name": "Ground floor",
+      "elevation": 0,
+      "height": 3.048,
+      "model": "a08-r000002-gf.json",
+      "sourceArea": 81.644353,
+      "status": "CENTRELINE_AREA_CONCEPT_ONLY",
+      "transform": {
+        "x": 0,
+        "z": 0,
+        "rotationDeg": 0
+      }
+    },
+    {
+      "id": "ff",
+      "name": "First floor",
+      "elevation": 3.048,
+      "height": 3.048,
+      "model": "a08-r000002-ff.json",
+      "sourceArea": 81.644353,
+      "status": "CENTRELINE_AREA_CONCEPT_ONLY",
+      "transform": {
+        "x": 0,
+        "z": 0,
+        "rotationDeg": 0
+      }
+    },
+    {
+      "id": "hf",
+      "name": "Half floor / terrace",
+      "elevation": 6.096,
+      "height": 3.048,
+      "model": "a08-r000002-hf.json",
+      "sourceArea": 33.543804,
+      "status": "CENTRELINE_AREA_CONCEPT_ONLY",
+      "transform": {
+        "x": 0,
+        "z": 0,
+        "rotationDeg": 0
+      }
+    }
+  ],
+  "presentation": {
+    "schema": "jp-cad://architectural-presentation/1",
+    "outerBounds": [
+      0,
+      0,
+      8.5344,
+      10.0584
+    ],
+    "plotBounds": [
+      0,
+      -0.9144,
+      10.0584,
+      16.4592
+    ],
+    "sourceYLength": 10.0584,
+    "fitPlot": true,
+    "siteZones": [
+      {
+        "id": "parking",
+        "name": "Parking 9 x 18 ft",
+        "bbox": [
+          3.9624,
+          10.668,
+          6.7056,
+          16.1544
+        ]
+      }
+    ],
+    "northRotationDeg": 0,
+    "cameraDirection": [
+      1,
+      0.9,
+      1
+    ],
+    "defaultCutaway": true,
+    "defaultLevel": "gf",
+    "defaultView": "split",
+    "wallHeight": 2.898,
+    "floorToFloor": 3.048,
+    "stairBay": [
+      2.7432,
+      4.2672
+    ],
+    "roomEnvelopes": {
+      "GF": [
+        {
+          "id": "GF-STAIR",
+          "name": "ENCLOSED STAIR",
+          "bbox": [
+            0,
+            0,
+            2743,
+            4267
+          ],
+          "fill": "#ffffff"
+        },
+        {
+          "id": "GF-SOUTH_MID",
+          "name": "LIVING ROOM",
+          "bbox": [
+            2743,
+            0,
+            5715,
+            2972
+          ],
+          "fill": "#ffffff"
+        },
+        {
+          "id": "GF-SOUTH_EAST",
+          "name": "SE KITCHEN",
+          "bbox": [
+            5715,
+            0,
+            8534,
+            2972
+          ],
+          "fill": "#ffffff"
+        },
+        {
+          "id": "GF-PASSAGE",
+          "name": "COMMON PASSAGE",
+          "bbox": [
+            2743,
+            2972,
+            8534,
+            4267
+          ],
+          "fill": "#ffffff"
+        },
+        {
+          "id": "GF-DUCT",
+          "name": "OPEN-TO-SKY DUCT",
+          "bbox": [
+            0,
+            4267,
+            1981,
+            6858
+          ],
+          "fill": "#ffffff"
+        },
+        {
+          "id": "GF-BATH",
+          "name": "COMMON BATH / WC",
+          "bbox": [
+            1981,
+            4267,
+            3658,
+            6858
+          ],
+          "fill": "#ffffff"
+        },
+        {
+          "id": "GF-LOBBY",
+          "name": "DINING / ENTRY LOBBY",
+          "bbox": [
+            3658,
+            4267,
+            8534,
+            6858
+          ],
+          "fill": "#ffffff"
+        },
+        {
+          "id": "GF-NORTH_WEST",
+          "name": "PARENTS BEDROOM",
+          "bbox": [
+            0,
+            6858,
+            4877,
+            10058
+          ],
+          "fill": "#ffffff"
+        },
+        {
+          "id": "GF-NORTH_EAST",
+          "name": "BEDROOM 2",
+          "bbox": [
+            4877,
+            6858,
+            8534,
+            10058
+          ],
+          "fill": "#ffffff"
+        }
+      ],
+      "FF": [
+        {
+          "id": "FF-STAIR",
+          "name": "ENCLOSED STAIR",
+          "bbox": [
+            0,
+            0,
+            2743,
+            4267
+          ],
+          "fill": "#ffffff"
+        },
+        {
+          "id": "FF-SOUTH_MID",
+          "name": "MASTER BEDROOM",
+          "bbox": [
+            2743,
+            0,
+            5715,
+            2972
+          ],
+          "fill": "#ffffff"
+        },
+        {
+          "id": "FF-SOUTH_EAST",
+          "name": "FAMILY LOUNGE",
+          "bbox": [
+            5715,
+            0,
+            8534,
+            2972
+          ],
+          "fill": "#ffffff"
+        },
+        {
+          "id": "FF-PASSAGE",
+          "name": "COMMON PASSAGE",
+          "bbox": [
+            2743,
+            2972,
+            8534,
+            4267
+          ],
+          "fill": "#ffffff"
+        },
+        {
+          "id": "FF-DUCT",
+          "name": "OPEN-TO-SKY DUCT",
+          "bbox": [
+            0,
+            4267,
+            1981,
+            6858
+          ],
+          "fill": "#ffffff"
+        },
+        {
+          "id": "FF-BATH",
+          "name": "COMMON BATH / WC",
+          "bbox": [
+            1981,
+            4267,
+            3658,
+            6858
+          ],
+          "fill": "#ffffff"
+        },
+        {
+          "id": "FF-LOBBY",
+          "name": "FAMILY LOBBY",
+          "bbox": [
+            3658,
+            4267,
+            8534,
+            6858
+          ],
+          "fill": "#ffffff"
+        },
+        {
+          "id": "FF-NORTH_WEST",
+          "name": "BEDROOM 3",
+          "bbox": [
+            0,
+            6858,
+            4877,
+            10058
+          ],
+          "fill": "#ffffff"
+        },
+        {
+          "id": "FF-NORTH_EAST",
+          "name": "BEDROOM 4",
+          "bbox": [
+            4877,
+            6858,
+            8534,
+            10058
+          ],
+          "fill": "#ffffff"
+        }
+      ],
+      "HF": [
+        {
+          "id": "HF-STAIR",
+          "name": "ENCLOSED STAIR / LANDING",
+          "bbox": [
+            0,
+            0,
+            2743,
+            4267
+          ],
+          "fill": "#ffffff"
+        },
+        {
+          "id": "HF-FLEX",
+          "name": "STUDY",
+          "bbox": [
+            2743,
+            0,
+            5715,
+            4267
+          ],
+          "fill": "#ffffff"
+        },
+        {
+          "id": "HF-UTILITY",
+          "name": "LAUNDRY / UTILITY",
+          "bbox": [
+            5715,
+            0,
+            8534,
+            4267
+          ],
+          "fill": "#ffffff"
+        },
+        {
+          "id": "HF-TERRACE",
+          "name": "OPEN TERRACE",
+          "bbox": [
+            0,
+            4267,
+            8534,
+            10058
+          ],
+          "fill": "#ffffff"
+        },
+        {
+          "id": "HF-VOID",
+          "name": "OPEN SHAFT",
+          "bbox": [
+            0,
+            4267,
+            1981,
+            6858
+          ],
+          "fill": "#ffffff",
+          "void": true
+        }
+      ]
+    },
+    "elements": [
+      {
+        "id": "SITE-PLOT",
+        "kind": "site",
+        "level": "gf",
+        "name": "SITE PLOT",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 5.0292,
+        "z": 7.7724,
+        "y": -0.04,
+        "dx": 10.0584,
+        "dz": 17.3736,
+        "dy": 0.04,
+        "colour": "#d9d9d9",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "OWNER_MEASURED_RECTANGLE",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "SITE-PLOT"
+        }
+      },
+      {
+        "id": "PARKING-BAY",
+        "kind": "site",
+        "level": "gf",
+        "name": "PARKING BAY",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 5.334,
+        "z": 13.4112,
+        "y": -0.01,
+        "dx": 2.7432,
+        "dz": 5.4864,
+        "dy": 0.02,
+        "colour": "#aaaaaa",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "PARKING_ENVELOPE_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "PARKING-BAY"
+        }
+      },
+      {
+        "id": "GF-FINISH-STAIR",
+        "kind": "floor",
+        "level": "gf",
+        "name": "GF FINISH STAIR",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 1.3716,
+        "z": 7.9248,
+        "y": -0.0175,
+        "dx": 2.7432,
+        "dz": 4.2672,
+        "dy": 0.035,
+        "colour": "#dedede",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "FLOOR_FINISH_PROXY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-FINISH-STAIR"
+        }
+      },
+      {
+        "id": "GF-FINISH-SOUTH_MID",
+        "kind": "floor",
+        "level": "gf",
+        "name": "GF FINISH SOUTH_MID",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 4.2291,
+        "z": 8.5725,
+        "y": -0.0175,
+        "dx": 2.9718,
+        "dz": 2.9718,
+        "dy": 0.035,
+        "colour": "#dedede",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "FLOOR_FINISH_PROXY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-FINISH-SOUTH_MID"
+        }
+      },
+      {
+        "id": "GF-FINISH-SOUTH_EAST",
+        "kind": "floor",
+        "level": "gf",
+        "name": "GF FINISH SOUTH_EAST",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 7.1247,
+        "z": 8.5725,
+        "y": -0.0175,
+        "dx": 2.8194,
+        "dz": 2.9718,
+        "dy": 0.035,
+        "colour": "#dedede",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "FLOOR_FINISH_PROXY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-FINISH-SOUTH_EAST"
+        }
+      },
+      {
+        "id": "GF-FINISH-PASSAGE",
+        "kind": "floor",
+        "level": "gf",
+        "name": "GF FINISH PASSAGE",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 5.6388,
+        "z": 6.4389,
+        "y": -0.0175,
+        "dx": 5.7912,
+        "dz": 1.2954,
+        "dy": 0.035,
+        "colour": "#dedede",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "FLOOR_FINISH_PROXY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-FINISH-PASSAGE"
+        }
+      },
+      {
+        "id": "GF-FINISH-BATH",
+        "kind": "floor",
+        "level": "gf",
+        "name": "GF FINISH BATH",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 2.8194,
+        "z": 4.4958,
+        "y": -0.0175,
+        "dx": 1.6764,
+        "dz": 2.5908,
+        "dy": 0.035,
+        "colour": "#dedede",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "FLOOR_FINISH_PROXY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-FINISH-BATH"
+        }
+      },
+      {
+        "id": "GF-FINISH-LOBBY",
+        "kind": "floor",
+        "level": "gf",
+        "name": "GF FINISH LOBBY",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 6.096,
+        "z": 4.4958,
+        "y": -0.0175,
+        "dx": 4.8768,
+        "dz": 2.5908,
+        "dy": 0.035,
+        "colour": "#dedede",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "FLOOR_FINISH_PROXY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-FINISH-LOBBY"
+        }
+      },
+      {
+        "id": "GF-FINISH-NORTH_WEST",
+        "kind": "floor",
+        "level": "gf",
+        "name": "GF FINISH NORTH_WEST",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 2.4384,
+        "z": 1.6002,
+        "y": -0.0175,
+        "dx": 4.8768,
+        "dz": 3.2004,
+        "dy": 0.035,
+        "colour": "#dedede",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "FLOOR_FINISH_PROXY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-FINISH-NORTH_WEST"
+        }
+      },
+      {
+        "id": "GF-FINISH-NORTH_EAST",
+        "kind": "floor",
+        "level": "gf",
+        "name": "GF FINISH NORTH_EAST",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 6.7056,
+        "z": 1.6002,
+        "y": -0.0175,
+        "dx": 3.6576,
+        "dz": 3.2004,
+        "dy": 0.035,
+        "colour": "#dedede",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "FLOOR_FINISH_PROXY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-FINISH-NORTH_EAST"
+        }
+      },
+      {
+        "id": "GF-STEP-A1",
+        "kind": "stair",
+        "level": "gf",
+        "name": "GF STEP A1",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 0.74932,
+        "z": 8.7548,
+        "y": 0.109333,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-STEP-A1"
+        }
+      },
+      {
+        "id": "GF-STEP-B1",
+        "kind": "stair",
+        "level": "gf",
+        "name": "GF STEP B1",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 1.83648,
+        "z": 7.0048,
+        "y": 1.633333,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-STEP-B1"
+        }
+      },
+      {
+        "id": "GF-STEP-A2",
+        "kind": "stair",
+        "level": "gf",
+        "name": "GF STEP A2",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 0.74932,
+        "z": 8.5048,
+        "y": 0.278667,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-STEP-A2"
+        }
+      },
+      {
+        "id": "GF-STEP-B2",
+        "kind": "stair",
+        "level": "gf",
+        "name": "GF STEP B2",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 1.83648,
+        "z": 7.2548,
+        "y": 1.802667,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-STEP-B2"
+        }
+      },
+      {
+        "id": "GF-STEP-A3",
+        "kind": "stair",
+        "level": "gf",
+        "name": "GF STEP A3",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 0.74932,
+        "z": 8.2548,
+        "y": 0.448,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-STEP-A3"
+        }
+      },
+      {
+        "id": "GF-STEP-B3",
+        "kind": "stair",
+        "level": "gf",
+        "name": "GF STEP B3",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 1.83648,
+        "z": 7.5048,
+        "y": 1.972,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-STEP-B3"
+        }
+      },
+      {
+        "id": "GF-STEP-A4",
+        "kind": "stair",
+        "level": "gf",
+        "name": "GF STEP A4",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 0.74932,
+        "z": 8.0048,
+        "y": 0.617333,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-STEP-A4"
+        }
+      },
+      {
+        "id": "GF-STEP-B4",
+        "kind": "stair",
+        "level": "gf",
+        "name": "GF STEP B4",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 1.83648,
+        "z": 7.7548,
+        "y": 2.141333,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-STEP-B4"
+        }
+      },
+      {
+        "id": "GF-STEP-A5",
+        "kind": "stair",
+        "level": "gf",
+        "name": "GF STEP A5",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 0.74932,
+        "z": 7.7548,
+        "y": 0.786667,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-STEP-A5"
+        }
+      },
+      {
+        "id": "GF-STEP-B5",
+        "kind": "stair",
+        "level": "gf",
+        "name": "GF STEP B5",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 1.83648,
+        "z": 8.0048,
+        "y": 2.310667,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-STEP-B5"
+        }
+      },
+      {
+        "id": "GF-STEP-A6",
+        "kind": "stair",
+        "level": "gf",
+        "name": "GF STEP A6",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 0.74932,
+        "z": 7.5048,
+        "y": 0.956,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-STEP-A6"
+        }
+      },
+      {
+        "id": "GF-STEP-B6",
+        "kind": "stair",
+        "level": "gf",
+        "name": "GF STEP B6",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 1.83648,
+        "z": 8.2548,
+        "y": 2.48,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-STEP-B6"
+        }
+      },
+      {
+        "id": "GF-STEP-A7",
+        "kind": "stair",
+        "level": "gf",
+        "name": "GF STEP A7",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 0.74932,
+        "z": 7.2548,
+        "y": 1.125333,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-STEP-A7"
+        }
+      },
+      {
+        "id": "GF-STEP-B7",
+        "kind": "stair",
+        "level": "gf",
+        "name": "GF STEP B7",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 1.83648,
+        "z": 8.5048,
+        "y": 2.649333,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-STEP-B7"
+        }
+      },
+      {
+        "id": "GF-STEP-A8",
+        "kind": "stair",
+        "level": "gf",
+        "name": "GF STEP A8",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 0.74932,
+        "z": 7.0048,
+        "y": 1.294667,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-STEP-A8"
+        }
+      },
+      {
+        "id": "GF-STEP-B8",
+        "kind": "stair",
+        "level": "gf",
+        "name": "GF STEP B8",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 1.83648,
+        "z": 8.7548,
+        "y": 2.818667,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-STEP-B8"
+        }
+      },
+      {
+        "id": "GF-MID-LANDING",
+        "kind": "landing",
+        "level": "gf",
+        "name": "GF MID LANDING",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 1.2929,
+        "z": 6.4048,
+        "y": 1.464,
+        "dx": 2.03716,
+        "dz": 0.95,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "LANDING_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "GF-MID-LANDING"
+        }
+      },
+      {
+        "id": "FF-FINISH-SOUTH_MID",
+        "kind": "floor",
+        "level": "ff",
+        "name": "FF FINISH SOUTH_MID",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 4.2291,
+        "z": 8.5725,
+        "y": 3.0305,
+        "dx": 2.9718,
+        "dz": 2.9718,
+        "dy": 0.035,
+        "colour": "#dedede",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "FLOOR_FINISH_PROXY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-FINISH-SOUTH_MID"
+        }
+      },
+      {
+        "id": "FF-FINISH-SOUTH_EAST",
+        "kind": "floor",
+        "level": "ff",
+        "name": "FF FINISH SOUTH_EAST",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 7.1247,
+        "z": 8.5725,
+        "y": 3.0305,
+        "dx": 2.8194,
+        "dz": 2.9718,
+        "dy": 0.035,
+        "colour": "#dedede",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "FLOOR_FINISH_PROXY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-FINISH-SOUTH_EAST"
+        }
+      },
+      {
+        "id": "FF-FINISH-PASSAGE",
+        "kind": "floor",
+        "level": "ff",
+        "name": "FF FINISH PASSAGE",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 5.6388,
+        "z": 6.4389,
+        "y": 3.0305,
+        "dx": 5.7912,
+        "dz": 1.2954,
+        "dy": 0.035,
+        "colour": "#dedede",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "FLOOR_FINISH_PROXY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-FINISH-PASSAGE"
+        }
+      },
+      {
+        "id": "FF-FINISH-BATH",
+        "kind": "floor",
+        "level": "ff",
+        "name": "FF FINISH BATH",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 2.8194,
+        "z": 4.4958,
+        "y": 3.0305,
+        "dx": 1.6764,
+        "dz": 2.5908,
+        "dy": 0.035,
+        "colour": "#dedede",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "FLOOR_FINISH_PROXY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-FINISH-BATH"
+        }
+      },
+      {
+        "id": "FF-FINISH-LOBBY",
+        "kind": "floor",
+        "level": "ff",
+        "name": "FF FINISH LOBBY",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 6.096,
+        "z": 4.4958,
+        "y": 3.0305,
+        "dx": 4.8768,
+        "dz": 2.5908,
+        "dy": 0.035,
+        "colour": "#dedede",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "FLOOR_FINISH_PROXY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-FINISH-LOBBY"
+        }
+      },
+      {
+        "id": "FF-FINISH-NORTH_WEST",
+        "kind": "floor",
+        "level": "ff",
+        "name": "FF FINISH NORTH_WEST",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 2.4384,
+        "z": 1.6002,
+        "y": 3.0305,
+        "dx": 4.8768,
+        "dz": 3.2004,
+        "dy": 0.035,
+        "colour": "#dedede",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "FLOOR_FINISH_PROXY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-FINISH-NORTH_WEST"
+        }
+      },
+      {
+        "id": "FF-FINISH-NORTH_EAST",
+        "kind": "floor",
+        "level": "ff",
+        "name": "FF FINISH NORTH_EAST",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 6.7056,
+        "z": 1.6002,
+        "y": 3.0305,
+        "dx": 3.6576,
+        "dz": 3.2004,
+        "dy": 0.035,
+        "colour": "#dedede",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "FLOOR_FINISH_PROXY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-FINISH-NORTH_EAST"
+        }
+      },
+      {
+        "id": "FF-STEP-A1",
+        "kind": "stair",
+        "level": "ff",
+        "name": "FF STEP A1",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 0.74932,
+        "z": 8.7548,
+        "y": 3.157333,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-STEP-A1"
+        }
+      },
+      {
+        "id": "FF-STEP-B1",
+        "kind": "stair",
+        "level": "ff",
+        "name": "FF STEP B1",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 1.83648,
+        "z": 7.0048,
+        "y": 4.681333,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-STEP-B1"
+        }
+      },
+      {
+        "id": "FF-STEP-A2",
+        "kind": "stair",
+        "level": "ff",
+        "name": "FF STEP A2",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 0.74932,
+        "z": 8.5048,
+        "y": 3.326667,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-STEP-A2"
+        }
+      },
+      {
+        "id": "FF-STEP-B2",
+        "kind": "stair",
+        "level": "ff",
+        "name": "FF STEP B2",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 1.83648,
+        "z": 7.2548,
+        "y": 4.850667,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-STEP-B2"
+        }
+      },
+      {
+        "id": "FF-STEP-A3",
+        "kind": "stair",
+        "level": "ff",
+        "name": "FF STEP A3",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 0.74932,
+        "z": 8.2548,
+        "y": 3.496,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-STEP-A3"
+        }
+      },
+      {
+        "id": "FF-STEP-B3",
+        "kind": "stair",
+        "level": "ff",
+        "name": "FF STEP B3",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 1.83648,
+        "z": 7.5048,
+        "y": 5.02,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-STEP-B3"
+        }
+      },
+      {
+        "id": "FF-STEP-A4",
+        "kind": "stair",
+        "level": "ff",
+        "name": "FF STEP A4",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 0.74932,
+        "z": 8.0048,
+        "y": 3.665333,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-STEP-A4"
+        }
+      },
+      {
+        "id": "FF-STEP-B4",
+        "kind": "stair",
+        "level": "ff",
+        "name": "FF STEP B4",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 1.83648,
+        "z": 7.7548,
+        "y": 5.189333,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-STEP-B4"
+        }
+      },
+      {
+        "id": "FF-STEP-A5",
+        "kind": "stair",
+        "level": "ff",
+        "name": "FF STEP A5",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 0.74932,
+        "z": 7.7548,
+        "y": 3.834667,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-STEP-A5"
+        }
+      },
+      {
+        "id": "FF-STEP-B5",
+        "kind": "stair",
+        "level": "ff",
+        "name": "FF STEP B5",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 1.83648,
+        "z": 8.0048,
+        "y": 5.358667,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-STEP-B5"
+        }
+      },
+      {
+        "id": "FF-STEP-A6",
+        "kind": "stair",
+        "level": "ff",
+        "name": "FF STEP A6",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 0.74932,
+        "z": 7.5048,
+        "y": 4.004,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-STEP-A6"
+        }
+      },
+      {
+        "id": "FF-STEP-B6",
+        "kind": "stair",
+        "level": "ff",
+        "name": "FF STEP B6",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 1.83648,
+        "z": 8.2548,
+        "y": 5.528,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-STEP-B6"
+        }
+      },
+      {
+        "id": "FF-STEP-A7",
+        "kind": "stair",
+        "level": "ff",
+        "name": "FF STEP A7",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 0.74932,
+        "z": 7.2548,
+        "y": 4.173333,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-STEP-A7"
+        }
+      },
+      {
+        "id": "FF-STEP-B7",
+        "kind": "stair",
+        "level": "ff",
+        "name": "FF STEP B7",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 1.83648,
+        "z": 8.5048,
+        "y": 5.697333,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-STEP-B7"
+        }
+      },
+      {
+        "id": "FF-STEP-A8",
+        "kind": "stair",
+        "level": "ff",
+        "name": "FF STEP A8",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 0.74932,
+        "z": 7.0048,
+        "y": 4.342667,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-STEP-A8"
+        }
+      },
+      {
+        "id": "FF-STEP-B8",
+        "kind": "stair",
+        "level": "ff",
+        "name": "FF STEP B8",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 1.83648,
+        "z": 8.7548,
+        "y": 5.866667,
+        "dx": 0.95,
+        "dz": 0.25,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "STAIR_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-STEP-B8"
+        }
+      },
+      {
+        "id": "FF-MID-LANDING",
+        "kind": "landing",
+        "level": "ff",
+        "name": "FF MID LANDING",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 1.2929,
+        "z": 6.4048,
+        "y": 4.512,
+        "dx": 2.03716,
+        "dz": 0.95,
+        "dy": 0.12,
+        "colour": "#b6b6b6",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "LANDING_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "FF-MID-LANDING"
+        }
+      },
+      {
+        "id": "HF-FINISH-FLEX",
+        "kind": "floor",
+        "level": "hf",
+        "name": "HF FINISH FLEX",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 4.2291,
+        "z": 7.9248,
+        "y": 6.0785,
+        "dx": 2.9718,
+        "dz": 4.2672,
+        "dy": 0.035,
+        "colour": "#dedede",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "FLOOR_FINISH_PROXY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "HF-FINISH-FLEX"
+        }
+      },
+      {
+        "id": "HF-FINISH-UTILITY",
+        "kind": "floor",
+        "level": "hf",
+        "name": "HF FINISH UTILITY",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 7.1247,
+        "z": 7.9248,
+        "y": 6.0785,
+        "dx": 2.8194,
+        "dz": 4.2672,
+        "dy": 0.035,
+        "colour": "#dedede",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "FLOOR_FINISH_PROXY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "HF-FINISH-UTILITY"
+        }
+      },
+      {
+        "id": "HF-TERRACE-EAST",
+        "kind": "floor",
+        "level": "hf",
+        "name": "HF TERRACE EAST",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 5.2578,
+        "z": 2.8956,
+        "y": 6.0785,
+        "dx": 6.5532,
+        "dz": 5.7912,
+        "dy": 0.035,
+        "colour": "#c8c8c8",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "OPEN_TERRACE_PROXY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "HF-TERRACE-EAST"
+        }
+      },
+      {
+        "id": "HF-TERRACE-NORTHWEST",
+        "kind": "floor",
+        "level": "hf",
+        "name": "HF TERRACE NORTHWEST",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 0.9906,
+        "z": 1.6002,
+        "y": 6.0785,
+        "dx": 1.9812,
+        "dz": 3.2004,
+        "dy": 0.035,
+        "colour": "#c8c8c8",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "OPEN_TERRACE_PROXY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "HF-TERRACE-NORTHWEST"
+        }
+      },
+      {
+        "id": "HF-ROOF",
+        "kind": "roof",
+        "level": "hf",
+        "name": "HF ROOF",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 4.2672,
+        "z": 7.9248,
+        "y": 9.204,
+        "dx": 8.5344,
+        "dz": 4.2672,
+        "dy": 0.12,
+        "colour": "#c2c2c2",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "ARCHITECTURAL_ROOF_PROXY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "HF-ROOF"
+        }
+      },
+      {
+        "id": "HF-GUARD-NORTH",
+        "kind": "guard",
+        "level": "hf",
+        "name": "HF GUARD NORTH",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 4.2672,
+        "z": 0.02286,
+        "y": 6.621,
+        "dx": 8.5344,
+        "dz": 0.04572,
+        "dy": 1.05,
+        "colour": "#bbbbbb",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "GUARD_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "HF-GUARD-NORTH"
+        }
+      },
+      {
+        "id": "HF-GUARD-EAST",
+        "kind": "guard",
+        "level": "hf",
+        "name": "HF GUARD EAST",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 8.51154,
+        "z": 2.8956,
+        "y": 6.621,
+        "dx": 0.04572,
+        "dz": 5.7912,
+        "dy": 1.05,
+        "colour": "#bbbbbb",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "GUARD_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "HF-GUARD-EAST"
+        }
+      },
+      {
+        "id": "HF-GUARD-WEST",
+        "kind": "guard",
+        "level": "hf",
+        "name": "HF GUARD WEST",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 0.02286,
+        "z": 2.8956,
+        "y": 6.621,
+        "dx": 0.04572,
+        "dz": 5.7912,
+        "dy": 1.05,
+        "colour": "#bbbbbb",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "GUARD_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "HF-GUARD-WEST"
+        }
+      },
+      {
+        "id": "HF-GUARD-DUCT-N",
+        "kind": "guard",
+        "level": "hf",
+        "name": "HF GUARD DUCT N",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 0.9906,
+        "z": 3.22326,
+        "y": 6.621,
+        "dx": 1.9812,
+        "dz": 0.04572,
+        "dy": 1.05,
+        "colour": "#bbbbbb",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "GUARD_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "HF-GUARD-DUCT-N"
+        }
+      },
+      {
+        "id": "HF-GUARD-DUCT-E",
+        "kind": "guard",
+        "level": "hf",
+        "name": "HF GUARD DUCT E",
+        "ifcType": "IfcBuildingElementProxy",
+        "x": 1.95834,
+        "z": 4.4958,
+        "y": 6.621,
+        "dx": 0.04572,
+        "dz": 2.5908,
+        "dy": 1.05,
+        "colour": "#bbbbbb",
+        "source": "AAD-ANITA-KARKI-001/ROOMS",
+        "status": "GUARD_DISPLAY_ONLY",
+        "provenance": {
+          "basis": "Coordinate-derived concept display only; not structural design",
+          "sourceId": "HF-GUARD-DUCT-E"
+        }
+      }
+    ],
+    "wallColour": "#dedede",
+    "wallLegend": "230 mm external; 114 mm internal nominal",
+    "frontCaption": "SOUTH FRONT / parking court",
+    "rearCaption": "NORTH / rear",
+    "grid": {
+      "minor": 0.1,
+      "medium": 0.5,
+      "major": 1
+    },
+    "roofCoverDefault": true
+  },
+  "restrictions": {
+    "issueForConstruction": false,
+    "engineeringApproval": "HOLD"
+  },
+  "reviewHolds": [
+    {
+      "code": "MUNICIPAL_SURVEY",
+      "message": "Owner-stated rectangular plot; west zero, east 5 ft, north 3 ft subject to current municipal code, ROW and survey."
+    },
+    {
+      "code": "STRUCTURAL_STAIR_VENT",
+      "message": "Architecture only. Stair headroom, glazing, bathroom vent, parking swept path, structural and sanitary design pending."
+    }
+  ]
+}

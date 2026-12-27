@@ -1,0 +1,6 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {assembleBuilding,verifyAssembly} from '../../public/assets/js/aad-building-core.mjs';
+import {PROJECTS} from '../../public/assets/js/project-workspace-config.mjs';
+import {compileAnita} from './anita-project-adapter-r000002.mjs';
+const dir='public/data/projects/anita-karki/';const review=JSON.parse(fs.readFileSync(dir+'source-review-r000002.json','utf8'));const {site,options,rooms}=review.source;const out=compileAnita(site,options,rooms,'R000002');assert.equal(out.results.length,10);assert.equal(rooms.length-1,220);assert.equal(Object.keys(out.files).length,90);for(const c of out.configs){const manifest=JSON.parse(fs.readFileSync('public/'+c.manifest,'utf8'));const models=Object.fromEntries(manifest.levels.map(l=>[l.id,JSON.parse(fs.readFileSync(dir+l.model,'utf8'))]));assert.ok(verifyAssembly(assembleBuilding(manifest,models)).valid,c.id);assert.equal(manifest.restrictions.issueForConstruction,false);assert.ok(PROJECTS['anita-karki'].editions.some(e=>e.id===c.id&&e.manifest===c.manifest));}for(const [path,body] of Object.entries(out.files))assert.equal(fs.readFileSync(path,'utf8'),body,path);assert.equal(PROJECTS['anita-karki'].editions.filter(e=>e.id.endsWith('r000002')).length,10);console.log('ANITA_R000002_10_EDITION_SOURCE_PARITY_PASS');
