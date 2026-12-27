@@ -27,6 +27,9 @@ try{
   assert.match(await page.locator('h1').innerText(),/Project milestones/);
   assert.match(await page.locator('main').innerText(),/Basanti Poudel Baral/);
   assert.match(await page.locator('#workflow').innerText(),/deliberately AI-mediated/);
+  assert.match(await page.locator('#project-handover').innerText(),/JP-AAD-NEW-01/);
+  assert.match(await page.locator('#project-handover').innerText(),/JP-AAD-RECON-01/);
+  assert.equal(await page.locator('#project-handover a[href*="v0.5.0-m01-rc.1"]').count(),1);
   assert.equal(await page.locator('#engines').count(),0,'Internal engine research must not be visible on client milestones');
   assert.doesNotMatch(await page.locator('main').innerText(),/Implemented in isolated research|upstream automatic-join|QA checkpoint|regression test/i);
   assert.match(await page.locator('main').innerText(),/not for construction/);
