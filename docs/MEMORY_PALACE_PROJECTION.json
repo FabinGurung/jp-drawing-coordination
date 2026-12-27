@@ -43,9 +43,9 @@
       "sha256": "54df6571269f65fb4dd363ed7836ea6fcadb011d5a1c0f97cf8443b24903ff3a"
     },
     "governance/aad/client-memory-wall.html": {
-      "git_blob_sha": "32d4b32c966ea627b2318b1b629e7028144e3731",
+      "git_blob_sha": "01bd566ea749bfb85822f60e29abe239ae307806",
       "final_newline": true,
-      "sha256": "72b73818537fcf0383e96af9d216e3694c87d31466db3951eec55a46f343d57a"
+      "sha256": "c9467ea0d170aac65d0ef84545a91ffd110d06c3dab7b94c8ac94fa2a86abe92"
     },
     "public/projects/14-amrit-hardware-1/memory-wall/index.html": {
       "git_blob_sha": "d00ce6f24b28b7cc2177c054dfaffe9f7910f355",
@@ -88,5 +88,5 @@
       "sha256": "963d98873f25a2ca6b0e28e33ad89b5242a8e15dda34ceb7752ed3a0f850d3b7"
     }
   },
-  "approved_export_sha256": "c4ea3f9684ccfee1bf2bf9b0fcc575b5a8e5c02b1570e1a72445e5d66a54e64b"
+  "approved_export_sha256": "b608b7e85125a1bcab14e9cdba54dcf145b47a35096faa8a05dd889c4c438b94"
 }
