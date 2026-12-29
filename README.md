@@ -8,6 +8,25 @@ Google Drive is the editable source authority: project Drawing Control Docs, Sou
 
 Every current and future project uses the same monochrome client interface. Missing or unverified geometry must remain explicitly pending. Client visualization does not confer survey, structural, municipal or construction approval.
 
+## Repository file cabinet
+
+Use the client-facing [project directory](https://fabingurung.github.io/jp-drawing-coordination/projects/) for drawings and the categories shown there. The code repository is organized by responsibility, not by duplicate project copies:
+
+| Folder | Purpose |
+| --- | --- |
+| [public/projects/](public/projects/) | Admitted client workspaces, immutable editions and project documents |
+| [public/data/](public/data/) and [public/assets/](public/assets/) | Public-safe data and shared presentation assets |
+| [public/guide/](public/guide/) and [public/memory-wall/](public/memory-wall/) | Human-facing guides and reviewed Memory Palace projection |
+| [cad/](cad/) and [src/](src/) | Shared CAD application and geometry/view code |
+| [backend/](backend/) | Reusable source review and calculation kernels with tests |
+| [governance/aad/](governance/aad/) | Owner standards, templates, lifecycle and release contracts |
+| [tools/](tools/) and [scripts/](scripts/) | Validation, build, exchange and publication adapters |
+| [.github/workflows/](.github/workflows/) | Staging, deployment and independent live readback |
+| [design_jobs/](design_jobs/), [models/](models/), [research/](research/) | Bounded design/research fixtures and retained methods |
+| [projects/](projects/) | Existing non-publication source adapters; do not confuse with client routes |
+
+Private Google Drive holds the authoritative company/project file cabinet and date/revision archives, with a START HERE navigation register in the owning CAD folder. Do not duplicate private source bytes or provider identifiers here. Historical routes, code imports, tests and accepted model assets retain their stable paths; archive only after dependency and release checks. The [Memory Palace projection receipt](docs/MEMORY_PALACE_PROJECTION.json) identifies the reviewed public source blocks.
+
 ## Domain ownership
 
 This CAD repository owns the drawing engine and its AAD template, `governance/aad/aad-domain-template.v0.1.json`. A7 is the read-only federated catalogue for CAD tasks; its records are not modified as a side effect of drawing development. Specialist repositories retain their own domain authority.
